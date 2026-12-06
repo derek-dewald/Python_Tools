@@ -23,7 +23,8 @@ from docx.oxml.ns import qn
 import textwrap
 
 
-from objects_manual import COMMON_TABLE_STYLE
+from objects_manual import object_dict
+COMMON_TABLE_STYLE = object_dict['COMMON_TABLE_STYLE']
 
 def txt_to_python(file_name,encoding="utf-8"):
 

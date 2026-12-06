@@ -498,7 +498,7 @@ Before finalizing any image, verify:
 
 """
 
-COMMON_TABLE_STYLE = [
+object_dict['COMMON_TABLE_STYLE'] = [
     {
         'selector': 'th',
         'props': [
@@ -531,3 +531,13 @@ COMMON_TABLE_STYLE = [
         ]
     }
 ]
+
+
+try:
+    kb = pd.read_excel("/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/knowledge_base.xlsx")
+except:
+    kb = pd.read_excel(dict_['csv_links']['python_object']['d_knowledge_base_url'])
+
+object_dict['manual_definitions_for_functions'] = {
+    'data_preparation':kb[(kb['Process']=='Data Preparation')&(kb['Categorization']=='Process')]['Definition'].item(),
+}
