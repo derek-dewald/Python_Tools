@@ -6,260 +6,201 @@ module_definition: Repo for functions related to Testing Aqcquired Knowledge.
 
 import pandas as pd
 import numpy as np
-import datetime
-import random
-import time
-from IPython.display import Markdown,display
-
 import sys
+import datetime 
+
 sys.path.append("/Users/derekdewald/Documents/Python/Github_Repo/d_py_functions")
+
+
+from IPython.display import Markdown,display,clear_output
 from objects_automated import object_dict
-from object_rendering import visualize_dataframe_in_notebook
-from utility_functions import gpt_question
 
-def sample_knowledge_test_single_df(
-    base_df,
-    pause=3,
-    test_name='Concepts and Definitions'
+# Import Once Because these Will Not Change 
+def_df = pd.read_excel('/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx')
+word_quote_df = pd.read_csv(object_dict['csv_links']['python_object']['google_word_quote'])
+
+def daily_test_add_manual_record(
+    word_list,
+    classification='Definition',
+    file_location='/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/daily_test_log.xlsx',
+    def_df=def_df,
+    word_quote_df=word_quote_df,
+    date_dt=None
 ):
     '''
-    final_results_df = d_daily_test(definition_df,historical_df,wqs_df)
+    daily_test_add_manual_record(['Tokenization','Attention','Information Gain','Motivated Reasoning'],date_dt=datetime.datetime(2026,12,13))
+    daily_test_add_manual_record(['Latent'],'Word',date_dt=datetime.datetime(2026,12,13))
+    daily_test_add_manual_record(['Forrester'],'Quote',date_dt=datetime.datetime(2026,12,13))
+    daily_test_add_manual_record(['1 Corinthians 10:12:13'],'Scripture',date_dt=datetime.datetime(2026,12,13))
+
+    daily_test_add_manual_record(['Geometric Mean','Harmonic Mean','Null Accuracy','Autoregressive'])
+    daily_test_add_manual_record(['Canonical Question','Pontificate'],'Word')
+    daily_test_add_manual_record(['Matthew 5:8'],'Scripture')
 
     '''
-    base_df = base_df.copy()
-    test_words = base_df['Word'].tolist() 
-    new_words  = []
-    score = []
-  
-    display(Markdown(f"## Time to Test your Knowledge on {test_name}!"))
+    def_df=def_df.copy()
+    word_quote_df=word_quote_df.copy()
+    
+    if not date_dt:
+        date_dt=datetime.datetime.now()
+        
+    date_dt = date_dt.strftime('%d-%b-%y')
 
-    for word in test_words:
-        temp_df = base_df[base_df['Word']==word]
-        print(f'What is the definition and Classification of: {word}')
-        time.sleep(pause)
-        display(temp_df.reset_index(drop=True).T.to_dict()[0])
-        if input('Did you correctly identify the word? If Yes. 1/0)')=='1':
-            score.append(1)
+    # Import Existing Tested Files
+    df = pd.read_excel(file_location)
+    df.drop('Definition',axis=1,inplace=True)
+    d
+
+    # Iterate through Manual Words, first Testing if they are already included.
+    for word in word_list:
+        if word in df["Word"].tolist():
+            print(f'{word} Already Included')
         else:
-            score.append(0)
-    temp_df = pd.DataFrame(test_words,columns=['Word'])
-    temp_df = temp_df.merge(base_df[['Word','Definition']].drop_duplicates('Word'),on='Word',how='left')    
-    temp_df['Score'] = score
-    temp_df['Date'] = datetime.datetime.now().strftime('%d-%b-%y')
-    temp_df['Last Tested'] = datetime.datetime.now().strftime('%d-%b-%y')
-    temp_df['Definition'] = np.where(temp_df['Definition'].isnull(),"",temp_df['Definition'])
-    temp_df['Classification'] = test_name
+            temp_df = pd.DataFrame([[word,classification,date_dt,0]],columns=['Word','Classification','Date Added','Correct'])
+            df = pd.concat([
+                df,
+                temp_df])
+
+    # Import Definition DF and Words/Quote Dataframe
+    def_df = def_df[['Word','Definition']]
+    def_df['Classification'] = 'Definition'
     
-    return temp_df
+    # Create a Single Dataframe which I can merge in
+    temp_ = pd.concat([word_quote_df,def_df])
+    temp_.drop_duplicates(['Classification','Word'],inplace=True)    
 
-
-
-def test_previous_errors(
-    max_correct=3,
-    max_incorrect=5
+    df = df.merge(temp_[['Word','Classification','Definition']],on=['Word','Classification'],how='left')
     
+    df.to_excel(file_location,index=False)
+
+    return df    
+
+def daily_test_automated_add_records(
+    new_records_dict=None,
+    def_df=def_df,
+    word_quote_df=word_quote_df
 ):
-    '''
+    if not new_records_dict:
+        new_records_dict = {'Definition':5,'Scripture':1,'Word':1,'Quote':1,'Proverb':1,'Psalm':1}
 
-    All Pull new dataset to avoid ____
+
+    df = pd.read_excel(file_location)
+
+
+    word_quote_df = word_quote_df.copy()
     
-    '''
-
-    df = pd.read_excel('/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/d_historical_test_results1.xlsx')
-    def_df = pd.read_excel('/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definition.xlsx')
-    df = df.merge(def_df[['Word','Definition']].drop_duplicates('Word').rename(columns={'Definition':'Definition_'}),on='Word',how='left')
-    df.drop_duplicates('Word',inplace=True)
-    df['Definition'] = np.where(df['Definition_'].notnull(),df['Definition_'],df['Definition'])
-    df = df[['Word','Definition','Score','Date','Last Tested','Classification']]
-    df['Date'] = pd.to_datetime(df['Date'],errors='coerce').dt.date
-    df['Last Tested'] = pd.to_datetime(df['Last Tested'],errors='coerce').dt.date
-    print(df)
+    def_df = def_df[['Word','Definition']].copy()
+    def_df['Classification'] = 'Definition'
     
-    display(Markdown(f"## Time to Test Your Recall. Show me what you've learnt"))
+    # Create a Single Dataframe which I can merge in
+    temp_ = pd.concat([word_quote_df,def_df])
+    temp_.drop_duplicates(['Classification','Word'],inplace=True)   
 
-    tested_df = pd.DataFrame()
-    for topic in df['Classification'].unique():
-        correct  = 0
-        attempts = 0
-        temp_df = df[(df['Classification']== topic)&(df['Last Tested']<=(datetime.datetime.now()-datetime.timedelta(days=1)).date())].copy()
+    temp_ = temp_.merge(df[['Classification','Word']],on=['Classification','Word'],how='left',indicator=True)
+    not_included_df = temp_[temp_['_merge']!='both']
 
-        while (correct <max_correct)&(attempts<max_incorrect)&(len(df)>0):
-            display(Markdown(f"### Current Topic: {topic}, Attempts Remaining:{max_incorrect-attempts}, Correct: {correct}"))
-            example = temp_df.sample(1)
-            tested_df = pd.concat([tested_df,example])
-            word = example['Word'].item()
-            temp_df = temp_df[temp_df['Word']!=word].copy()
-            definition_ = example['Definition'].item()
-            print(f'What is the definition of {word}')
-            print(f'{word}:\n{definition_}')
-            if topic == 'Concepts and Definition':
-                print(def_df[def_df['Word']==word].drop(['Word','Definition','Notes','Link','Image','Markdown Equation'],axis=1).iloc[0])
-            try:
-                val = int(input('Did you get it correct? If Yes, 1 else 0)'))
-            except:
-                val = 0
-            if val==1:
-                df['Score'] = np.where(df['Word']==word,val,df['Score'])
-                df['Last Tested'] = np.where(df['Word']==word,datetime.datetime.now().date(),df['Last Tested'])
-                correct += val
-                display(Markdown(f"#### That is Correct!"))
-            else:
-                display(Markdown(f"#### That is incorrect!"))
-            attempts +=1
-        if correct>=2:
-            display(Markdown(f"### Congratulations, you have finished your reivew of {topic}"))
-        else:
-            display(Markdown(f"### You have finished your reivew of {topic}"))
+    new_df = pd.DataFrame()
+    
+    for key,value in new_records_dict.items():
+        q = not_included_df[not_included_df['Classification']==key].sample(value)
+        new_df = pd.concat([new_df,q.drop('_merge',axis=1)])
 
-    visualize_dataframe_in_notebook(tested_df)
-    df['Date'] = pd.to_datetime(df['Date'],errors='coerce').dt.date
-    df['Last Tested'] = pd.to_datetime(df['Last Tested'],errors='coerce').dt.date
-    df.to_excel('/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/d_historical_test_results1.xlsx',index=False)
+    new_df['Date Added'] = datetime.datetime.now().strftime('%d-%b-%y')
+    new_df['Correct'] = 0
+    
+    pd.concat([df,new_df]).to_excel(file_location,index=False)
+
+    return df
 
 
-def add_word_quote(
-    word,
-    text,
-    classification
+
+
+def test_daily_knowledge(
+    file_location='/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/daily_test_log.xlsx',
+    minimum_correct_records=100,
+    correct_sample=5
 ):
-    '''
-    Definition:
-        Function to add a new Word, Quote, Scripture, Proverb or Concept and Definition to Daily Test.
-    Parameters:
-        word(str): Word to be added.
-        text(str): Definition of word
-        classification(str): Classification of Type, choices include Word, Quote, Scripture, Proverb or Concept and Definition
-    Returns:
-        Nil (Adds new record to excel file)
-    Date Created:
-        05-Oct-26
-    Date Last Modified:
-        05-Oct-26
-    Process:
-        TBD
-    Categorization:
-        TBD
-    Usage:
-        add_word_quote(
-            'Latent',
-            'Present or existing but not currently visible, active, or apparent, although capable of becoming evident or developing in the future.',
-            'Word'
-        )
-    Notes:
-        None
-    Required Functions:
-        None
-        
-
     
     '''
-    if classification.lower()in ['word','quote','scripture','proverb','concepts and definition']:
-        
-        temp = pd.DataFrame([[
-            word,
-            text,
-            0,
-            datetime.datetime.now().strftime('%Y-%m-%d'),
-            datetime.datetime.now().strftime('%Y-%m-%d'),
-            classification.title()]],
-            columns = ['Word','Definition','Score','Date','Last Tested','Classification'])
-        
-    else:
-        print("Classification does not meet requirement")
 
-    df = pd.read_excel('/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/d_historical_test_results1.xlsx')
-    df['Date'] = pd.to_datetime(df['Date'],errors='coerce').dt.date
-    df['Last Tested'] = pd.to_datetime(df['Last Tested'],errors='coerce').dt.date
-
-    final_df = pd.concat([df,temp])
-    final_df.drop_duplicates('Word')
-
-
-    file_name = f"d_historical_test_results_{datetime.datetime.now().strftime('%d-%b-%y')}"
-    final_df.to_excel(f'/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/archive/{file_name}.xlsx',index=False)
-    final_df.to_excel('/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/d_historical_test_results1.xlsx',index=False)
-    return temp
-
-
-import random 
-
-def d_daily_test(
-    words=5,
-    sample=3,
-    pause=1,
-    exclude_processes=['AI Agents']
-):
-    '''
-    Have a decision, do I merge in and count if its on historical then drop, or do I count if its coorect. If its not correct, then it should
-    have the potential to be added on, and if I cant ger it correct. Have to be careful due to duplication, if there are multiple instances.
-    
+    Test Principles:
+    1) I will test Everything that is not Correct (which wasn't added Today).
+    2) I will test Everything from Yesterday. Regardless
+    3) I will randomly test 5 Correct Records.
     
     '''
-    # Download Data 
-    historical_df = pd.read_excel('/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/d_historical_test_results1.xlsx')
-        
-    definition_df = pd.read_csv(object_dict['csv_links']['python_object']['google_definition_csv'])
-    definition_df.to_excel('/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definition.xlsx',index=False)
+
+    df = pd.read_excel(file_location)
     
-    # Only Want to Include Words Not Related to a Process 
-    definition_df = definition_df[definition_df['Word']!='Definition'].copy()
-    def_df = definition_df.merge(historical_df[['Word','Score']].rename(columns={'Score':'HISTORICAL_SCORE'}),on='Word',how='left')
-    def_df = def_df[
-        (def_df['Word']!='Definition')&
-        (~def_df['Categorization'].isin(['Process','Process Node']))&
-        (def_df['HISTORICAL_SCORE'].isnull())
+    
+    condition = [
+        df['Date Added']==datetime.datetime.now().strftime('%d-%b-%y'),
+        df['Date Added']== (datetime.datetime.now()-datetime.timedelta(days=1)).strftime('%d-%b-%y'),
+        df['Correct']==0,
+        
     ]
 
-    wqs_df = pd.read_csv(object_dict['csv_links']['python_object']['google_word_quote'])
-    wqs_df = wqs_df.merge(historical_df[['Word','Score']],on='Word',how='left')
-    wqs_df = wqs_df[wqs_df['Score'].isnull()].copy()
-    
-    def_df = def_df[
-        (def_df['Word']!='Definition')&
-        (~def_df['Categorization'].isin(['Process','Process Node','Process Step']))&
-        (def_df['Word']!='Taxonomy Definition')&
-        (def_df['HISTORICAL_SCORE'].isnull())&
-        (~def_df['Process'].isin(exclude_processes))
-        ]
+    value = [
+        -1,
+        1,
+        2,
+    ]
 
-    # Start by testing More ML Words
-    words_ = def_df['Word'].tolist()
+    df['Test'] = np.select(condition,value,0)
 
-    new_word_list = random.sample(words_, min(words,len(words_)))
+    today_df = df[df['Test']==-1]
+    yesterday_df = df[df['Test']==1]
+    not_correct_df = df[df['Test']==2]
+    random = df[df['Test']==0]
     
-    test_df = definition_df[definition_df['Word'].isin(new_word_list)].copy()
+    df.drop('Test',axis=1,inplace=True)
+    
+    text = f"""
+Total Items from Today: {len(today_df)}<br>
+Total Items from Yesterday: {len(yesterday_df)}<br>
+Total Items Not Correct: {len(not_correct_df)}
+    """
 
-    results_df = sample_knowledge_test_single_df(test_df,pause=pause)
+    display(Markdown(text))
+    
+    display(Markdown('### Items from Today'))
+    visualize_dataframe_in_notebook(today_df[['Word','Classification','Definition']])
+    input('Start Test')
+    clear_output()
 
-    # Select A Word, Quote, Scripture and Proverb.
-    
-    word_dict = {}
-    word_dict['Word'] = wqs_df[wqs_df['Classification']=='Word'].sample(1)['Word'].item()
-    word_dict['Quote'] = wqs_df[wqs_df['Classification']=='Quote'].sample(1)['Word'].item()
-    word_dict['Scripture'] = wqs_df[wqs_df['Classification']=='Scripture'].sample(1)['Word'].item()
-    word_dict['Proverb'] = wqs_df[wqs_df['Classification']=='Proverb'].sample(1)['Word'].item()
-    
-    word_list2 = list(word_dict.values())
-    
-    results_df1 = wqs_df[wqs_df['Word'].isin(word_list2)].drop_duplicates('Word')
-    
-    for word in word_list2:
-        display(Markdown(f"#### {word}"))
-        display(Markdown(f"#### {results_df1[results_df1['Word']==word]['Definition'].item()}"))
-    
-    results_df1['Score'] = 0
-    results_df1['Date'] = datetime.datetime.now().strftime('%d-%b-%y')
-    results_df1['Last Tested'] = datetime.datetime.now().strftime('%d-%b-%y')
+    if len(yesterday_df)>0:
+        display(Markdown('### Testing Items from Yesterday'))
+        
+        for _,row in yesterday_df.iterrows():
+            word = row['Word']
+            definition = row['Definition']
+            display(Markdown(word))
+            correct = input("Correct. 1/0")
+            text = f"{word}: {definition}"
+            display(Markdown(text))
+            df['Correct'] = np.where(df['Word']==word,correct,df['Correct'])
 
-    today_score = pd.concat([results_df,results_df1])
-    display(Markdown(f"### Your Score today on New Items was: {100*(today_score['Score'].sum()/len(today_score)):,.2f}%"))
-    
-    final_results_df = pd.concat([historical_df,today_score])
+    if len(not_correct_df)>0:
+        display(Markdown('### Testing Items Which are Not Correct'))
+        for _,row in not_correct_df.iterrows():
+            word = row['Word']
+            definition = row['Definition']
+            display(Markdown(word))
+            correct = input("Correct. 1/0")
+            text = f"{word}: {definition}"
+            display(Markdown(text))    
+            df['Correct'] = np.where(df['Word']==word,correct,df['Correct'])
+        
+    if len(random)>minimum_correct_records:
+        random = random.sample(correct_sample)
+        display(Markdown('### Testing Random Correct Examples'))
+        for _,row in random.iterrows():
+            word = row['Word']
+            definition = row['Definition']
+            display(Markdown(word))
+            correct = input("Correct. 1/0")
+            text = f"{word}: {definition}"
+            display(Markdown(text))
+            df['Correct'] = np.where(df['Word']==word,correct,df['Correct'])
 
-    gpt_question(new_word_list)
-    
-    visualize_dataframe_in_notebook(today_score)
-    
-    final_results_df.to_excel('/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/d_historical_test_results1.xlsx',index=False)
-    final_results_df.to_excel(f"/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/archive/d_historical_test_results_{datetime.datetime.now().strftime('%d-%b-%y')}.xlsx",index=False)   
-    
+    df.to_excel(file_location,index=False)

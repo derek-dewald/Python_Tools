@@ -12,15 +12,18 @@ df_column_map_text_patterns,"Function which text mines a dataframe column and al
 numpy",feature_engineering.py
 log_transformation,"Applies a logarithmic transformation to a numeric column, reducing the influence of extreme values while preserving relative differences between observations.","['df', 'column_name', 'new_column_name', 'include_negative']",None,13-Nov-26,13-Nov-26,TBD,TBD,"og_transformation(df,column_name='TRANSACTION_VALUE',include_negative=True)",TBD,numpy,feature_engineering.py
 clip_distribution,"Applies optional upper and lower boundaries to a numeric column, limiting extreme values without removing records. Values outside the specified boundaries are replaced with the nearest boundary value.","['df', 'column_name', 'new_column_name', 'head', 'tail']",None,13-Nov-26,13-Nov-26,TBD,TBD,"clip_distribution(df=member_df,column_name='TRANSACTION_VALUE',head=10000,tail=0)",TBD,pandas,feature_engineering.py
-review_dataset_lvl1,"Function used to provide a level 1 assessment of the data to understand a mimimum state of the dataset.
-Used as Step 1 in Exploratory Data Analysis.","['df', 'top_n', 'min_top_count']","dict, df",09-Oct-26,09-Oct-26,TBD,TBD,test = review_dataset_lvl1(df),None,"visualize_dataframe_in_notebook
-display
-Markdown",eda_functions.py
 plot_categorical_bar_frequency_distribution,,"['df', 'column', 'top_n', 'ax']",,,,,,,,,eda_functions.py
 plot_numeric_histogram,,"['df', 'column', 'bins', 'ax']",,,,,,,,,eda_functions.py
 plot_visualization_grid,,"['visualizations', 'ncols', 'figsize']",,,,,,,,,eda_functions.py
 classify_distribution,,['skew'],,,,,,,,,eda_functions.py
+classify_kurtosis,,['kurtosis'],,,,,,,,,eda_functions.py
+classify_outliers,,['outlier_pct'],,,,,,,,,eda_functions.py
+classify_concentration,,['dominant_pct'],,,,,,,,,eda_functions.py
 recommend_log_scale,,"['s', 'threshold']",,,,,,,,,eda_functions.py
+plot_categorical_bar_frequency_distribution,,"['df', 'column', 'top_n', 'ax']",,,,,,,,,eda_functions.py
+plot_numeric_histogram,,"['df', 'column', 'bins', 'ax', 'log_scale']",,,,,,,,,eda_functions.py
+plot_visualization_grid_,,"['visualizations', 'ncols', 'figsize']",,,,,,,,,eda_functions.py
+plot_visualization_grid,,"['visualizations', 'ncols', 'figsize', 'max_rows']",,,,,,,,,eda_functions.py
 review_dataset_lvl1,"Function used to provide a Level 1 assessment of
 the dataset through descriptive statistics,
 distribution analysis and visualizations.","['df', 'top_n', 'min_top_count']",dict: Numerical Columns Text Columns,,,"1. Calculate descriptive statistics.
@@ -35,10 +38,6 @@ recommend_log_scale
 plot_numeric_histogram
 plot_categorical_bar_frequency_distribution
 plot_visualization_grid",eda_functions.py
-plot_categorical_bar_frequency_distribution,,"['df', 'column', 'top_n', 'ax']",,,,,,,,,eda_functions.py
-plot_numeric_histogram,,"['df', 'column', 'bins', 'ax', 'log_scale']",,,,,,,,,eda_functions.py
-plot_visualization_grid_,,"['visualizations', 'ncols', 'figsize']",,,,,,,,,eda_functions.py
-plot_visualization_grid,,"['visualizations', 'ncols', 'figsize', 'max_rows']",,,,,,,,,eda_functions.py
 review_dataset_lvl2,,"['df', 'exclude_columns', 'top_n']",,,,,,,,,eda_functions.py
 InspectFunction,,['function_name'],,,,,,,,,utility_functions.py
 extract_tables_from_db,,"['db_name', 'table_dictionary_source', 'include_columns', 'exclude_schemas']",,,,,,,,,utility_functions.py
@@ -104,7 +103,7 @@ ReadTextFiles,,"['file_name', 'read', 'encoding', 'errors']",,,,,,,,,filesystem_
 extract_py_folder_from_git_repo,,"['folder_git_url', 'output_location']",,,,,,,,,filesystem_tools.py
 copy_os_folder,Function which copies all files of a certain extension in one folder and moves them to another.,"['source', 'destinition', 'extension', 'exclude_file_list']",Copies Files from one folder to another,09-Sep-26,09-Sep-26,TBD,TBD,TBD,None,shutil,filesystem_tools.py
 dataframe_to_dict,,['df'],,,,,,,,,df_creation_maint.py
-dict_to_dataframe,,['data'],,,,,,,,,df_creation_maint.py
+dict_to_dataframe,,"['dict_', 'dict_is_structured', 'index_name']",,,,,,,,,df_creation_maint.py
 df_compare,"Function which compares the Column Structure of 2 Dataframe. When a Primary Key List is Included, it will also test at a Element level the equivalency of information contained within","['df', 'df1', 'primary_key_list']",df,26-Sep-26,26-Sep-26,TBD,TBD,"df_compare(df, df1)
 df_compare(df,df1,['Function','Folder'])","This is to set Structure and changes in information at a high level. For a more granular understanding of data level change, refer to EDA functions.","binary_complex_equivalency
 visualize_dataframe_in_notebook
@@ -217,14 +216,9 @@ measurement_framework_slide,,"['data', 'images', 'color_dict', 'font_path', 'exp
 measurement_examples_slide,,"['data', 'images', 'color_dict', 'font_loader', 'export_file', 'width', 'height']",,,,,,,,,storytelling_presentation.py
 meaningful_metrics_slide,,"['data', 'color_dict', 'font_loader']",,,,,,,,,storytelling_presentation.py
 generate_storytelling_presentation,,"['presentation_dict', 'performance_df', 'df_assessment', 'target_final_assessment', 'process_df', 'export_file']",,,,,,,,,storytelling_presentation.py
-sample_knowledge_test_single_df,,"['base_df', 'pause', 'test_name']",,,,,,,,,d_daily_test.py
-test_previous_errors,,"['max_correct', 'max_incorrect']",,,,,,,,,d_daily_test.py
-add_word_quote,"Function to add a new Word, Quote, Scripture, Proverb or Concept and Definition to Daily Test.","['word', 'text', 'classification']",Nil (Adds new record to excel file),05-Oct-26,05-Oct-26,TBD,TBD,"add_word_quote(
-'Latent',
-'Present or existing but not currently visible, active, or apparent, although capable of becoming evident or developing in the future.',
-'Word'
-)",None,None,d_daily_test.py
-d_daily_test,,"['words', 'sample', 'pause', 'exclude_processes']",,,,,,,,,d_daily_test.py
+daily_test_add_manual_record,,"['word_list', 'classification', 'file_location', 'def_df', 'word_quote_df', 'date_dt']",,,,,,,,,d_daily_test.py
+daily_test_automated_add_records,,"['new_records_dict', 'def_df', 'word_quote_df']",,,,,,,,,d_daily_test.py
+test_daily_knowledge,,"['file_location', 'minimum_correct_records', 'correct_sample']",,,,,,,,,d_daily_test.py
 t_value_test,,"['df', 'observed_col', 'mean_col', 'std_col', 'observations', 'confidence_level', 'alternative']",,,,,,,,,statistical_analysis.py
 welch_t_test,,"['df', 'observed_mean_col', 'observed_std_col', 'observed_n_col', 'reference_mean_col', 'reference_std_col', 'reference_n_col', 'confidence_level', 'alternative']",,,,,,,,,statistical_analysis.py
 predictive_t_test,,"['df', 'observed_col', 'mean_col', 'std_col', 'observations', 'confidence_level', 'alternative']",,,,,,,,,statistical_analysis.py
@@ -287,6 +281,14 @@ JupyterNotebookMarkdown,,"['df', 'return_value']",Conditional on Return Value. P
 generate_summary_status,,['project_dict'],,,,,,,,,archive.py
 create_ml_dictionary_template,,['df'],,,,,,,,,archive.py
 generate_summary_status,,['project_dict'],,,,,,,,,archive.py
+sample_knowledge_test_single_df,,"['base_df', 'pause', 'test_name']",,,,,,,,,archive.py
+test_previous_errors,,"['max_correct', 'max_incorrect']",,,,,,,,,archive.py
+add_word_quote,"Function to add a new Word, Quote, Scripture, Proverb or Concept and Definition to Daily Test.","['word', 'text', 'classification']",Nil (Adds new record to excel file),05-Oct-26,05-Oct-26,TBD,TBD,"add_word_quote(
+'Latent',
+'Present or existing but not currently visible, active, or apparent, although capable of becoming evident or developing in the future.',
+'Word'
+)",None,None,archive.py
+d_daily_test,,"['words', 'sample', 'pause', 'exclude_processes']",,,,,,,,,archive.py
 txt_to_python,Function Used to Import .txt or .py File into Python.,"['file_name', 'encoding']",Dataframe,3-Dec-25,3-Dec-25,OS Folder Management,File Management,"location = '/Users/derekdewald/Documents/Python/Github_Repo/d_py_functions/DFProcessing.py'
 file = TextFileImport(location)",,,object_rendering.py
 export_formatted_df_to_single_xlsx,Function Used to Simplify the required formating to a excel output from Python to Excel,"['df', 'file_name', 'sheet_name', 'index', 'freeze_header', 'column_formats']",TBD,28-Aug-26,28-Aug-26,TBD,TBD,TBD,None,None,object_rendering.py
@@ -301,7 +303,7 @@ review_dataset_lvl0,"Function used to provide a level 0 assessment of the data t
 Used as Step 1 in Exploratory Data Analysis.","['df', 'print_']",rendered_object,09-Oct-26,03-Nov-26,TBD,TBD,test = review_dataset_lvl0(df),None,"visualize_dataframe_in_notebook
 display
 Markdown",data_preparation.py
-dc_imputer,Function which enables the quick imputation of a Column,"['df', 'column', 'impute_type', 'constant', 'include_explanation']",None,27-Nov-26,27-Nov-26,TBD,TBD,TBD,None,None,data_preparation.py
+df_column_imputer,Function which enables the quick imputation of a Column,"['df', 'column', 'impute_type', 'constant', 'include_explanation']",None,27-Nov-26,27-Nov-26,TBD,TBD,TBD,None,None,data_preparation.py
 FunctionToSTR,,['func'],list date_created:17-Dec-25 date_last_modified: 17-Dec-25 classification:TBD sub_classification:TBD,,,,,"from data_d_strings import template_doc_string_print
 FunctionToSTR(template_doc_string_print)",,,text_parsing.py
 compare_function,,"['func1', 'func2', 'additional_records', 'strip_docstring']",Object Type date_created:17-Dec-25 date_last_modified: 17-Dec-25 classification:TBD sub_classification:TBD,,,,,Example Function Call,,,text_parsing.py

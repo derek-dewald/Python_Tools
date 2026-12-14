@@ -18,12 +18,19 @@ def dataframe_to_dict(df):
         "data": df.astype(object).where(pd.notna(df), None).values.tolist()
     }
 
-def dict_to_dataframe(data):
+def dict_to_dataframe(
+    dict_,
+    dict_is_structured=False,
+    index_name='VARAIBLE'
+        ):
     """
     Reconstruct a DataFrame from a dictionary.
     """
-    return pd.DataFrame(
-        data=data["data"],
-        columns=data["columns"],
-        index=data["index"]
-    )
+    if dict_is_structured:
+        return pd.DataFrame(
+            data=dict_["data"],
+            columns=dict_["columns"],
+            index=dict_["index"]
+        )
+    else:
+        return pd.DataFrame(dict_.values(),index=dict_.keys()).reset_index().rename(columns={'index':index_name})

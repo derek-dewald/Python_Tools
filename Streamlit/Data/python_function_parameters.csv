@@ -33,9 +33,6 @@ feature_engineering.py,clip_distribution,column_name,str,Name of the numeric col
 feature_engineering.py,clip_distribution,new_column_name,str,Name of the resulting column. Defaults to the original column name with '_CLIPPED'.
 feature_engineering.py,clip_distribution,head,float,Upper boundary (ceiling). Values exceeding this threshold are replaced with the threshold. Defaults to None.
 feature_engineering.py,clip_distribution,tail,float,Lower boundary (floor). Values below this threshold are replaced with the threshold. Defaults to None.
-eda_functions.py,review_dataset_lvl1,df,dataframe,Dataset.
-eda_functions.py,review_dataset_lvl1,top_n,int,Number of Variables to include the Top Observation in right most column of Dataset.
-eda_functions.py,review_dataset_lvl1,min_top_count,int,Minimum Number of records which must be present in dataset in order to include in output.
 eda_functions.py,plot_categorical_bar_frequency_distribution,df,,
 eda_functions.py,plot_categorical_bar_frequency_distribution,column,,
 eda_functions.py,plot_categorical_bar_frequency_distribution,top_n,,
@@ -48,11 +45,11 @@ eda_functions.py,plot_visualization_grid,visualizations,,
 eda_functions.py,plot_visualization_grid,ncols,,
 eda_functions.py,plot_visualization_grid,figsize,,
 eda_functions.py,classify_distribution,skew,,
+eda_functions.py,classify_kurtosis,kurtosis,,
+eda_functions.py,classify_outliers,outlier_pct,,
+eda_functions.py,classify_concentration,dominant_pct,,
 eda_functions.py,recommend_log_scale,s,,
 eda_functions.py,recommend_log_scale,threshold,,
-eda_functions.py,review_dataset_lvl1,df,dataframe,Dataset.
-eda_functions.py,review_dataset_lvl1,top_n,int,Number of top observations to include.
-eda_functions.py,review_dataset_lvl1,min_top_count,int,Minimum frequency required for top observations.
 eda_functions.py,plot_categorical_bar_frequency_distribution,df,,
 eda_functions.py,plot_categorical_bar_frequency_distribution,column,,
 eda_functions.py,plot_categorical_bar_frequency_distribution,top_n,,
@@ -69,6 +66,9 @@ eda_functions.py,plot_visualization_grid,visualizations,,
 eda_functions.py,plot_visualization_grid,ncols,,
 eda_functions.py,plot_visualization_grid,figsize,,
 eda_functions.py,plot_visualization_grid,max_rows,,
+eda_functions.py,review_dataset_lvl1,df,dataframe,Dataset.
+eda_functions.py,review_dataset_lvl1,top_n,int,Number of top observations to include.
+eda_functions.py,review_dataset_lvl1,min_top_count,int,Minimum frequency required for top observations.
 eda_functions.py,review_dataset_lvl2,df,,
 eda_functions.py,review_dataset_lvl2,exclude_columns,,
 eda_functions.py,review_dataset_lvl2,top_n,,
@@ -186,7 +186,9 @@ filesystem_tools.py,copy_os_folder,destinition,,
 filesystem_tools.py,copy_os_folder,extension,str,Type of file to be copied
 filesystem_tools.py,copy_os_folder,exclude_file_list,list,List of file names which can be excluded from copy
 df_creation_maint.py,dataframe_to_dict,df,,
-df_creation_maint.py,dict_to_dataframe,data,,
+df_creation_maint.py,dict_to_dataframe,dict_,,
+df_creation_maint.py,dict_to_dataframe,dict_is_structured,,
+df_creation_maint.py,dict_to_dataframe,index_name,,
 data_validation.py,df_compare,df,,
 data_validation.py,df_compare,df1,,
 data_validation.py,df_compare,primary_key_list,list,List of Elements to Merge DataFrame on. If left blank it will only test column structure of Dataframes.
@@ -435,18 +437,18 @@ storytelling_presentation.py,generate_storytelling_presentation,df_assessment,,
 storytelling_presentation.py,generate_storytelling_presentation,target_final_assessment,,
 storytelling_presentation.py,generate_storytelling_presentation,process_df,,
 storytelling_presentation.py,generate_storytelling_presentation,export_file,,
-d_daily_test.py,sample_knowledge_test_single_df,base_df,,
-d_daily_test.py,sample_knowledge_test_single_df,pause,,
-d_daily_test.py,sample_knowledge_test_single_df,test_name,,
-d_daily_test.py,test_previous_errors,max_correct,,
-d_daily_test.py,test_previous_errors,max_incorrect,,
-d_daily_test.py,add_word_quote,word,str,Word to be added.
-d_daily_test.py,add_word_quote,text,str,Definition of word
-d_daily_test.py,add_word_quote,classification,str,"Classification of Type, choices include Word, Quote, Scripture, Proverb or Concept and Definition"
-d_daily_test.py,d_daily_test,words,,
-d_daily_test.py,d_daily_test,sample,,
-d_daily_test.py,d_daily_test,pause,,
-d_daily_test.py,d_daily_test,exclude_processes,,
+d_daily_test.py,daily_test_add_manual_record,word_list,,
+d_daily_test.py,daily_test_add_manual_record,classification,,
+d_daily_test.py,daily_test_add_manual_record,file_location,,
+d_daily_test.py,daily_test_add_manual_record,def_df,,
+d_daily_test.py,daily_test_add_manual_record,word_quote_df,,
+d_daily_test.py,daily_test_add_manual_record,date_dt,,
+d_daily_test.py,daily_test_automated_add_records,new_records_dict,,
+d_daily_test.py,daily_test_automated_add_records,def_df,,
+d_daily_test.py,daily_test_automated_add_records,word_quote_df,,
+d_daily_test.py,test_daily_knowledge,file_location,,
+d_daily_test.py,test_daily_knowledge,minimum_correct_records,,
+d_daily_test.py,test_daily_knowledge,correct_sample,,
 statistical_analysis.py,t_value_test,df,,
 statistical_analysis.py,t_value_test,observed_col,,
 statistical_analysis.py,t_value_test,mean_col,,
@@ -537,6 +539,18 @@ archive.py,JupyterNotebookMarkdown,return_value,,
 archive.py,generate_summary_status,project_dict,,
 archive.py,create_ml_dictionary_template,df,,
 archive.py,generate_summary_status,project_dict,,
+archive.py,sample_knowledge_test_single_df,base_df,,
+archive.py,sample_knowledge_test_single_df,pause,,
+archive.py,sample_knowledge_test_single_df,test_name,,
+archive.py,test_previous_errors,max_correct,,
+archive.py,test_previous_errors,max_incorrect,,
+archive.py,add_word_quote,word,str,Word to be added.
+archive.py,add_word_quote,text,str,Definition of word
+archive.py,add_word_quote,classification,str,"Classification of Type, choices include Word, Quote, Scripture, Proverb or Concept and Definition"
+archive.py,d_daily_test,words,,
+archive.py,d_daily_test,sample,,
+archive.py,d_daily_test,pause,,
+archive.py,d_daily_test,exclude_processes,,
 object_rendering.py,txt_to_python,file_name,str,"Name of File, including path location for import"
 object_rendering.py,txt_to_python,encoding,str,Encoding to be applied by With Open call. Default is utf-8.
 object_rendering.py,export_formatted_df_to_single_xlsx,df,dataframe,Any Dataframe
@@ -580,11 +594,11 @@ external_connections.py,extract_py_folder_from_git_repo,output_location,str,"Loc
 external_connections.py,extract_py_folder_from_git_repo,file_extension,str,Filter Applied to limit types of file
 data_preparation.py,review_dataset_lvl0,df,dataframe,Dataset.
 data_preparation.py,review_dataset_lvl0,print_,,
-data_preparation.py,dc_imputer,df,df,Dataframe
-data_preparation.py,dc_imputer,column,str,Name of Column to Impute
-data_preparation.py,dc_imputer,impute_type,str,Type of Imputation based on Dictionary.
-data_preparation.py,dc_imputer,constant,int,Number to use as Constant Impute
-data_preparation.py,dc_imputer,include_explanation,Binary,Whether a Explanation is included.
+data_preparation.py,df_column_imputer,df,df,Dataframe
+data_preparation.py,df_column_imputer,column,str,Name of Column to Impute
+data_preparation.py,df_column_imputer,impute_type,str,Type of Imputation based on Dictionary.
+data_preparation.py,df_column_imputer,constant,int,Number to use as Constant Impute
+data_preparation.py,df_column_imputer,include_explanation,Binary,Whether a Explanation is included.
 text_parsing.py,FunctionToSTR,func,function,Python Function
 text_parsing.py,compare_function,func1,function,Python Function
 text_parsing.py,compare_function,func2,function,Python Function

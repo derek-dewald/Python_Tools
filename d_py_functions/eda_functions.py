@@ -11,141 +11,6 @@ import pandas as pd
 
 import matplotlib.pyplot as plt
 
-def review_dataset_lvl1( df, top_n=5, min_top_count=10 ):
-    '''
-    Definition:
-        Function used to provide a level 1 assessment of the data to understand a mimimum state of the dataset. 
-        Used as Step 1 in Exploratory Data Analysis.
-    Parameters:
-        df(dataframe): Dataset.
-        top_n(int): Number of Variables to include the Top Observation in right most column of Dataset.
-        min_top_count(int): Minimum Number of records which must be present in dataset in order to include in output.
-    Returns:
-        dict, df
-    Date Created:
-        09-Oct-26
-    Date Last Modified:
-        09-Oct-26
-    Process:
-        TBD
-    Categorization:
-        TBD
-    Usage:
-        test = review_dataset_lvl1(df)
-    Notes:
-        None
-    Required Functions:
-        visualize_dataframe_in_notebook
-        display
-        Markdown
-    
-    '''
-    records = []
-    
-    for column in df.columns:
-    
-        s = df[column]
-        numeric = pd.api.types.is_numeric_dtype(s)
-    
-        is_empty_record = s[(s.isna())|((s==""))]
-    
-        record = {
-            'VARIABLE': column,
-            'DTYPE': str(s.dtype),
-            'COUNT': s.count(),
-            'UNIQUE': s.nunique(dropna=True),
-            'NULL_COUNT':s.isna().sum(),           
-            'ZERO_COUNT':(s==0).sum(),
-            'BLANK_COUNT':(s=='').sum(),
-            'NULL_BLANK_COUNT': len(is_empty_record),
-            'NULL_BLANK_PCT': (len(is_empty_record) / len(s))*100 if s.count() > 0 else np.nan,
-        }
-        text_columns = list(record.keys())
-    
-        if numeric:
-            q01 = s.quantile(.01)
-            q05 = s.quantile(.05)
-            q25 = s.quantile(.25)
-            q50 = s.quantile(.50)
-            q75 = s.quantile(.75)
-            q95 = s.quantile(.95)
-            q99 = s.quantile(.99)
-    
-            record.update({
-                # Central tendency
-                'MEAN': s.mean(),
-                'MEDIAN': q50,
-    
-                # Variation
-                'STD': s.std(),
-    
-                # Range / Percentiles
-                'Q1': q25,
-                'Q2': q50,
-                'Q3': q75,            
-                'MIN': s.min(),
-                'MAX': s.max(),
-                'P01': q01,
-                'P05': q05,
-                'P95': q95,
-                'P99': q99
-            })
-                
-        vc = s.value_counts(dropna=False)
-
-        vc = vc[vc >= min_top_count]
-        
-        for i in range(top_n):
-            record[f'TOP_{i+1}'] = np.nan
-    
-        for i, (value, count) in enumerate(vc.head(top_n).items()):
-            pct = count / len(s) * 100
-            record[f'TOP_{i+1}'] = f'{value}: {count:,} ({pct:.2f}%)'
-        records.append(record)
-        
-    result = pd.DataFrame(records)
-
-    try:
-        cols = list(result.drop([ 'TOP_1', 'TOP_2','TOP_3', 'TOP_4', 'TOP_5'],axis=1).columns)
-        cols.extend([ 'TOP_1', 'TOP_2','TOP_3', 'TOP_4', 'TOP_5'])
-        result = result[cols]
-    except:
-        pass
-    numeric_columns = [column for column in df.columns if pd.api.types.is_numeric_dtype(df[column])]
-    numerical_col_df = result[result['VARIABLE'].isin(numeric_columns)]
-    text_columns.extend([f'TOP_{i+1}' for i in range(top_n)])
-    text_col_df      = result[~result['DTYPE'].isin(['int64','float64'])][text_columns]
-    
-    display(Markdown('## Results'))
-    display(Markdown('## Numeric Columns'))
-    visualize_dataframe_in_notebook(
-        numerical_col_df,
-        show_as_int=['ZERO_COUNT','NULL_COUNT','UNIQUE','COUNT'],
-        show_as_number=['MEAN','MEDIAN','STD','IQR','SKEW','MIN','MAX','P01','P05','Q1','Q2','Q3','P95','P99']
-    )
-
-    numeric_graph_objects = []
-    for column in numerical_col_df['VARIABLE'].unique().tolist():
-        numeric_graph_objects.append(plot_numeric_histogram(df,column))
-    plot_visualization_grid(numeric_graph_objects)
-    
-    display(Markdown('## Non Numeric Columns'))
-    
-    visualize_dataframe_in_notebook(
-        text_col_df)
-
-    # Visualize Graphs
-    # Numeric
-
-    # Non Numerci
-    text_graph_objects = []
-    for column in text_col_df['VARIABLE'].unique().tolist():
-        text_graph_objects.append(plot_categorical_bar_frequency_distribution(df,column))
-    plot_visualization_grid(text_graph_objects)
-
-    
-    return {"Numerical Columns":numerical_col_df,'Text Columns':text_col_df}
-
 def plot_categorical_bar_frequency_distribution(df, column, top_n=10, ax=None):
 
     counts = (
@@ -308,7 +173,59 @@ def classify_distribution(skew):
     else:
         return 'Highly Right Skewed'
 
+def classify_kurtosis(kurtosis):
+    """
+    Classify the tail characteristics of a numeric
+    distribution using excess kurtosis.
+    """
 
+    if pd.isna(kurtosis):
+        return 'Undefined'
+    elif kurtosis < -1:
+        return 'Light Tailed'
+    elif kurtosis <= 1:
+        return 'Moderate Tails'
+    elif kurtosis <= 3:
+        return 'Heavy Tailed'
+    else:
+        return 'Very Heavy Tailed'
+
+def classify_outliers(outlier_pct):
+    """
+    Classify the prevalence of statistical outliers
+    within a numeric distribution.
+    """
+
+    if pd.isna(outlier_pct):
+        return 'Undefined'
+    elif outlier_pct == 0:
+        return 'None'
+    elif outlier_pct <= 1:
+        return 'Low'
+    elif outlier_pct <= 5:
+        return 'Moderate'
+    elif outlier_pct <= 10:
+        return 'High'
+    else:
+        return 'Very High'
+
+def classify_concentration(dominant_pct):
+    """
+    Classify the concentration of observations
+    around the most frequently occurring value.
+    """
+
+    if pd.isna(dominant_pct):
+        return 'Undefined'
+    elif dominant_pct < 50:
+        return 'Low'
+    elif dominant_pct < 80:
+        return 'Moderate'
+    elif dominant_pct < 95:
+        return 'High'
+    else:
+        return 'Very High'
+    
 # ============================================================
 # HELPER: RECOMMEND LOGARITHMIC SCALE
 # ============================================================
@@ -349,279 +266,6 @@ def recommend_log_scale(s, threshold=20):
         return False
 
     return bool((p99 / p50) > threshold)
-
-
-# ============================================================
-# LEVEL 1 DATASET REVIEW
-# ============================================================
-
-def review_dataset_lvl1(df, top_n=5, min_top_count=10):
-    '''
-    Definition:
-        Function used to provide a Level 1 assessment of
-        the dataset through descriptive statistics,
-        distribution analysis and visualizations.
-
-    Parameters:
-        df(dataframe): Dataset.
-        top_n(int): Number of top observations to include.
-        min_top_count(int): Minimum frequency required
-                           for top observations.
-
-    Returns:
-        dict:
-            Numerical Columns
-            Text Columns
-
-    Process:
-        1. Calculate descriptive statistics.
-        2. Classify numeric distribution shape.
-        3. Recommend logarithmic visualization.
-        4. Display numeric and categorical summaries.
-        5. Plot standard distributions (N x 3).
-        6. Plot linear/log comparisons (N x 2).
-        7. Plot categorical distributions (N x 3).
-
-    Required Functions:
-        visualize_dataframe_in_notebook
-        classify_distribution
-        recommend_log_scale
-        plot_numeric_histogram
-        plot_categorical_bar_frequency_distribution
-        plot_visualization_grid
-    '''
-
-    records = []
-
-    for column in df.columns:
-
-        s = df[column]
-        numeric = pd.api.types.is_numeric_dtype(s)
-
-        record = {
-            'VARIABLE': column,
-            'DTYPE': str(s.dtype),
-            'COUNT': s.count(),
-            'UNIQUE': s.nunique(dropna=True)
-        }
-
-        # ----------------------------------------------------
-        # Numeric descriptive statistics
-        # ----------------------------------------------------
-
-        if numeric:
-
-            q01 = s.quantile(.01)
-            q05 = s.quantile(.05)
-            q25 = s.quantile(.25)
-            q50 = s.quantile(.50)
-            q75 = s.quantile(.75)
-            q95 = s.quantile(.95)
-            q99 = s.quantile(.99)
-
-            skew = s.skew()
-
-            record.update({
-
-                # Central tendency
-                'MEAN': s.mean(),
-                'MEDIAN': q50,
-
-                # Variation
-                'STD': s.std(),
-                'IQR': q75 - q25,
-                'SKEW': skew,
-                'KURTOSIS': s.kurt(),
-
-                # Distribution characteristics
-                'DISTRIBUTION': classify_distribution(skew),
-                'LOG_RECOMMENDED': recommend_log_scale(s),
-                'ZERO_PCT': s.eq(0).mean() * 100,
-                'ZERO_INFLATED': s.eq(0).mean() > .30,
-
-                # Range / Percentiles
-                'Q1': q25,
-                'Q2': q50,
-                'Q3': q75,
-                'MIN': s.min(),
-                'MAX': s.max(),
-                'P01': q01,
-                'P05': q05,
-                'P95': q95,
-                'P99': q99
-            })
-
-        # ----------------------------------------------------
-        # Top observations
-        # ----------------------------------------------------
-
-        vc = s.value_counts(dropna=False)
-        vc = vc[vc >= min_top_count]
-
-        for i in range(top_n):
-            record[f'TOP_{i+1}'] = np.nan
-
-        for i, (value, count) in enumerate(
-            vc.head(top_n).items()
-        ):
-            pct = count / len(s) * 100
-            record[f'TOP_{i+1}'] = (
-                f'{value}: {count:,} ({pct:.2f}%)'
-            )
-
-        records.append(record)
-
-    result = pd.DataFrame(records)
-
-    # --------------------------------------------------------
-    # Organize columns
-    # --------------------------------------------------------
-
-    top_columns = [
-        f'TOP_{i+1}' for i in range(top_n)
-    ]
-
-    result = result[
-        [c for c in result.columns if c not in top_columns]
-        + top_columns
-    ]
-
-    numeric_columns = [
-        column for column in df.columns
-        if pd.api.types.is_numeric_dtype(df[column])
-    ]
-
-    numerical_col_df = result[
-        result['VARIABLE'].isin(numeric_columns)
-    ].drop(columns=['DTYPE', 'COUNT'])
-
-    text_columns = [
-        'VARIABLE', 'DTYPE', 'COUNT', 'UNIQUE'
-    ] + top_columns
-
-    text_col_df = result[
-        ~result['VARIABLE'].isin(numeric_columns)
-    ][text_columns]
-
-    # --------------------------------------------------------
-    # Display numeric summary
-    # --------------------------------------------------------
-
-    display(Markdown('## Results'))
-    display(Markdown('## Numeric Columns'))
-
-    visualize_dataframe_in_notebook(
-        numerical_col_df,
-        show_as_int=['UNIQUE'],
-        show_as_number=[
-            'MEAN', 'MEDIAN', 'STD', 'IQR',
-            'SKEW', 'KURTOSIS', 'ZERO_PCT',
-            'MIN', 'MAX', 'P01', 'P05',
-            'Q1', 'Q2', 'Q3', 'P95', 'P99'
-        ]
-    )
-
-    # --------------------------------------------------------
-    # Separate numeric visualizations
-    # --------------------------------------------------------
-
-    standard_graphs = []
-    log_comparison_graphs = []
-
-    for column in numerical_col_df['VARIABLE'].unique():
-
-        if recommend_log_scale(df[column]):
-
-            # Linear graph
-            log_comparison_graphs.append(
-                plot_numeric_histogram(
-                    df,
-                    column,
-                    log_scale=False
-                )
-            )
-
-            # Logarithmic graph
-            log_comparison_graphs.append(
-                plot_numeric_histogram(
-                    df,
-                    column,
-                    log_scale=True
-                )
-            )
-
-        else:
-
-            standard_graphs.append(
-                plot_numeric_histogram(
-                    df,
-                    column,
-                    log_scale=False
-                )
-            )
-
-    # --------------------------------------------------------
-    # Standard distributions: N x 3
-    # --------------------------------------------------------
-
-    if standard_graphs:
-
-        display(Markdown(
-            '### Standard Distributions'
-        ))
-
-        plot_visualization_grid(
-            standard_graphs,
-            ncols=3,
-            figsize=(6, 4)
-        )
-
-    # --------------------------------------------------------
-    # Logarithmic comparisons: N x 2
-    # --------------------------------------------------------
-
-    if log_comparison_graphs:
-
-        display(Markdown(
-            '### Logarithmic Distribution Comparisons'
-        ))
-
-        plot_visualization_grid(
-            log_comparison_graphs,
-            ncols=2,
-            figsize=(7, 4)
-        )
-
-    # --------------------------------------------------------
-    # Non-numeric columns
-    # --------------------------------------------------------
-
-    display(Markdown('## Non Numeric Columns'))
-
-
-    text_graph_objects = []
-
-    for column in [x for x in text_col_df['VARIABLE'].unique() if x not in ['MEMBERNBR']]:
-
-        text_graph_objects.append(
-            plot_categorical_bar_frequency_distribution(
-                df,
-                column
-            )
-        )
-
-    if text_graph_objects:
-
-        plot_visualization_grid(
-            text_graph_objects,
-            ncols=3,
-            figsize=(6, 4)
-        )
-
-    return {
-        'Numerical Columns': numerical_col_df,
-        'Text Columns': text_col_df
-    }
 
 
 # ============================================================
@@ -895,6 +539,348 @@ def plot_visualization_grid(
 
         plt.show()
         plt.close(fig)
+
+
+
+
+
+
+
+# ============================================================
+# LEVEL 1 DATASET REVIEW
+# ============================================================
+
+def review_dataset_lvl1(df, top_n=5, min_top_count=10):
+    '''
+    Definition:
+        Function used to provide a Level 1 assessment of
+        the dataset through descriptive statistics,
+        distribution analysis and visualizations.
+
+    Parameters:
+        df(dataframe): Dataset.
+        top_n(int): Number of top observations to include.
+        min_top_count(int): Minimum frequency required
+                           for top observations.
+
+    Returns:
+        dict:
+            Numerical Columns
+            Text Columns
+
+    Process:
+        1. Calculate descriptive statistics.
+        2. Classify numeric distribution shape.
+        3. Recommend logarithmic visualization.
+        4. Display numeric and categorical summaries.
+        5. Plot standard distributions (N x 3).
+        6. Plot linear/log comparisons (N x 2).
+        7. Plot categorical distributions (N x 3).
+
+    Required Functions:
+        visualize_dataframe_in_notebook
+        classify_distribution
+        recommend_log_scale
+        plot_numeric_histogram
+        plot_categorical_bar_frequency_distribution
+        plot_visualization_grid
+    '''
+
+    records = []
+
+    for column in df.columns:
+
+        s = df[column]
+        numeric = pd.api.types.is_numeric_dtype(s)
+        vc_non_null = s.value_counts(dropna=True)
+
+        dominant_pct = (vc_non_null.iloc[0] / s.count() * 100 if s.count() > 0 else np.nan)
+
+        record = {
+            'VARIABLE': column,
+            'DTYPE': str(s.dtype),
+            'COUNT': s.count(),
+            'UNIQUE': s.nunique(dropna=True)
+        }
+
+        # ----------------------------------------------------
+        # Numeric descriptive statistics
+        # ----------------------------------------------------
+
+        if numeric:
+
+            q01 = s.quantile(.01)
+            q05 = s.quantile(.05)
+            q25 = s.quantile(.25)
+            q50 = s.quantile(.50)
+            q75 = s.quantile(.75)
+            q95 = s.quantile(.95)
+            q99 = s.quantile(.99)
+
+            skew = s.skew()
+            kurtosis = s.kurt()
+            iqr = q75 - q25
+
+            lower_bound = q25 - 1.5 * iqr
+            upper_bound = q75 + 1.5 * iqr
+
+            outlier_count = (
+                (s < lower_bound) | (s > upper_bound)
+            ).sum()
+
+            outlier_pct = (
+                outlier_count / s.count() * 100
+                if s.count() > 0 else np.nan
+            )
+
+            record.update({
+
+                # Central tendency
+                'MEAN': s.mean(),
+                'MEDIAN': q50,
+
+
+                # Variation
+                'STD': s.std(),
+                'IQR': iqr,
+                'SKEW': skew,
+                'KURTOSIS': kurtosis,
+
+                # Distribution characteristics
+                'SKEW_DIST': classify_distribution(skew),
+                'KURT_DIST': classify_kurtosis(kurtosis),
+                'OUTLIER_SEVERITY': classify_outliers(outlier_pct),
+                'CONCENTRATION': classify_concentration(dominant_pct),
+                'LOG_RECOMMENDED': recommend_log_scale(s),
+                'ZERO_PCT': s.eq(0).mean() * 100,
+                'ZERO_INFLATED': s.eq(0).mean() > .30,
+
+                # Statistical Outliers
+                'OUTLIER_PCT': outlier_pct,
+                # Statistical Outliers
+
+                # Dominant Value
+                'DOMINANT_VALUE_PCT': dominant_pct,
+                
+                # Range / Percentiles
+                'Q1': q25,
+                'Q2': q50,
+                'Q3': q75,
+                'MIN': s.min(),
+                'MAX': s.max(),
+                'P01': q01,
+                'P05': q05,
+                'P95': q95,
+                'P99': q99
+            })
+        else:
+            rare_category_count = np.nan
+            rare_category_pct = np.nan
+            
+            if s.count() > 0:
+                category_frequency = vc_non_null / s.count()
+                rare_category_count = (category_frequency < .01).sum()
+                rare_category_pct = (rare_category_count / s.nunique() * 100)
+
+            record.update({                
+                'RARE_CATEGORY_COUNT': rare_category_count,
+                'RARE_CATEGORY_PCT': rare_category_pct
+            })
+            
+        # ----------------------------------------------------
+        # Top observations
+        # ----------------------------------------------------
+
+        vc = s.value_counts(dropna=False)
+        vc = vc[vc >= min_top_count]
+
+        for i in range(top_n):
+            record[f'TOP_{i+1}'] = np.nan
+
+        for i, (value, count) in enumerate(
+            vc.head(top_n).items()
+        ):
+            pct = count / len(s) * 100
+            record[f'TOP_{i+1}'] = (
+                f'{value}: {count:,} ({pct:.2f}%)'
+            )
+
+        records.append(record)
+
+    result = pd.DataFrame(records)
+
+    ########## Create Model Readiness Assessment ##########
+
+    # where columns are not created
+    for column in ['SKEW_DIST','KURT_DIST','OUTLIER_SEVERITY','CONCENTRATION','RARE_CATEGORY_COUNT']:
+        if column not in result.columns:
+            result[column] = np.nan
+
+    skew_df = result[result['SKEW_DIST'].isin(['Highly Left Skewed','Highly Right Skewed'])]
+    kurt_df = result[result['KURT_DIST'].isin(['Light Tailed','Heavy Tailed','Very Heavy Tailed'])]
+    outlier_df = result[result['OUTLIER_SEVERITY'].isin(['High','Very High'])]
+    concentration_df = result[(result['CONCENTRATION'] == 'Very High')&(result['UNIQUE'] >= 10)]
+    rare_df = result[result['RARE_CATEGORY_COUNT'] > 0]
+    
+    result['LVL1_MODEL_READINESS'] = 'Passed Level 1'
+
+    result.loc[skew_df.index.union(kurt_df.index).union(outlier_df.index).union(concentration_df.index).union(rare_df.index),'LVL1_MODEL_READINESS'] = 'Manual Validation Required'
+
+    # --------------------------------------------------------
+    # Organize columns
+    # --------------------------------------------------------
+
+    top_columns = [
+        f'TOP_{i+1}' for i in range(top_n)
+    ]
+
+    result = result[
+        [c for c in result.columns if c not in top_columns]
+        + top_columns
+    ]
+
+    numeric_columns = [
+        column for column in df.columns
+        if pd.api.types.is_numeric_dtype(df[column])
+    ]
+
+    numerical_col_df = result[
+        result['VARIABLE'].isin(numeric_columns)
+    ].drop(columns=['DTYPE', 'COUNT'])
+
+    text_columns = [
+        'VARIABLE', 'DTYPE', 'COUNT', 'UNIQUE','RARE_CATEGORY_COUNT','RARE_CATEGORY_PCT','LVL1_MODEL_READINESS'
+        ] + top_columns
+
+
+    text_col_df = result[~result['VARIABLE'].isin(numeric_columns)].reindex(columns=text_columns)
+    
+    # --------------------------------------------------------
+    # Display numeric summary
+    # --------------------------------------------------------
+
+    display(Markdown('## Results'))
+    display(Markdown('## Numeric Columns'))
+
+    visualize_dataframe_in_notebook(
+        numerical_col_df,
+        show_as_int=['UNIQUE'],
+        show_as_number=[
+            'MEAN', 'MEDIAN', 'STD', 'IQR',
+            'SKEW', 'KURTOSIS', 'ZERO_PCT',
+            'MIN', 'MAX', 'P01', 'P05',
+            'Q1', 'Q2', 'Q3', 'P95', 'P99'
+        ]
+    )
+
+    # --------------------------------------------------------
+    # Separate numeric visualizations
+    # --------------------------------------------------------
+
+    standard_graphs = []
+    log_comparison_graphs = []
+
+    for column in numerical_col_df['VARIABLE'].unique():
+
+        if recommend_log_scale(df[column]):
+
+            # Linear graph
+            log_comparison_graphs.append(
+                plot_numeric_histogram(
+                    df,
+                    column,
+                    log_scale=False
+                )
+            )
+
+            # Logarithmic graph
+            log_comparison_graphs.append(
+                plot_numeric_histogram(
+                    df,
+                    column,
+                    log_scale=True
+                )
+            )
+
+        else:
+
+            standard_graphs.append(
+                plot_numeric_histogram(
+                    df,
+                    column,
+                    log_scale=False
+                )
+            )
+
+    # --------------------------------------------------------
+    # Standard distributions: N x 3
+    # --------------------------------------------------------
+
+    if standard_graphs:
+
+        display(Markdown(
+            '### Standard Distributions'
+        ))
+
+        plot_visualization_grid(
+            standard_graphs,
+            ncols=3,
+            figsize=(6, 4)
+        )
+
+    # --------------------------------------------------------
+    # Logarithmic comparisons: N x 2
+    # --------------------------------------------------------
+
+    if log_comparison_graphs:
+
+        display(Markdown(
+            '### Logarithmic Distribution Comparisons'
+        ))
+
+        plot_visualization_grid(
+            log_comparison_graphs,
+            ncols=2,
+            figsize=(7, 4)
+        )
+
+    # --------------------------------------------------------
+    # Non-numeric columns
+    # --------------------------------------------------------
+
+    display(Markdown('## Non Numeric Columns'))
+
+
+    text_graph_objects = []
+
+    for column in [x for x in text_col_df['VARIABLE'].unique() if x not in ['MEMBERNBR']]:
+
+        text_graph_objects.append(
+            plot_categorical_bar_frequency_distribution(
+                df,
+                column
+            )
+        )
+
+    if text_graph_objects:
+
+        plot_visualization_grid(
+            text_graph_objects,
+            ncols=3,
+            figsize=(6, 4)
+        )
+
+    return {
+        'Numerical Columns': numerical_col_df,
+        'Text Columns': text_col_df,
+        'Result DF':result
+    }
+
+
+
+
+
+
 
 
 
