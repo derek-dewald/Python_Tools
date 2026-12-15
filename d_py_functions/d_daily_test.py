@@ -49,8 +49,7 @@ def daily_test_add_manual_record(
     # Import Existing Tested Files
     df = pd.read_excel(file_location)
     df.drop('Definition',axis=1,inplace=True)
-    d
-
+    
     # Iterate through Manual Words, first Testing if they are already included.
     for word in word_list:
         if word in df["Word"].tolist():

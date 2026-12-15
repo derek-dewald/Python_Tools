@@ -38,7 +38,7 @@ function(params) {
 
 def create_structured_order(df):
 
-    a = df[df['Categorization'].isin(['Process Step','Taxonomy Node','Topic Node'])][['Process','Categorization','Word']].rename(columns={'Process':"Parent Process",'Word':"Process"})
+    a = df[df['Categorization'].isin(['Process Step','Taxonomy Node','Topic Note','Topic Definition'])][['Process','Categorization','Word']].rename(columns={'Process':"Parent Process",'Word':"Process"})
     b = df[df['Categorization'].isin(['Process','Taxonomy','Topic'])][['Process','Categorization']].reset_index(drop=True)
     
     c = b.merge(a,on='Process',how='left')
@@ -211,33 +211,38 @@ def load_data():
         function_list         = '/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/python_function_list.csv'  
         function_definition   = '/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/python_function_file_definition.csv'  
         parameter_list        = '/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/python_function_parameters.csv'  
-        daily_list            = '/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/d_historical_test_results1.xlsx'
+        ml_tax                = '/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/ml_taxonomy_categories.xlsx'
+        daily_list            = '/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/daily_test_log.xlsx'
+        
+
         
         data_dict['knowledge_base_df'] = pd.read_excel(knowledge_base_xlsx)
         data_dict['google_definition_df'] = pd.read_excel(google_definition)
         data_dict['function_df'] = pd.read_csv(function_list)
-        data_dict['function_def_df'] = pd.read_csv(function_definition)
-        
+        data_dict['function_def_df'] = pd.read_csv(function_definition)  
         data_dict['parameter_df'] = pd.read_csv(parameter_list) 
         data_dict['daily_list_df'] = pd.read_excel(daily_list)
+        data_dict['ml_tax_df'] = pd.read_excel(ml_tax)
         
         print("Local Files Utilized for Knowledge, Consolidated, Process")
 
     except:
-        knowledge_base_xlsx = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/Streamlit/Data/knowledge_base.xlsx"
-        google_definition_csv = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQq1-3cTas8DCWBa2NKYhVFXpl8kLaFDohg0zMfNTAU_Fiw6aIFLWfA5zRem4eSaGPa7UiQvkz05loW/pub?output=csv'        
-        function_list = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/Streamlit/Data/python_function_list.csv"
-        function_definition = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/Streamlit/Data/python_function_file_definition.csv"
-        parameter_list = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/Streamlit/Data/python_function_parameters.csv"
-        daily_list = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/d_testing_folder/d_historical_test_results1.xlsx"
+        knowledge_base_xlsx     = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/Streamlit/Data/knowledge_base.xlsx"
+        google_definition_csv   = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQq1-3cTas8DCWBa2NKYhVFXpl8kLaFDohg0zMfNTAU_Fiw6aIFLWfA5zRem4eSaGPa7UiQvkz05loW/pub?output=csv'        
+        function_list           = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/Streamlit/Data/python_function_list.csv"
+        function_definition     = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/Streamlit/Data/python_function_file_definition.csv"
+        parameter_list          = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/Streamlit/Data/python_function_parameters.csv"
+        ml_tax                  = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/Streamlit/Data/ml_taxonomy_categories.xlsx"
+        daily_list              = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/d_testing_folder/daily_test_log.xlsx"
+        
 
         data_dict['knowledge_base_df'] = pd.read_excel(knowledge_base_xlsx)
         data_dict['google_definition_df'] = pd.read_csv(google_definition_csv)
         data_dict['function_df'] = pd.read_csv(function_list)
         data_dict['function_def_df'] = pd.read_csv(function_definition)
-        data_dict['technical_notes_df'] = pd.read_csv(technical_notes)
         data_dict['parameter_df'] = pd.read_csv(parameter_list) 
         data_dict['daily_list_df'] = pd.read_excel(daily_list)
+        data_dict['ml_tax_df'] = pd.read_excel(ml_tax)
 
     
     # Normalize: keep your existing behavior (everything to string)
@@ -255,7 +260,7 @@ data_dict = load_data()
 st.sidebar.title("Navigation")
 page = st.sidebar.selectbox(
     "Select Page",
-    [ "Home Page", 'Definitions',"Knowledge Base",'Processes, Taxonomy and Topics',"Hierarchy View","Technical Notes",'Functions',"Daily List",'Read Me - Taxonomies']#,'Summarization','ML Models']
+    [ "Home Page", 'Definitions',"Knowledge Base","Hierarchy View","Technical Notes",'Functions',"Daily List",'Read Me - Taxonomies','ML Taxonomy Categories']#,'Summarization','ML Models','Processes, Taxonomy and Topics',]
 )
 
 if page == "Home Page":
@@ -434,112 +439,6 @@ elif page == "Definitions":
                         st.markdown(f"**{field}:**")
                         st.write(v)
 
-
-
-
-
-
-
-# -----------------------------------
-# Daily List
-# -----------------------------------
-elif page == 'Daily List':
-    st.title("Daily Word, Definition, Quote List")
-
-    df_base = data_dict['daily_list_df'].copy()
-
-    for col in ['Date', 'Last Tested']:
-        df_base[col] = pd.to_datetime(df_base[col],errors='coerce').dt.strftime('%Y-%m-%d')
-  
-    # Columns to display
-    display_cols = [
-        'Word',
-        'Definition',
-        'Score',
-        'Date',
-        'Last Tested',
-        'Classification'
-    ]
-
-    # -------------------------
-    # Classification Filter
-    # -------------------------
-    classification_sel = st.selectbox(
-        "Filter",
-        ["All", "Daily Requirements"],
-        index=0
-    )
-
-    # -------------------------
-    # Date Filter
-    # -------------------------
-    date_options = ["(All)"] + sorted(
-        df_base['Date'].dropna().unique(),
-        reverse=True
-    )
-
-    date_sel = st.selectbox(
-        "Date",
-        date_options,
-        index=0
-    )
-
-    # -------------------------
-    # Apply Filters
-    # -------------------------
-    df_view = df_base.copy()
-
-    # Daily Requirements:
-    # Exclude Concepts and Definitions
-    if classification_sel == "Daily Requirements":
-        df_view = df_view.loc[
-            df_view['Classification'] != "Concepts and Definitions"
-        ]
-
-    # Apply date filter
-    if date_sel != "(All)":
-        df_view = df_view.loc[
-            df_view['Date'] == date_sel
-        ]
-
-    # Keep only display columns
-    df_view = df_view[display_cols].copy()
-
-    # -------------------------
-    # AG Grid
-    # -------------------------
-    gb = GridOptionsBuilder.from_dataframe(df_view)
-
-    gb.configure_default_column(
-        resizable=True,
-        sortable=True,
-        filter=True,
-        wrapText=True,
-        autoHeight=True
-    )
-
-    gb.configure_column('Word', width=120)
-    gb.configure_column('Definition', flex=1, minWidth=400)
-    gb.configure_column('Score', width=60)
-    gb.configure_column('Date', width=70)
-    gb.configure_column('Last Tested', width=70)
-    gb.configure_column('Classification', width=100)
-
-    gridOptions = gb.build()
-
-    gridOptions["onGridReady"] = on_grid_ready
-    gridOptions["onGridSizeChanged"] = on_grid_size_changed
-
-    AgGrid(
-        df_view,
-        gridOptions=gridOptions,
-        height=800,
-        allow_unsafe_jscode=True,
-        fit_columns_on_grid_load=False,
-        reload_data=True,
-    )
-
-
 # -----------------------------------
 # Technical Notes
 # -----------------------------------
@@ -621,9 +520,6 @@ elif page == 'Technical Notes':
 # -----------------------------------
 # Functions
 # -----------------------------------
-
-
-
 
 elif page == 'Functions':
     st.title("Functions")
@@ -827,77 +723,6 @@ elif page == "Knowledge Base":
         allow_unsafe_jscode=True
     )
 
-
-# ---------------------------------------------------------
-# Process, Taxonomy, and Topic
-# ---------------------------------------------------------
-
-elif page == "Processes, Taxonomy and Topics":
-    st.title("Processes, Taxonomy and Topics")
-
-    df_base = data_dict['knowledge_base_df'].drop('Word',axis=1).copy()
-
-    df_base1 = (
-        df_base[
-            df_base['Categorization'].isin(
-                ['Process', 'Taxonomy', 'Topic']
-            )
-        ]
-        .sort_values(['Categorization', 'Process'])
-        .fillna("")
-    )
-
-    # ---------------------------------------------------------
-    # CATEGORIZATION FILTER
-    # ---------------------------------------------------------
-    categorization_options = [
-        "(All)",
-        "Process",
-        "Taxonomy",
-        "Topic"
-    ]
-
-    categorization_sel = st.selectbox(
-        "Categorization",
-        categorization_options,
-        index=0
-    )
-
-    # Apply filter only when selected
-    if categorization_sel != "(All)":
-        df_view = df_base1[
-            df_base1["Categorization"] == categorization_sel
-        ].copy()
-    else:
-        df_view = df_base1.copy()
-
-    # ---------------------------------------------------------
-    # GRID
-    # ---------------------------------------------------------
-    gb_def = GridOptionsBuilder.from_dataframe(df_view)
-
-    gb_def.configure_default_column(
-        resizable=True,
-        sortable=True,
-        filter=True,
-        wrapText=True,
-        autoHeight=True
-    )
-
-    gb_def.configure_column("Process",width=120,minWidth=100,maxWidth=150)
-    gb_def.configure_column("Categorization",width=120,minWidth=100,maxWidth=150)
-
-    gridOptions_def = gb_def.build()
-
-    AgGrid(
-        df_view,
-        gridOptions=gridOptions_def,
-        height=700,
-        allow_unsafe_jscode=True,
-        fit_columns_on_grid_load=False,
-        reload_data=True,
-    )
-
 # ---------------------------------------------------------
 # Hierarchy View"
 # ---------------------------------------------------------
@@ -997,7 +822,9 @@ elif page == "Read Me - Taxonomies":
         'Process Note': 'Process',
         'Topic': 'Topic',
         'Topic Node': 'Topic',
-        'Topic Metric': 'Topic'
+        'Topic Metric': 'Topic',
+        'Topic Note': 'Topic',
+        'Topic Glossary': 'Topic'
     }
 
     word_definition_map = (
@@ -1041,7 +868,10 @@ elif page == "Read Me - Taxonomies":
         'Process Step',
         'Process Note',
         'Taxonomy Node',
-        'Topic Node'
+        'Topic Node',
+        'Topic Note',
+        'Topic Glossary',
+
     ]:
         st.markdown(
             f"**{category}:** "
@@ -1100,3 +930,220 @@ elif page == "Read Me - Taxonomies":
                 row_height=100
             )
 
+
+
+
+# -----------------------------------
+# Daily List
+# -----------------------------------
+elif page == 'Daily List':   
+    st.title("Daily Word, Definition, Quote List")
+
+    df_base = data_dict['daily_list_df'].copy()
+
+    df_base['Date Added'] = pd.to_datetime(
+        df_base['Date Added'], errors='coerce'
+    ).dt.strftime('%Y-%m-%d')
+
+    df_base = df_base.sort_values('Date Added',ascending=False)
+
+    # Columns to display
+    display_cols = [
+        'Date Added',
+        'Classification',
+        'Word',
+        'Definition',
+        'Correct'
+    ]
+
+    # Create Filters
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        classification_filter = st.multiselect(
+            "Classification",
+            options=sorted(df_base['Date Added'].dropna().unique())
+        )
+
+    with col2:
+        correct_filter = st.multiselect(
+            "Correct",
+            options=sorted(df_base['Classification'].dropna().unique())
+        )
+
+    with col3:
+        date_filter = st.multiselect(
+            "Date Added",
+            options=sorted(
+                df_base['Date Added'].dropna().unique(),
+                reverse=True
+            )
+        )
+
+    # Apply Filters
+    if classification_filter:
+        df_base = df_base[
+            df_base['Classification'].isin(classification_filter)
+        ]
+
+    if correct_filter:
+        df_base = df_base[
+            df_base['Correct'].isin(correct_filter)
+        ]
+
+    if date_filter:
+        df_base = df_base[
+            df_base['Date Added'].isin(date_filter)
+        ]
+
+    # Keep only display columns
+    df_view = df_base[display_cols].copy()
+
+    # -------------------------
+    # AG Grid
+    # -------------------------
+    gb = GridOptionsBuilder.from_dataframe(df_view)
+
+    gb.configure_default_column(
+        resizable=True,
+        sortable=True,
+        filter=True,
+        wrapText=True,
+        autoHeight=True
+    )
+
+    gb.configure_column('Word', width=80)
+    gb.configure_column('Definition', flex=1, minWidth=400)
+    gb.configure_column('Date Added', width=50)
+    gb.configure_column('Classification', width=50)
+    gb.configure_column('Correct', width=40)
+
+    gridOptions = gb.build()
+
+    AgGrid(
+        df_view,
+        gridOptions=gridOptions,
+        height=800,
+        allow_unsafe_jscode=True,
+        fit_columns_on_grid_load=False,
+        reload_data=True,
+    )
+
+# -----------------------------------
+# ML Taxonomy Categories
+# -----------------------------------
+elif page == 'ML Taxonomy Categories':   
+    st.title("ML Taxonomy Categories")
+
+    df_base = data_dict['ml_tax_df'].copy()
+
+    df_view = df_base.copy()
+
+    gb = GridOptionsBuilder.from_dataframe(df_view)
+
+    gb.configure_default_column(
+        resizable=True,
+        sortable=True,
+        filter=True,
+        wrapText=True,
+        autoHeight=True,
+        cellStyle={'textAlign': 'center'}
+    )
+
+    gb.configure_column('Computational Objective', flex=1, minWidth=150)
+    gb.configure_column('Count Computational Objective', minWidth=50)
+    gb.configure_column('Analytical Object Type', minWidth=100)
+    gb.configure_column('Count Analytical Object Type', minWidth=50)
+    gb.configure_column('Learning Objective', minWidth=100)
+    gb.configure_column('Count Learning Objective', minWidth=50)
+    gb.configure_column('Learning Paradigm', minWidth=100)
+    gb.configure_column('Count Learning Paradigm', minWidth=50)
+
+
+    gridOptions = gb.build()
+
+    AgGrid(
+        df_view,
+        gridOptions=gridOptions,
+        height=800,
+        allow_unsafe_jscode=True,
+        fit_columns_on_grid_load=False,
+        reload_data=True,
+    )
+
+
+
+
+
+
+
+
+# ---------------------------------------------------------
+# Process, Taxonomy, and Topic
+# ---------------------------------------------------------
+
+# elif page == "Processes, Taxonomy and Topics":
+#     st.title("Processes, Taxonomy and Topics")
+
+#     df_base = data_dict['knowledge_base_df'].drop('Word',axis=1).copy()
+
+#     df_base1 = (
+#         df_base[
+#             df_base['Categorization'].isin(
+#                 ['Process', 'Taxonomy', 'Topic']
+#             )
+#         ]
+#         .sort_values(['Categorization', 'Process'])
+#         .fillna("")
+#     )
+
+#     # ---------------------------------------------------------
+#     # CATEGORIZATION FILTER
+#     # ---------------------------------------------------------
+#     categorization_options = [
+#         "(All)",
+#         "Process",
+#         "Taxonomy",
+#         "Topic"
+#     ]
+
+#     categorization_sel = st.selectbox(
+#         "Categorization",
+#         categorization_options,
+#         index=0
+#     )
+
+#     # Apply filter only when selected
+#     if categorization_sel != "(All)":
+#         df_view = df_base1[
+#             df_base1["Categorization"] == categorization_sel
+#         ].copy()
+#     else:
+#         df_view = df_base1.copy()
+
+#     # ---------------------------------------------------------
+#     # GRID
+#     # ---------------------------------------------------------
+#     gb_def = GridOptionsBuilder.from_dataframe(df_view)
+
+#     gb_def.configure_default_column(
+#         resizable=True,
+#         sortable=True,
+#         filter=True,
+#         wrapText=True,
+#         autoHeight=True
+#     )
+
+#     gb_def.configure_column("Process",width=120,minWidth=100,maxWidth=150)
+#     gb_def.configure_column("Categorization",width=120,minWidth=100,maxWidth=150)
+
+#     gridOptions_def = gb_def.build()
+
+#     AgGrid(
+#         df_view,
+#         gridOptions=gridOptions_def,
+#         height=700,
+#         allow_unsafe_jscode=True,
+#         fit_columns_on_grid_load=False,
+#         reload_data=True,
+#     )

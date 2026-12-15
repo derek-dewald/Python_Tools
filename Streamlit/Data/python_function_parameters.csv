@@ -166,6 +166,7 @@ taxonomy_admin_functions.py,create_python_documentation,location,str,Location of
 taxonomy_admin_functions.py,create_python_documentation,export_location,str,"Location to where CSV file is to be exported. If left Blank, will not export a CSV."
 taxonomy_admin_functions.py,create_df_dot_py_doc_string,location,str,Name of Windows/IOS Folder.
 taxonomy_admin_functions.py,read_dot_py_doc_string,file,str,Name of file as documented in local Folder.
+taxonomy_admin_functions.py,create_ml_category_printout,df,,
 taxonomy_admin_functions.py,generate_objects_automated_py,links_df,df,"Data from Google Sheets with Location of CSV and Links. If Nothing, it will pull from Google."
 taxonomy_admin_functions.py,generate_objects_automated_py,knowledge_base_df,,
 filesystem_tools.py,read_directory,location,str,The path to the directory. Defaults to the current working directory if not provided.

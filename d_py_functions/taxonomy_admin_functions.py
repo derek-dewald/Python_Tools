@@ -16,7 +16,7 @@ from filesystem_tools import read_directory
 from object_rendering import txt_to_python
 
 def create_knowledge_base(
-    df=None,
+    df=pd.DataFrame(),
     columns = ['Process','Categorization','Word','Definition','Order'],
     file_name='/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/knowledge_base.xlsx'
 ):
@@ -53,7 +53,7 @@ def create_knowledge_base(
         None
     '''
 
-    if len(df)>1:
+    if len(df)<1:
         df = pd.read_csv(object_dict['csv_links']['python_object']['google_definition_csv'])
 
     # Items which are Both Process and Process Steps will have Definition in Process Step Overwriden. As process, it should not be updated here.
@@ -456,6 +456,33 @@ def read_dot_py_doc_string(file):
 
     return file_info
 
+def create_ml_category_printout(df=pd.DataFrame()):
+    
+    '''
+    
+    '''
+
+    if len(df)<1:
+        df = pd.read_excel("/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx")
+    
+    final_df = pd.DataFrame()
+    for column in ['Computational Object Type', 'Computational Method', 'Computational Task', 'Learning Paradigm']:
+        temp_df = df[column].str.split(',').explode().str.strip().value_counts().reset_index().rename(columns={'count':f"Count {column}"})
+        final_df = final_df.merge(temp_df,left_index=True,right_index=True,how='outer')
+    
+    final_order = []
+    
+    col_list = final_df.describe().loc['count',:].sort_values(ascending=False).index.tolist()
+    
+    for col in col_list:
+        col1 = col.replace('Count ',"")
+        final_order.extend([col1,col])
+        final_df[col] = final_df[col].fillna(0).astype(int)
+        final_df[col1] = final_df[col1].fillna("")
+
+    final_df[final_order].to_excel("/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/ml_taxonomy_categories.xlsx",index=False)
+
+
 def generate_objects_automated_py(
     links_df=None,
     knowledge_base_df=None
@@ -552,56 +579,46 @@ object_dict['Machine Learning Ontology'] = {{
     'Process':"Machine Learning Ontology",
     'Categorization':'Taxonomy',
     'Word':"ML Model Taxonomy",
-    'Definition':"{knowledge_base_df[(knowledge_base_df['Process']=='Machine Learning Ontology')&(knowledge_base_df['Word']=='Taxonomy Definition')].iloc[0]['Definition']}",
+    'Definition':"{knowledge_base_df[(knowledge_base_df['Process']=='Machine Learning Ontology')&(knowledge_base_df['Word']=='Taxonomy Definition')].iloc[0]['Definition']!r}",
     'publish':0,
-    'python_object':{knowledge_base_df[(knowledge_base_df['Process']=='Machine Learning Ontology')&(knowledge_base_df['Categorization']=='Taxonomy Node')]['Word'].tolist()}
+    'python_object':{knowledge_base_df[(knowledge_base_df['Process']=='Machine Learning Ontology')&(knowledge_base_df['Categorization']=='Taxonomy Node')]['Word'].tolist()!r}
         }}
 
 object_dict['learning_paradigm'] = {{
     'Process':"Machine Learning Ontology",
     'Categorization':'Taxonomy',
-    'Word':"Learning Paradigm",
-    'Definition':"{knowledge_base_df[knowledge_base_df['Word']=='Learning Paradigm']["Definition"].iloc[0]}",
+    'Word':"Computational Object Type",
+    'Definition':"{knowledge_base_df[(knowledge_base_df['Process']=='Computational Object Type')&(knowledge_base_df['Categorization']=='Taxonomy')]["Definition"].iloc[0]!r}",
     'publish':0,
-    'python_object':{knowledge_base_df[knowledge_base_df['Process']=='Learning Paradigm']['Word'].sort_values().tolist()}
+    'python_object':{knowledge_base_df[knowledge_base_df['Process']=='Computational Object Type']['Word'].sort_values().tolist()!r}
         }}
 
 object_dict['learning_objective'] = {{
     'Process':"Machine Learning Ontology",
     'Categorization':'Taxonomy',
     'Word':"Learning Paradigm",
-    'Definition':"{knowledge_base_df[knowledge_base_df['Word']=='Learning Objective']["Definition"].iloc[0]}",
+    'Definition':"{knowledge_base_df[(knowledge_base_df['Process']=='Learning Paradigm')&(knowledge_base_df['Categorization']=='Taxonomy')]["Definition"].iloc[0]!r}",
     'publish':0,
-    'python_object':{knowledge_base_df[knowledge_base_df['Process']=='Learning Objective']['Word'].sort_values().tolist()}
+    'python_object':{knowledge_base_df[knowledge_base_df['Process']=='Learning Paradigm']['Word'].sort_values().tolist()!r}
         }}
 
 object_dict['computational_approach'] = {{
     'Process':"Machine Learning Ontology",
     'Categorization':'Taxonomy',
-    'Word':"Computational Approach",
-    'Definition':"{knowledge_base_df[knowledge_base_df['Word']=='Computational Approach']["Definition"].iloc[0]}",
+    'Word':"Computational Method",
+    'Definition':"{knowledge_base_df[(knowledge_base_df['Process']=='Computational Method')&(knowledge_base_df['Categorization']=='Taxonomy')]["Definition"].iloc[0]!r}",
     'publish':0,
-    'python_object':{knowledge_base_df[knowledge_base_df['Process']=='Computational Approach']['Word'].sort_values().tolist()}
+    'python_object':{knowledge_base_df[knowledge_base_df['Process']=='Computational Method']['Word'].sort_values().tolist()!r}
         }}
 
 object_dict['analytical_object_type'] = {{
     'Process':"Machine Learning Ontology",
     'Categorization':'Taxonomy',
-    'Word':"Analytical Object Type",
-    'Definition':"{knowledge_base_df[knowledge_base_df['Word']=='Analytical Object Type']["Definition"].iloc[0]}",
+    'Word':"Computational Task",
+    'Definition':"{knowledge_base_df[(knowledge_base_df['Process']=='Computational Task')&(knowledge_base_df['Categorization']=='Taxonomy')]["Definition"].iloc[0]!r}",
     'publish':0,
-    'python_object':{knowledge_base_df[knowledge_base_df['Process']=='Analytical Object Type']['Word'].sort_values().tolist()}
-        }}
-
-object_dict['analytical_method'] = {{
-    'Process':"Machine Learning Ontology",
-    'Categorization':'Taxonomy',
-    'Word':"Analytical Method",
-    'Definition':"{knowledge_base_df[knowledge_base_df['Word']=='Analytical Method']["Definition"].iloc[0]}",
-    'publish':0,
-    'python_object':{knowledge_base_df[knowledge_base_df['Process']=='Analytical Method']['Word'].sort_values().tolist()}
+    'python_object':{knowledge_base_df[knowledge_base_df['Process']=='Computational Task']['Word'].sort_values().tolist()!r}
         }}
 """
     with open("/Users/derekdewald/Documents/Python/Github_Repo/d_py_functions/objects_automated.py", "w") as f:
         f.write(text_)
-
