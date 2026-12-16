@@ -36,21 +36,52 @@ function(params) {
 }
 """)
 
-def create_structured_order(df):
+def display_hierarchy(df):
 
-    a = df[df['Categorization'].isin(['Process Step','Taxonomy Node','Topic Note','Topic Definition'])][['Process','Categorization','Word']].rename(columns={'Process':"Parent Process",'Word':"Process"})
-    b = df[df['Categorization'].isin(['Process','Taxonomy','Topic'])][['Process','Categorization']].reset_index(drop=True)
-    
-    c = b.merge(a,on='Process',how='left')
-    c['Parent Process'] = np.where(c['Parent Process'].isnull(),c['Process'],c['Parent Process'])
-    c['Test'] = c.groupby('Parent Process')['Process'].transform('size')
-    c['DROP'] = np.where((c['Process']==c['Parent Process'])&(c['Test']>1),1,0)
-    c = c[c['DROP']!=1][['Process','Parent Process']].groupby(['Process','Parent Process']).count()
+    parent_columns = sorted(
+        [col for col in df.columns if col.startswith('Parent Level ')],
+        key=lambda col: int(col.split()[-1]),
+        reverse=True
+    )
 
-    d = c.reset_index().merge(df[['Word','Order']].rename(columns={'Word':'Process'}),on='Process',how='left')
-    d = d.sort_values(['Parent Process','Order']).drop('Order',axis=1).drop_duplicates().set_index(['Parent Process','Process'])
+    hierarchy_dict = {}
 
-    return c,d
+    # Construct Hierarchy
+    for _, row in df.iterrows():
+
+        hierarchy = [
+            row[col]
+            for col in parent_columns + ['Process']
+            if pd.notna(row[col])
+            and str(row[col]).strip().lower() not in ['', 'nan']
+        ]
+
+        current_dict = hierarchy_dict
+
+        for item in hierarchy:
+            current_dict = current_dict.setdefault(item, {})
+
+    # Construct Visual
+    lines = []
+
+    def print_tree(tree, prefix=''):
+
+        items = sorted(tree.items())
+
+        for i, (name, children) in enumerate(items):
+
+            last = i == len(items) - 1
+            connector = '└── ' if last else '├── '
+
+            lines.append(prefix + connector + name)
+
+            if children:
+                extension = '    ' if last else '│   '
+                print_tree(children, prefix + extension)
+
+    print_tree(hierarchy_dict)
+
+    return '\n'.join(lines)
 
 def df_to_excel_bytes(df,
                       sheet_name= "Sheet1",
@@ -212,6 +243,7 @@ def load_data():
         function_definition   = '/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/python_function_file_definition.csv'  
         parameter_list        = '/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/python_function_parameters.csv'  
         ml_tax                = '/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/ml_taxonomy_categories.xlsx'
+        hierarchical_structure= '/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/hierarchical_structure.xlsx'
         daily_list            = '/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/daily_test_log.xlsx'
         
 
@@ -223,6 +255,7 @@ def load_data():
         data_dict['parameter_df'] = pd.read_csv(parameter_list) 
         data_dict['daily_list_df'] = pd.read_excel(daily_list)
         data_dict['ml_tax_df'] = pd.read_excel(ml_tax)
+        data_dict['hier_df'] = pd.read_excel(hierarchical_structure)
         
         print("Local Files Utilized for Knowledge, Consolidated, Process")
 
@@ -233,6 +266,7 @@ def load_data():
         function_definition     = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/Streamlit/Data/python_function_file_definition.csv"
         parameter_list          = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/Streamlit/Data/python_function_parameters.csv"
         ml_tax                  = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/Streamlit/Data/ml_taxonomy_categories.xlsx"
+        hierarchical_structure  = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/Streamlit/Data/hierarchical_structure.xlsx"
         daily_list              = "https://raw.githubusercontent.com/derek-dewald/Python_Tools/main/d_testing_folder/daily_test_log.xlsx"
         
 
@@ -243,6 +277,7 @@ def load_data():
         data_dict['parameter_df'] = pd.read_csv(parameter_list) 
         data_dict['daily_list_df'] = pd.read_excel(daily_list)
         data_dict['ml_tax_df'] = pd.read_excel(ml_tax)
+        data_dict['hier_df'] = pd.read_excel(hierarchical_structure)
 
     
     # Normalize: keep your existing behavior (everything to string)
@@ -729,80 +764,10 @@ elif page == "Knowledge Base":
 elif page == "Hierarchy View":
     st.title("Hierarchy View")
 
-    # ---------------------------------------------------------
-    # DATA
-    # ---------------------------------------------------------
-    df_base = data_dict["google_definition_df"].copy()
 
-    c, d = create_structured_order(df_base)
+    df_base = data_dict["hier_df"].copy()
 
-    # ---------------------------------------------------------
-    # SIDE-BY-SIDE OUTPUT
-    # ---------------------------------------------------------
-    col1, col2 = st.columns(2)
-
-    # ---------------------------------------------------------
-    # DATAFRAME C
-    # ---------------------------------------------------------
-    with col2:
-        st.subheader("Structured Order - By Child")
-        st.caption(f"Rows: {len(c)}")
-
-        c_view = c.reset_index()
-
-        gb_c = GridOptionsBuilder.from_dataframe(c_view)
-
-        gb_c.configure_default_column(
-            resizable=True,
-            sortable=True,
-            filter=True,
-            wrapText=True,
-            autoHeight=True
-        )
-
-        gridOptions_c = gb_c.build()
-
-        AgGrid(
-            c_view,
-            gridOptions=gridOptions_c,
-            height=700,
-            allow_unsafe_jscode=True,
-            fit_columns_on_grid_load=True,
-            reload_data=True,
-            key="structured_order_c"
-        )
-
-    # ---------------------------------------------------------
-    # DATAFRAME D
-    # ---------------------------------------------------------
-    with col1:
-        st.subheader("Structured Order - By Parent")
-        st.caption(f"Rows: {len(d)}")
-
-        d_view = d.reset_index()
-
-        gb_d = GridOptionsBuilder.from_dataframe(d_view)
-
-        gb_d.configure_default_column(
-            resizable=True,
-            sortable=True,
-            filter=True,
-            wrapText=True,
-            autoHeight=True
-        )
-
-        gridOptions_d = gb_d.build()
-
-        AgGrid(
-            d_view,
-            gridOptions=gridOptions_d,
-            height=700,
-            allow_unsafe_jscode=True,
-            fit_columns_on_grid_load=True,
-            reload_data=True,
-            key="structured_order_d"
-        )
-
+    st.code(display_hierarchy(df_base), language=None)
 
 # ---------------------------------------------------------
 # Knowledge Base
@@ -1050,15 +1015,14 @@ elif page == 'ML Taxonomy Categories':
         cellStyle={'textAlign': 'center'}
     )
 
-    gb.configure_column('Computational Objective', flex=1, minWidth=150)
-    gb.configure_column('Count Computational Objective', minWidth=50)
-    gb.configure_column('Analytical Object Type', minWidth=100)
-    gb.configure_column('Count Analytical Object Type', minWidth=50)
-    gb.configure_column('Learning Objective', minWidth=100)
-    gb.configure_column('Count Learning Objective', minWidth=50)
+    gb.configure_column('Computational Method', flex=1, minWidth=150)
+    gb.configure_column('Count Computational Method', minWidth=50)
+    gb.configure_column('Computational Task', minWidth=100)
+    gb.configure_column('Count Computational Task', minWidth=50)
     gb.configure_column('Learning Paradigm', minWidth=100)
     gb.configure_column('Count Learning Paradigm', minWidth=50)
-
+    gb.configure_column('Computational Object Type', minWidth=100)
+    gb.configure_column('Count Computational Object Type', minWidth=50)
 
     gridOptions = gb.build()
 
@@ -1147,3 +1111,98 @@ elif page == 'ML Taxonomy Categories':
 #         fit_columns_on_grid_load=False,
 #         reload_data=True,
 #     )
+
+
+# def create_structured_order(df):
+
+#     a = df[df['Categorization'].isin(['Process Step','Taxonomy Node','Topic Note','Topic Definition'])][['Process','Categorization','Word']].rename(columns={'Process':"Parent Process",'Word':"Process"})
+#     b = df[df['Categorization'].isin(['Process','Taxonomy','Topic'])][['Process','Categorization']].reset_index(drop=True)
+    
+#     c = b.merge(a,on='Process',how='left')
+#     c['Parent Process'] = np.where(c['Parent Process'].isnull(),c['Process'],c['Parent Process'])
+#     c['Test'] = c.groupby('Parent Process')['Process'].transform('size')
+#     c['DROP'] = np.where((c['Process']==c['Parent Process'])&(c['Test']>1),1,0)
+#     c = c[c['DROP']!=1][['Process','Parent Process']].groupby(['Process','Parent Process']).count()
+
+#     d = c.reset_index().merge(df[['Word','Order']].rename(columns={'Word':'Process'}),on='Process',how='left')
+#     d = d.sort_values(['Parent Process','Order']).drop('Order',axis=1).drop_duplicates().set_index(['Parent Process','Process'])
+
+#     return c,d
+
+# elif page == "Hierarchy View":
+#     st.title("Hierarchy View")
+
+#     # ---------------------------------------------------------
+#     # DATA
+#     # ---------------------------------------------------------
+#     df_base = data_dict["google_definition_df"].copy()
+
+#     c, d = create_structured_order(df_base)
+
+#     # ---------------------------------------------------------
+#     # SIDE-BY-SIDE OUTPUT
+#     # ---------------------------------------------------------
+#     col1, col2 = st.columns(2)
+
+#     # ---------------------------------------------------------
+#     # DATAFRAME C
+#     # ---------------------------------------------------------
+#     with col2:
+#         st.subheader("Structured Order - By Child")
+#         st.caption(f"Rows: {len(c)}")
+
+#         c_view = c.reset_index()
+
+#         gb_c = GridOptionsBuilder.from_dataframe(c_view)
+
+#         gb_c.configure_default_column(
+#             resizable=True,
+#             sortable=True,
+#             filter=True,
+#             wrapText=True,
+#             autoHeight=True
+#         )
+
+#         gridOptions_c = gb_c.build()
+
+#         AgGrid(
+#             c_view,
+#             gridOptions=gridOptions_c,
+#             height=700,
+#             allow_unsafe_jscode=True,
+#             fit_columns_on_grid_load=True,
+#             reload_data=True,
+#             key="structured_order_c"
+#         )
+
+#     # ---------------------------------------------------------
+#     # DATAFRAME D
+#     # ---------------------------------------------------------
+#     with col1:
+#         st.subheader("Structured Order - By Parent")
+#         st.caption(f"Rows: {len(d)}")
+
+#         d_view = d.reset_index()
+
+#         gb_d = GridOptionsBuilder.from_dataframe(d_view)
+
+#         gb_d.configure_default_column(
+#             resizable=True,
+#             sortable=True,
+#             filter=True,
+#             wrapText=True,
+#             autoHeight=True
+#         )
+
+#         gridOptions_d = gb_d.build()
+
+#         AgGrid(
+#             d_view,
+#             gridOptions=gridOptions_d,
+#             height=700,
+#             allow_unsafe_jscode=True,
+#             fit_columns_on_grid_load=True,
+#             reload_data=True,
+#             key="structured_order_d"
+#         )
+

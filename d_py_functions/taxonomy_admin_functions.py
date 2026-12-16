@@ -456,32 +456,6 @@ def read_dot_py_doc_string(file):
 
     return file_info
 
-def create_ml_category_printout(df=pd.DataFrame()):
-    
-    '''
-    
-    '''
-
-    if len(df)<1:
-        df = pd.read_excel("/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx")
-    
-    final_df = pd.DataFrame()
-    for column in ['Computational Object Type', 'Computational Method', 'Computational Task', 'Learning Paradigm']:
-        temp_df = df[column].str.split(',').explode().str.strip().value_counts().reset_index().rename(columns={'count':f"Count {column}"})
-        final_df = final_df.merge(temp_df,left_index=True,right_index=True,how='outer')
-    
-    final_order = []
-    
-    col_list = final_df.describe().loc['count',:].sort_values(ascending=False).index.tolist()
-    
-    for col in col_list:
-        col1 = col.replace('Count ',"")
-        final_order.extend([col1,col])
-        final_df[col] = final_df[col].fillna(0).astype(int)
-        final_df[col1] = final_df[col1].fillna("")
-
-    final_df[final_order].to_excel("/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/ml_taxonomy_categories.xlsx",index=False)
-
 
 def generate_objects_automated_py(
     links_df=None,
@@ -584,7 +558,7 @@ object_dict['Machine Learning Ontology'] = {{
     'python_object':{knowledge_base_df[(knowledge_base_df['Process']=='Machine Learning Ontology')&(knowledge_base_df['Categorization']=='Taxonomy Node')]['Word'].tolist()!r}
         }}
 
-object_dict['learning_paradigm'] = {{
+object_dict['computational_object_type'] = {{
     'Process':"Machine Learning Ontology",
     'Categorization':'Taxonomy',
     'Word':"Computational Object Type",
@@ -593,7 +567,7 @@ object_dict['learning_paradigm'] = {{
     'python_object':{knowledge_base_df[knowledge_base_df['Process']=='Computational Object Type']['Word'].sort_values().tolist()!r}
         }}
 
-object_dict['learning_objective'] = {{
+object_dict['learning_paradigm'] = {{
     'Process':"Machine Learning Ontology",
     'Categorization':'Taxonomy',
     'Word':"Learning Paradigm",
@@ -602,7 +576,7 @@ object_dict['learning_objective'] = {{
     'python_object':{knowledge_base_df[knowledge_base_df['Process']=='Learning Paradigm']['Word'].sort_values().tolist()!r}
         }}
 
-object_dict['computational_approach'] = {{
+object_dict['computational_method'] = {{
     'Process':"Machine Learning Ontology",
     'Categorization':'Taxonomy',
     'Word':"Computational Method",
@@ -611,7 +585,16 @@ object_dict['computational_approach'] = {{
     'python_object':{knowledge_base_df[knowledge_base_df['Process']=='Computational Method']['Word'].sort_values().tolist()!r}
         }}
 
-object_dict['analytical_object_type'] = {{
+object_dict['computational_domain'] = {{
+    'Process':"Machine Learning Ontology",
+    'Categorization':'Taxonomy',
+    'Word':"Computational Domain",
+    'Definition':"{knowledge_base_df[(knowledge_base_df['Process']=='Computational Domain')&(knowledge_base_df['Categorization']=='Taxonomy')]["Definition"].iloc[0]!r}",
+    'publish':0,
+    'python_object':{knowledge_base_df[knowledge_base_df['Process']=='Computational Domain']['Word'].sort_values().tolist()!r}
+        }}
+
+object_dict['computational_task'] = {{
     'Process':"Machine Learning Ontology",
     'Categorization':'Taxonomy',
     'Word':"Computational Task",
@@ -622,3 +605,70 @@ object_dict['analytical_object_type'] = {{
 """
     with open("/Users/derekdewald/Documents/Python/Github_Repo/d_py_functions/objects_automated.py", "w") as f:
         f.write(text_)
+
+
+
+def create_ml_category_printout(df=pd.DataFrame()):
+    
+    '''
+    
+    '''
+
+    if len(df)<1:
+        df = pd.read_excel("/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx")
+    
+    final_df = pd.DataFrame()
+    for column in ['Computational Object Type', 'Computational Method', 'Computational Task', 'Learning Paradigm']:
+        temp_df = df[column].str.split(',').explode().str.strip().value_counts().reset_index().rename(columns={'count':f"Count {column}"})
+        final_df = final_df.merge(temp_df,left_index=True,right_index=True,how='outer')
+    
+    final_order = []
+    
+    col_list = final_df.describe().loc['count',:].sort_values(ascending=False).index.tolist()
+    
+    for col in col_list:
+        col1 = col.replace('Count ',"")
+        final_order.extend([col1,col])
+        final_df[col] = final_df[col].fillna(0).astype(int)
+        final_df[col1] = final_df[col1].fillna("")
+
+    # Add Computational Domain, which is not a distinct Column
+    cd_df = df[(df['Process']=='Computational Domain')&(df['Categorization']=='Taxonomy Node')]['Word'].sort_values().tolist()
+    final_order.append('Computational Domain')
+    final_df['Computational Domain'] = pd.Series(cd_df)
+    final_df['Computational Domain'] = final_df['Computational Domain'].fillna("")
+    
+    final_df[final_order].to_excel("/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/ml_taxonomy_categories.xlsx",index=False)
+
+
+def create_parent_hierarchy(df=pd.DataFrame()):
+    if len(df)<1:
+        df = pd.read_excel("/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx")
+
+    lvl1 = df[df['Categorization'].isin(['Process','Taxonomy','Topic'])][['Process','Categorization','Word']]
+    lvl2 = df[~df['Categorization'].isin(['Process','Taxonomy','Topic'])][['Process','Categorization','Word']]
+
+    # Parent Level 
+    pl = 1
+    
+    final_df = lvl1.merge(lvl2[['Word','Process']].rename(columns={'Process':f"Parent Level {pl}",'Word':'Process'}),on='Process',how='left')
+
+    if len(final_df[final_df[f'Parent Level {pl}'].notnull()])>1:
+        items_remaining = True
+    
+    while items_remaining:
+        final_df = final_df.merge(lvl2[['Word','Process']].rename(columns={'Process':f"Parent Level {pl+1}",'Word':f'Parent Level {pl}'}),on=f'Parent Level {pl}',how='left')
+        if len(final_df[final_df[f'Parent Level {pl+1}'].notnull()])==0:
+            items_remaining = False
+        pl +=1
+        
+    parent_columns = sorted(
+        [col for col in final_df.columns if col.startswith('Parent Level ')],
+        key=lambda col: int(col.split()[-1]),
+        reverse=True
+    )
+    final_df['Parent'] = final_df[parent_columns + ['Process']].bfill(axis=1).iloc[:, 0]
+
+    final_df.to_excel("/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/hierarchical_structure.xlsx",index=False)
+
+    return final_df

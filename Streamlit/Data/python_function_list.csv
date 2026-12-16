@@ -89,12 +89,13 @@ parse_dot_py_file",taxonomy_admin_functions.py
 create_df_dot_py_doc_string,"Function which iterates over a directory, looking for .py files which it can read the File Doc String, to understand the .py Purpose.",['location'],DataFrame(s),28-Aug-26,28-Aug-26,TBD,TBD,df = create_df_dot_py_doc_string(),None,"Read Directory
 read_dot_py_doc_string",taxonomy_admin_functions.py
 read_dot_py_doc_string,"Function which reads the Doc String of .py files, specifically looking for text which can be used to documents the function Name and Purpose.",['file'],DataFrame(s),28-Aug-26,28-Aug-26,TBD,TBD,df = read_dot_py_function_notes(),None,None,taxonomy_admin_functions.py
-create_ml_category_printout,,['df'],,,,,,,,,taxonomy_admin_functions.py
 generate_objects_automated_py,Create Automated Python File,"['links_df', 'knowledge_base_df']",Dot Py File,29-Jun-26,28-Aug-26,TBD,TBD,"generate_objects_automated_py(links_df,consolidated_df)","20Jul Update included definition_df, specifically because certain values aren't being passed forward to consolidated_df, values where I do not want to manually maintain the
 list, I want it to be included based on Automated Definition. Based on process this data isn't exposed, so when running this function the only way to access the list is
 from the direct source. Slightly confusing perhaps could remove consolidated_df, can iterate.
 24Jul. Updated Algo Classification to not print. Added 4 New Lists to Dict.
 28Aug. Changed to meet new structure.",,taxonomy_admin_functions.py
+create_ml_category_printout,,['df'],,,,,,,,,taxonomy_admin_functions.py
+create_parent_hierarchy,,['df'],,,,,,,,,taxonomy_admin_functions.py
 read_directory,Function which reads reads a directory and returns a list of files included within,"['location', 'file_type', 'match_str']",Dataframe,3-Dec-25,3-Dec-25,OS Folder Management,Directory Management,"d_py_function =  '/Users/derekdewald/Documents/Python/Github_Repo/d_py_functions/'
 read_directory(d_py_function)",,,filesystem_tools.py
 move_file_in_folder,"Function Created to Help Move Files Between Folders Directly in Python.

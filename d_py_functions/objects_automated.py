@@ -43,7 +43,7 @@ object_dict['Machine Learning Ontology'] = {
     'python_object':['Computational Object Type', 'Computational Method', 'Computational Task', 'Learning Paradigm']
         }
 
-object_dict['learning_paradigm'] = {
+object_dict['computational_object_type'] = {
     'Process':"Machine Learning Ontology",
     'Categorization':'Taxonomy',
     'Word':"Computational Object Type",
@@ -52,7 +52,7 @@ object_dict['learning_paradigm'] = {
     'python_object':['Algorithm', 'Architecture', 'Distribution', 'Framework', 'Function', 'Measure', 'Method', 'Metric', 'Model', 'Operator', 'Taxonomy Definition', 'Technique', 'Transformation']
         }
 
-object_dict['learning_objective'] = {
+object_dict['learning_paradigm'] = {
     'Process':"Machine Learning Ontology",
     'Categorization':'Taxonomy',
     'Word':"Learning Paradigm",
@@ -61,7 +61,7 @@ object_dict['learning_objective'] = {
     'python_object':['Not Applicable', 'Reinforcement Learning', 'Self-Supervised Learning', 'Semi-Supervised Learning', 'Supervised Learning', 'Taxonomy Definition', 'Unsupervised Learning']
         }
 
-object_dict['computational_approach'] = {
+object_dict['computational_method'] = {
     'Process':"Machine Learning Ontology",
     'Categorization':'Taxonomy',
     'Word':"Computational Method",
@@ -70,11 +70,20 @@ object_dict['computational_approach'] = {
     'python_object':['Adversarial Methods', 'Arithmetic Methods', 'Attention-Based Methods', 'Bayesian Methods', 'Centroid-Based Methods', 'Contrastive Methods', 'Convolution-Based Methods', 'Deep Neural Network Methods', 'Density-Based Methods', 'Distance-Based Methods', 'Dynamic Programming Methods', 'Embedding Methods', 'Encoder–Decoder Methods', 'Ensemble Methods', 'Evolutionary Methods', 'Frequency-Based Methods', 'Gradient-Based Methods', 'Graph-Based Methods', 'Hierarchical Methods', 'Independent Component Methods', 'Information-Theoretic Methods', 'Instance-Based Methods', 'Interpolation Methods', 'Kernel-Based Methods', 'Latent Variable Methods', 'Linear Methods', 'Logical Methods', 'Manifold-Based Methods', 'Markov-Based Methods', 'Matrix Decomposition Methods', 'Matrix Factorization Methods', 'Meta-Modelling Methods', 'Nearest Neighbor Methods', 'Neural Network Methods', 'Numerical Approximation Methods', 'Optimization Methods', 'Policy-Based Methods', 'Probabilistic Methods', 'Recurrence-Based Methods', 'Regularization Methods', 'Rule-Based Methods', 'Sampling Methods', 'Search Methods', 'Similarity-Based Methods', 'Simulation Methods', 'Statistical Methods', 'Taxonomy Definition', 'Transformation-Based Methods', 'Tree-Based Methods', 'Value-Based Methods']
         }
 
-object_dict['analytical_object_type'] = {
+object_dict['computational_domain'] = {
+    'Process':"Machine Learning Ontology",
+    'Categorization':'Taxonomy',
+    'Word':"Computational Domain",
+    'Definition':"'Describes a broader area of computational knowledge characterized by related concepts, principles, methods, tasks, and applications. It provides a structured approach to organizing subject matter that extends beyond individual computational objects or mechanisms. Unlike Computational Method and Computational Task, which classify objects according to how they operate and what they accomplish, Computational Domain establishes the broader subject area to which knowledge belongs. A computational domain may encompass multiple computational methods, tasks, learning paradigms, and supporting concepts. Classifying computational knowledge into domains facilitates learning, navigation, communication, and the discovery of relationships between related concepts.\n\nCanonical Question: To which broader area of computational knowledge does this concept belong?'",
+    'publish':0,
+    'python_object':['Artificial Intelligence', 'Causal Inference', 'Computer Vision', 'Explainable AI', 'Generative AI', 'Graph Learning', 'Information Theory', 'Large Language Models', 'Multimodal Learning', 'Natural Language Processing', 'Neural Networks', 'Numerical Computing', 'Optimization Theory', 'Probabilistic Modelling', 'Probability Theory', 'Prompt Engineering', 'Recommender Systems', 'Reinforcement Learning', 'Statistical Learning', 'Taxonomy Definition', 'Time Series Analysis']
+        }
+
+object_dict['computational_task'] = {
     'Process':"Machine Learning Ontology",
     'Categorization':'Taxonomy',
     'Word':"Computational Task",
     'Definition':"'Describes the specific task or function that a computational object is designed or applied to accomplish. It distinguishes computational objects according to their intended purpose, such as predicting outcomes, identifying patterns, transforming information, generating representations, evaluating performance, or optimizing solutions. Unlike Computational Method, which describes how computations are performed, Computational Task describes what the computation is intended to accomplish. A computational object may support multiple computational tasks, while the same computational task may be accomplished through different computational methods, object types, and learning paradigms. Classifying computational tasks provides a consistent framework for understanding, comparing, and selecting computational objects according to their intended capabilities.\n\nCanonical Question: What is the computational object intended to accomplish?'",
     'publish':0,
-    'python_object':['Anomaly Detection', 'Association Rule Mining', 'Categorical Encoding', 'Change Detection', 'Classification', 'Clustering', 'Control', 'Data Augmentation', 'Data Discretization', 'Data Generation', 'Data Normalization', 'Data Preprocessing', 'Data Reconstruction', 'Data Sampling', 'Data Transformation', 'Decision-Making', 'Density Estimation', 'Descriptive Analysis', 'Dimensionality Reduction', 'Distance Measurement', 'Drift Detection', 'Fairness Assessment', 'Feature Engineering', 'Feature Extraction', 'Feature Scaling', 'Feature Selection', 'Hyperparameter Optimization', 'Information Extraction', 'Information Retrieval', 'Machine Translation', 'Missing Value Imputation', 'Model Interpretation', 'Model Selection', 'Noise Reduction', 'Optimization', 'Parameter Estimation', 'Pattern Discovery', 'Performance Evaluation', 'Probability Calibration', 'Probability Estimation', 'Ranking', 'Recommendation', 'Regression', 'Relationship Analysis', 'Representation Learning', 'Search', 'Sequence Modelling', 'Similarity Assessment', 'Simulation', 'Statistical Inference', 'Summarization', 'Taxonomy Definition', 'Text Generation', 'Text Preprocessing', 'Time Series Forecasting', 'Uncertainty Quantification']
+    'python_object':['Anomaly Detection', 'Association Rule Mining', 'Categorical Encoding', 'Change Detection', 'Classification', 'Clustering', 'Control', 'Data Augmentation', 'Data Discretization', 'Data Generation', 'Data Normalization', 'Data Preprocessing', 'Data Reconstruction', 'Data Sampling', 'Data Transformation', 'Decision-Making', 'Density Estimation', 'Descriptive Analysis', 'Dimensionality Reduction', 'Distance Measurement', 'Drift Detection', 'Fairness Assessment', 'Feature Engineering', 'Feature Extraction', 'Feature Scaling', 'Feature Selection', 'Hyperparameter Optimization', 'Information Extraction', 'Information Retrieval', 'Language Modelling', 'Machine Translation', 'Missing Value Imputation', 'Model Interpretation', 'Model Selection', 'Noise Reduction', 'Optimization', 'Parameter Estimation', 'Pattern Discovery', 'Performance Evaluation', 'Probability Calibration', 'Probability Estimation', 'Ranking', 'Recommendation', 'Regression', 'Relationship Analysis', 'Representation Learning', 'Search', 'Sequence Modelling', 'Similarity Assessment', 'Simulation', 'Statistical Inference', 'Summarization', 'Taxonomy Definition', 'Text Generation', 'Text Preprocessing', 'Time Series Forecasting', 'Uncertainty Quantification']
         }
