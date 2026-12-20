@@ -8,13 +8,6 @@ from matplotlib.colors import LogNorm
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-
-from IPython.display import HTML, display, Markdown
-import html
-
-import pandas as pd
-import numpy as np
-
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -22,8 +15,16 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 import textwrap
 
+from IPython.display import HTML, display, Markdown
+import html
+
+import pandas as pd
+import numpy as np
+
 
 from objects_manual import object_dict
+from df_creation_maint import dict_to_dataframe
+
 COMMON_TABLE_STYLE = object_dict['COMMON_TABLE_STYLE']
 
 def txt_to_python(file_name,encoding="utf-8"):

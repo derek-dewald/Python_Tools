@@ -550,7 +550,12 @@ def plot_visualization_grid(
 # LEVEL 1 DATASET REVIEW
 # ============================================================
 
-def review_dataset_lvl1(df, top_n=5, min_top_count=10):
+def review_dataset_lvl1(
+        df, 
+        top_n=5,
+        min_top_count=10,
+        acceptable_zero=.05
+        ):
     '''
     Definition:
         Function used to provide a Level 1 assessment of
@@ -653,7 +658,7 @@ def review_dataset_lvl1(df, top_n=5, min_top_count=10):
                 'CONCENTRATION': classify_concentration(dominant_pct),
                 'LOG_RECOMMENDED': recommend_log_scale(s),
                 'ZERO_PCT': s.eq(0).mean() * 100,
-                'ZERO_INFLATED': s.eq(0).mean() > .30,
+                'ZERO_INFLATED': s.eq(0).mean() > acceptable_zero,
 
                 # Statistical Outliers
                 'OUTLIER_PCT': outlier_pct,

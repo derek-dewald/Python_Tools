@@ -925,22 +925,22 @@ elif page == 'Daily List':
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        classification_filter = st.multiselect(
-            "Classification",
+        date_filter = st.multiselect(
+            "Date Added",
             options=sorted(df_base['Date Added'].dropna().unique())
         )
 
     with col2:
         correct_filter = st.multiselect(
             "Correct",
-            options=sorted(df_base['Classification'].dropna().unique())
+            options=sorted(df_base['Correct'].dropna().unique())
         )
 
     with col3:
-        date_filter = st.multiselect(
-            "Date Added",
+        classification_filter = st.multiselect(
+            "Classification",
             options=sorted(
-                df_base['Date Added'].dropna().unique(),
+                df_base['Classification'].dropna().unique(),
                 reverse=True
             )
         )
@@ -1000,6 +1000,33 @@ elif page == 'Daily List':
 elif page == 'ML Taxonomy Categories':   
     st.title("ML Taxonomy Categories")
 
+    a = data_dict['google_definition_df']
+
+    try:
+        cm  = a[(a['Process']=='Computational Method')&(a['Categorization']=='Taxonomy')]['Definition'].item()
+        ct  = a[(a['Process']=='Computational Task')&(a['Categorization']=='Taxonomy')]['Definition'].item()
+        lp  = a[(a['Process']=='Learning Paradigm')&(a['Categorization']=='Taxonomy')]['Definition'].item()
+        cot = a[(a['Process']=='Computational Object Type')&(a['Categorization']=='Taxonomy')]['Definition'].item()
+    except:
+        cm  = 'Not Defined'
+        ct  = 'Not Defined'
+        lp  = 'Not Defined'
+        cot = 'Not Defined'
+
+    text = f"""
+Important Definitions:
+
+Computational Methods: {cm}
+
+Computational Task: {ct}
+
+Learning Paradigm: {lp}
+
+Computational Object Type: {cot}
+    """
+
+    st.markdown(text)
+    
     df_base = data_dict['ml_tax_df'].copy()
 
     df_view = df_base.copy()

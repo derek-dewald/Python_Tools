@@ -69,6 +69,7 @@ eda_functions.py,plot_visualization_grid,max_rows,,
 eda_functions.py,review_dataset_lvl1,df,dataframe,Dataset.
 eda_functions.py,review_dataset_lvl1,top_n,int,Number of top observations to include.
 eda_functions.py,review_dataset_lvl1,min_top_count,int,Minimum frequency required for top observations.
+eda_functions.py,review_dataset_lvl1,acceptable_zero,,
 eda_functions.py,review_dataset_lvl2,df,,
 eda_functions.py,review_dataset_lvl2,exclude_columns,,
 eda_functions.py,review_dataset_lvl2,top_n,,
@@ -83,6 +84,8 @@ utility_functions.py,net_present_value_calculator,payment,,
 utility_functions.py,net_present_value_calculator,total_amount,,
 utility_functions.py,net_present_value_calculator,payments,,
 utility_functions.py,net_present_value_calculator,annual_payments,,
+utility_functions.py,password_generator,minimum,int,Minimum Number of Required Characters
+utility_functions.py,password_generator,maximum,int,Maximum Number of Required Characters
 df_column_engineering.py,standardize_column_text,df,,
 df_column_engineering.py,standardize_column_text,column_name,str,Column Name of DF column to update.
 df_column_engineering.py,standardize_column_text,new_column_name,str,"New Column Name of Updated Field. If Blank, then it replaces exists column"
@@ -191,6 +194,9 @@ df_creation_maint.py,dataframe_to_dict,df,,
 df_creation_maint.py,dict_to_dataframe,dict_,,
 df_creation_maint.py,dict_to_dataframe,dict_is_structured,,
 df_creation_maint.py,dict_to_dataframe,index_name,,
+df_creation_maint.py,highlight_observations_in_df,df,,
+df_creation_maint.py,highlight_observations_in_df,red_values,list,LIst of text based values which will flag a Red Background (Red ideally being Fail).
+df_creation_maint.py,highlight_observations_in_df,blue_values,list,LIst of text based values which will flag a Blue Background (Blue Ideally being Pass)
 data_validation.py,df_compare,df,,
 data_validation.py,df_compare,df1,,
 data_validation.py,df_compare,primary_key_list,list,List of Elements to Merge DataFrame on. If left blank it will only test column structure of Dataframes.
@@ -272,6 +278,10 @@ visualizations.py,presentation_heatmap,dpi,int,Optional figure resolution.
 visualizations.py,presentation_heatmap,ax,Axes,Optional existing Matplotlib axis.
 visualizations.py,presentation_heatmap,show,bool,Whether to display the figure.
 visualizations.py,presentation_heatmap,file_name,str,Optional file path for saving.
+visualizations.py,preview_images_in_n_by_n_matrix,folder_location,str,Directory containing PNG images.
+visualizations.py,preview_images_in_n_by_n_matrix,columns,int,Number of columns in the gallery.
+visualizations.py,preview_images_in_n_by_n_matrix,image_size,int,Size of each gallery cell in inches.
+visualizations.py,preview_images_in_n_by_n_matrix,show_filename,bool,Whether to display filenames beneath images.
 storytelling_presentation.py,frame_the_question,question,,
 storytelling_presentation.py,frame_the_question,context,,
 storytelling_presentation.py,frame_the_question,why,,
@@ -439,6 +449,19 @@ storytelling_presentation.py,generate_storytelling_presentation,df_assessment,,
 storytelling_presentation.py,generate_storytelling_presentation,target_final_assessment,,
 storytelling_presentation.py,generate_storytelling_presentation,process_df,,
 storytelling_presentation.py,generate_storytelling_presentation,export_file,,
+storytelling_presentation.py,focus_group_relative_profile,info_dict,dict,"Dictionary containing the focus group and comparison group characteristics. Values may be numeric or (value, format_string) tuples/lists."
+storytelling_presentation.py,focus_group_relative_profile,format_dict,dict,Optional fallback dictionary specifying the display format for each characteristic. Embedded formatting takes priority.
+storytelling_presentation.py,focus_group_relative_profile,width,int,Width of the output image in pixels.
+storytelling_presentation.py,focus_group_relative_profile,height,int,Height of the output image in pixels.
+storytelling_presentation.py,focus_group_relative_profile,title,str,Main presentation title.
+storytelling_presentation.py,focus_group_relative_profile,subtitle,str,Supporting presentation description.
+storytelling_presentation.py,focus_group_relative_profile,max_relative_difference,int,Maximum absolute percentage difference representedby the full length of a comparison bar. Larger differences are visually truncated but retain their actual percentage labels.
+storytelling_presentation.py,focus_group_relative_profile,positive_color,str,Colour representing values above the focus group.
+storytelling_presentation.py,focus_group_relative_profile,negative_color,str,Colour representing values below the focus group.
+storytelling_presentation.py,focus_group_relative_profile,neutral_color,str,Colour used for neutral visual elements.
+storytelling_presentation.py,focus_group_relative_profile,export_file,bool,Boolean indicating whether to export the image.
+storytelling_presentation.py,focus_group_relative_profile,output,str,Output image filename.
+storytelling_presentation.py,focus_group_relative_profile,return_value,bool,Whether to return the PIL Image object.
 d_daily_test.py,daily_test_add_manual_record,word_list,,
 d_daily_test.py,daily_test_add_manual_record,classification,,
 d_daily_test.py,daily_test_add_manual_record,file_location,,
@@ -607,4 +630,9 @@ text_parsing.py,compare_function,func2,function,Python Function
 text_parsing.py,compare_function,additional_records,int,Number of String Characters for each function which will be displayed after the point of identifying difference.
 text_parsing.py,compare_function,strip_docstring,bool,Boolean to determine whether you wish to compare the Doc String aswell as the function.
 text_parsing.py,string_to_python_literal,x,str,String Text. Ideally could be in a better python format
+data_remediation.py,determine_default_acceptance,warning,,
+data_remediation.py,determine_default_acceptance,problem,,
+data_remediation.py,ml_dp_data_remediation,df,,
+data_remediation.py,ml_dp_data_remediation,default_imputation_strategy,,
+data_remediation.py,ml_dp_data_remediation,default_imputation_constant,,
 ml_project.py,create_ml_dictionary_template,source,str,location of manual Excel File. Can be updated to take multiple input types is necessary

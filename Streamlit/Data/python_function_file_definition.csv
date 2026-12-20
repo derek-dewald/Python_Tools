@@ -23,4 +23,5 @@ object_rendering.py,"Functions that transform Python objects or structured data 
 external_connections.py,"Functions which connect to external sites, repos, etc."
 data_preparation.py,Repo for functions required execute Data Preperation in ML Pipeline. Also useful for Data Validation.
 text_parsing.py,"Functions that related to the Comparison, Updating, Maintenance of Strings in Python."
+data_remediation.py,Repo for functions required execute Data Preperation in ML Pipeline. Also useful for Data Validation.
 ml_project.py,Repo for functions required to implement Exploratory Data Analysis in Machine Learning Lifecycle

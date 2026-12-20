@@ -10,10 +10,13 @@ from IPython.display import display, HTML, Markdown
 from scipy.stats import norm, gaussian_kde
 import matplotlib.pyplot as plt
 from numbers import Number
+from pathlib import Path
+from PIL import Image
 import seaborn as sns
 import pandas as pd
 import numpy as np
 import html
+import math
 
 
 from df_column_engineering import calculate_boundaries
@@ -1268,3 +1271,85 @@ def presentation_heatmap(
         plt.show()
 
     return fig, ax
+
+
+
+def preview_images_in_n_by_n_matrix(
+    folder_location,
+    columns=5,
+    image_size=3,
+    show_filename=True
+):
+    """
+
+    Definition:
+        Display all PNG images in a directory as a gallery.
+    Parameters:
+        folder_location(str): Directory containing PNG images.
+        columns(int): Number of columns in the gallery.
+        image_size(int): Size of each gallery cell in inches.
+        show_filename(bool): Whether to display filenames beneath images.
+
+    Returns:
+        Rendered
+    Date Created:
+        04-Nov-26
+    Date Last Modified:
+        04-Nov-26
+    Process:
+        TBD
+    Categorization:
+        TBD
+    Usage:
+        preview_images_in_n_by_n_matrix('/Users/derekdewald/Documents/Python/Github_Repo/images/')
+    Notes:
+        None
+    Required Functions:
+        from pathlib import Path
+        import math
+        import matplotlib.pyplot as plt
+        from PIL import Image
+    
+    
+    """
+
+    folder = Path(folder_location)
+
+    image_paths = sorted(
+        folder.glob("*.png"),
+        key=lambda p: p.name.lower()
+    )
+
+    if not image_paths:
+        print("No PNG images found.")
+        return []
+
+    n_images = len(image_paths)
+    rows = math.ceil(n_images / columns)
+
+    fig, axes = plt.subplots(
+        rows,
+        columns,
+        figsize=(columns * image_size, rows * image_size),
+        squeeze=False
+    )
+
+    for ax in axes.flat:
+        ax.axis("off")
+
+    for i, image_path in enumerate(image_paths):
+
+        ax = axes.flat[i]
+
+        with Image.open(image_path) as img:
+            ax.imshow(img.convert("RGBA"))
+
+        if show_filename:
+            ax.set_title(
+                f"{i + 1}. {image_path.stem}",
+                fontsize=9,
+                pad=8
+            )
+
+    plt.tight_layout()
+    plt.show()

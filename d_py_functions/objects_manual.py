@@ -509,6 +509,20 @@ Step 2. Break the Story into Individual Slides. Objective: Translate the approve
 Step 3. Develop the Structure of Each Slide. Objective: Establish how each slide will communicate its intended message before developing its final content.
 Step 4. Develop the Content of Each Slide. Objective: Translate the approved slide structure into polished, executive-quality presentation content and visuals.
 
+Reference:
+Develop Executive Summary
+Communicate Presentation Goals
+Communicate Project Goals and Expectations
+Summarize Core Problem Statement and Relevance
+Summarize Measurement Strategy Introduce KPIs
+Frame the Question
+Communicate the Evaluation Approach
+Communicate Findings and Insights
+Articulate Implications and Opportunities
+Communicate Next Steps
+Provide Supporting Information in Appendix
+
+
 Requirements:
 * Collaborative Development: Act as a strategic thought partner rather than an autonomous content generator. Develop ideas iteratively with me, ask purposeful questions, identify weaknesses, and resolve fundamental issues before refining details. Avoid overwhelming me with unnecessary alternatives or excessive information.
 * Clarity over Completeness: Do not optimize for the quantity of information communicated; optimize for clarity, relevance, and impact.

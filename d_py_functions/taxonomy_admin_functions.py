@@ -585,15 +585,6 @@ object_dict['computational_method'] = {{
     'python_object':{knowledge_base_df[knowledge_base_df['Process']=='Computational Method']['Word'].sort_values().tolist()!r}
         }}
 
-object_dict['computational_domain'] = {{
-    'Process':"Machine Learning Ontology",
-    'Categorization':'Taxonomy',
-    'Word':"Computational Domain",
-    'Definition':"{knowledge_base_df[(knowledge_base_df['Process']=='Computational Domain')&(knowledge_base_df['Categorization']=='Taxonomy')]["Definition"].iloc[0]!r}",
-    'publish':0,
-    'python_object':{knowledge_base_df[knowledge_base_df['Process']=='Computational Domain']['Word'].sort_values().tolist()!r}
-        }}
-
 object_dict['computational_task'] = {{
     'Process':"Machine Learning Ontology",
     'Categorization':'Taxonomy',
@@ -632,11 +623,11 @@ def create_ml_category_printout(df=pd.DataFrame()):
         final_df[col] = final_df[col].fillna(0).astype(int)
         final_df[col1] = final_df[col1].fillna("")
 
-    # Add Computational Domain, which is not a distinct Column
-    cd_df = df[(df['Process']=='Computational Domain')&(df['Categorization']=='Taxonomy Node')]['Word'].sort_values().tolist()
-    final_order.append('Computational Domain')
-    final_df['Computational Domain'] = pd.Series(cd_df)
-    final_df['Computational Domain'] = final_df['Computational Domain'].fillna("")
+    # # Add Computational Domain, which is not a distinct Column
+    # cd_df = df[(df['Process']=='Computational Domain')&(df['Categorization']=='Taxonomy Node')]['Word'].sort_values().tolist()
+    # final_order.append('Computational Domain')
+    # final_df['Computational Domain'] = pd.Series(cd_df)
+    # final_df['Computational Domain'] = final_df['Computational Domain'].fillna("")
     
     final_df[final_order].to_excel("/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/ml_taxonomy_categories.xlsx",index=False)
 
@@ -646,7 +637,7 @@ def create_parent_hierarchy(df=pd.DataFrame()):
         df = pd.read_excel("/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx")
 
     lvl1 = df[df['Categorization'].isin(['Process','Taxonomy','Topic'])][['Process','Categorization','Word']]
-    lvl2 = df[~df['Categorization'].isin(['Process','Taxonomy','Topic'])][['Process','Categorization','Word']]
+    lvl2 = df[~df['Categorization'].isin(['Process','Taxonomy','Topic'])&(~df['Categorization'].isnull())][['Process','Categorization','Word']]
 
     # Parent Level 
     pl = 1
@@ -655,13 +646,16 @@ def create_parent_hierarchy(df=pd.DataFrame()):
 
     if len(final_df[final_df[f'Parent Level {pl}'].notnull()])>1:
         items_remaining = True
-    
+
+    return final_df
+
     while items_remaining:
         final_df = final_df.merge(lvl2[['Word','Process']].rename(columns={'Process':f"Parent Level {pl+1}",'Word':f'Parent Level {pl}'}),on=f'Parent Level {pl}',how='left')
         if len(final_df[final_df[f'Parent Level {pl+1}'].notnull()])==0:
             items_remaining = False
         pl +=1
-        
+        print(f'In While Loop,{pl}')
+
     parent_columns = sorted(
         [col for col in final_df.columns if col.startswith('Parent Level ')],
         key=lambda col: int(col.split()[-1]),

@@ -26,7 +26,7 @@ plot_visualization_grid_,,"['visualizations', 'ncols', 'figsize']",,,,,,,,,eda_f
 plot_visualization_grid,,"['visualizations', 'ncols', 'figsize', 'max_rows']",,,,,,,,,eda_functions.py
 review_dataset_lvl1,"Function used to provide a Level 1 assessment of
 the dataset through descriptive statistics,
-distribution analysis and visualizations.","['df', 'top_n', 'min_top_count']",dict: Numerical Columns Text Columns,,,"1. Calculate descriptive statistics.
+distribution analysis and visualizations.","['df', 'top_n', 'min_top_count', 'acceptable_zero']",dict: Numerical Columns Text Columns,,,"1. Calculate descriptive statistics.
 2. Classify numeric distribution shape.
 3. Recommend logarithmic visualization.
 4. Display numeric and categorical summaries.
@@ -43,6 +43,7 @@ InspectFunction,,['function_name'],,,,,,,,,utility_functions.py
 extract_tables_from_db,,"['db_name', 'table_dictionary_source', 'include_columns', 'exclude_schemas']",,,,,,,,,utility_functions.py
 gpt_question,,['list_'],,,,,,,,,utility_functions.py
 net_present_value_calculator,,"['annual_interest', 'payment', 'total_amount', 'payments', 'annual_payments']",,,,,,,,,utility_functions.py
+password_generator,,"['minimum', 'maximum']",Object Type date_created:15-Dec-25 date_last_modified: 15-Dec-25 classification:TBD sub_classification:TBD,,,,,password_generator(),,,utility_functions.py
 standardize_column_text,"Function which is used to Standardize Text, specifically it replaces anything that is [^\w\s] - anything that is not a word character (\w) and not whitespace (\s) or [\d] is a digit (0–9), and lower cases it.","['df', 'column_name', 'new_column_name']",TBD,09-Sep-26,09-Sep-26,TBD,TBD,TBD,None,None,df_column_engineering.py
 word_counts_from_column,,"['df', 'column_name', 'lower', 'pattern', 'min_len', 'dropna']",pd.Series. Word counts indexed by token (sorted desc). date_created:01-Feb-26 date_last_modified: 01-Feb-26 classification:TBD sub_classification:TBD,,,,,Example Function Call,,,df_column_engineering.py
 set_manual_column_order,,"['df', 'column_name', 'column_order']",,,,,,,,,df_column_engineering.py
@@ -51,7 +52,7 @@ dq_search_df_column_for_str,"Identifies observations that would cause an integer
 Used when trying to merge and running into Errors/Issues, and need to track wonky column down.","['df', 'column_name']",render,11-Nov-26,11-Nov-26,Data Quality,Troubleshooting,TBD,None,None,df_column_engineering.py
 synthetic_txn_dataset,,['months'],,,,,,,,,synthetic_datasets.py
 generate_process_dictionary_from_knowledge_base,"Function Used to created a Dataframe and Dictionary which Extracts the Expected Processes for a specific activity from Knowledge Base. To be used to help
-guidance project requirements and activities required.","['df', 'process', 'return_value']","dict_, rendered object",09-Oct-26,26-Oct-26,TBD,TBD,project_df = generate_process(knowledge_base),None,"print_dict
+guidance project requirements and activities required.","['df', 'process', 'return_value']","dict_, rendered object",09-Oct-26,17-Dec-26,TBD,TBD,project_df = generate_process(knowledge_base),"Update to enable a seamless usage with ML Lifecycle implementation,. Included adding the individual item description and returned a Dictionary for maintaining information.","print_dict
 object_dict",project_process_tools.py
 update_process_df_status,Function Used to Quickly Visualize and Calculate the Status of a Project which has utilized the Manual Dictionary Maintenance approach as exported from generate_process_dictionary_from_knowledge_base,['project_status_dict'],Text,09-Oct-26,09-Oct-26,TBD,TBD,"update_process_df_status(df,project_status_dict)",None,"generate_process_dictionary_from_knowledge_base
 visualize_dataframe_in_notebook
@@ -106,6 +107,7 @@ extract_py_folder_from_git_repo,,"['folder_git_url', 'output_location']",,,,,,,,
 copy_os_folder,Function which copies all files of a certain extension in one folder and moves them to another.,"['source', 'destinition', 'extension', 'exclude_file_list']",Copies Files from one folder to another,09-Sep-26,09-Sep-26,TBD,TBD,TBD,None,shutil,filesystem_tools.py
 dataframe_to_dict,,['df'],,,,,,,,,df_creation_maint.py
 dict_to_dataframe,,"['dict_', 'dict_is_structured', 'index_name']",,,,,,,,,df_creation_maint.py
+highlight_observations_in_df,"Function to Highlight Columns in a Dataframe which meet a certain Text Based Condition. Designed as part of ML Lifecycle, Data Remedation, Highlighting Anomolies","['df', 'red_values', 'blue_values']",df,17-Dec-26,17-Dec-26,TBD,TBD,TBD,None,None,df_creation_maint.py
 df_compare,"Function which compares the Column Structure of 2 Dataframe. When a Primary Key List is Included, it will also test at a Element level the equivalency of information contained within","['df', 'df1', 'primary_key_list']",df,26-Sep-26,26-Sep-26,TBD,TBD,"df_compare(df, df1)
 df_compare(df,df1,['Function','Folder'])","This is to set Structure and changes in information at a high level. For a more granular understanding of data level change, refer to EDA functions.","binary_complex_equivalency
 visualize_dataframe_in_notebook
@@ -192,6 +194,10 @@ IPython.display",visualizations.py
 presentation_heatmap,Creates a standardized heatmap from an existing pivot table.,"['df', 'title', 'xlabel', 'ylabel', 'show_values', 'value_format', 'figsize', 'dpi', 'ax', 'show', 'file_name']","tuple: (fig, ax)",14-Nov-26,,,Data Visualization / Heatmap,,,"set_report_style()
 color_dict
 chart_format",visualizations.py
+preview_images_in_n_by_n_matrix,Display all PNG images in a directory as a gallery.,"['folder_location', 'columns', 'image_size', 'show_filename']",Rendered,04-Nov-26,04-Nov-26,TBD,TBD,preview_images_in_n_by_n_matrix('/Users/derekdewald/Documents/Python/Github_Repo/images/'),None,"from pathlib import Path
+import math
+import matplotlib.pyplot as plt
+from PIL import Image",visualizations.py
 frame_the_question,"Creates a 1600x900 presentation slide with a central
 analytical question and three supporting sections.","['question', 'context', 'why', 'scope', 'title', 'header', 'left_footer', 'right_footer', 'context_image', 'why_image', 'scope_image', 'image_size', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
 member_population_overview,,"['demographics', 'activity', 'observations', 'images', 'title', 'header', 'left_footer', 'right_footer', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
@@ -218,6 +224,10 @@ measurement_framework_slide,,"['data', 'images', 'color_dict', 'font_path', 'exp
 measurement_examples_slide,,"['data', 'images', 'color_dict', 'font_loader', 'export_file', 'width', 'height']",,,,,,,,,storytelling_presentation.py
 meaningful_metrics_slide,,"['data', 'color_dict', 'font_loader']",,,,,,,,,storytelling_presentation.py
 generate_storytelling_presentation,,"['presentation_dict', 'performance_df', 'df_assessment', 'target_final_assessment', 'process_df', 'export_file']",,,,,,,,,storytelling_presentation.py
+focus_group_relative_profile,"Generates a comparative presentation visual that characterizes a focus group through its demographic and activity characteristics relative to comparison
+groups. Absolute values are displayed for the focus group, while diverging horizontal bars represent the relative differences of each comparison group.","['info_dict', 'format_dict', 'width', 'height', 'title', 'subtitle', 'max_relative_difference', 'positive_color', 'negative_color', 'neutral_color', 'export_file', 'output', 'return_value']",PIL Image object if return_value=True; otherwise None.,19-Dec-26,19-Dec-26,Data Visualization,Comparative Profile,Presentation Visualization,"Embedded formats must be valid Python format strings. Empty tuples/lists and missing values are treated as N/A.
+Relative differences use numeric values only.","load_presentation_font
+show_slide",storytelling_presentation.py
 daily_test_add_manual_record,,"['word_list', 'classification', 'file_location', 'def_df', 'word_quote_df', 'date_dt']",,,,,,,,,d_daily_test.py
 daily_test_automated_add_records,,"['new_records_dict', 'def_df', 'word_quote_df']",,,,,,,,,d_daily_test.py
 test_daily_knowledge,,"['file_location', 'minimum_correct_records', 'correct_sample']",,,,,,,,,d_daily_test.py
@@ -312,4 +322,6 @@ compare_function,,"['func1', 'func2', 'additional_records', 'strip_docstring']",
 string_to_python_literal,"Python Function which takes a string Text, often from unformated and converts it into python code. Useful wben having read
 .txt or other dumped information not in python format.",['x'],str,13-Nov-26,13-Nov-26,TBD,TBD,"string_to_python_literal('[1,2,3]')
 df[column_name].appy(string_to_python_literal)",None,ast,text_parsing.py
+determine_default_acceptance,,"['warning', 'problem']",,,,,,,,,data_remediation.py
+ml_dp_data_remediation,,"['df', 'default_imputation_strategy', 'default_imputation_constant']",,,,,,,,,data_remediation.py
 create_ml_dictionary_template,Function used to create a Data Dictionary for a New Data set using a residual manual definition arepository.,['source'],str,28-Aug-26,28-Aug-26,TBD,TBD,create_blank_function_doc_string(),None,NoneGood,ml_project.py

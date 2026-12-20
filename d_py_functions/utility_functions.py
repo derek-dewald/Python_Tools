@@ -6,6 +6,7 @@ module_definition: Location for functions which do not fall within the scope of 
 import pandas as pd
 import numpy as np
 import inspect
+import random
 
 from pathlib import Path
 from PIL import Image
@@ -347,3 +348,54 @@ def net_present_value_calculator(
         )
 
         return result_output(result)
+
+
+
+def password_generator(minimum=8,maximum=10):
+    
+    '''
+
+    Function to Create a Randomly Generated Password.
+
+    Parameters:
+        minimum(int): Minimum Number of Required Characters
+        maximum(int): Maximum Number of Required Characters
+
+    Returns:
+        Object Type
+
+    date_created:15-Dec-25
+    date_last_modified: 15-Dec-25
+    classification:TBD
+    sub_classification:TBD
+    usage:
+        password_generator()
+ 
+    '''
+
+    letter = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
+    char = ['!','@','#','$','%','&','*',')',"("]
+    num = ['1','2','3','4','5','6','7','8','9','0']
+    
+    # select a random number between 8 and 12
+    total_char  = random.randint(minimum,maximum)
+    #print(total_char)
+
+    # Select a random Number of Special Characters, always at the End for simplicity
+    special_char = random.randint(1,3)
+        
+    alpha_num = total_char - special_char 
+    
+    # ALways start with a Capital
+    password = random.choice(letter).upper()
+    
+    for i in range(0,alpha_num-1):
+        temp = random.choice([letter,num])
+        password += random.choice(temp)
+    
+    for i in range(0,special_char):
+        password += random.choice(char)
+
+    p_list = list(password)
+    random.shuffle(p_list)  # shuffle in place
+    return "".join(p_list)

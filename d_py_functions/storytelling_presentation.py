@@ -1,6 +1,5 @@
 from IPython.utils.text import indent
 
-
 from matplotlib.ticker import MaxNLocator
 import matplotlib.pyplot as plt
 
@@ -32,6 +31,7 @@ color_dict = {
     'neutral': '#F0F2F3',
     'green':'#1B6B45',
     'red':'#A12D35',
+    "black":"#000000",
 }
 
 def frame_the_question(
@@ -6541,3 +6541,729 @@ def generate_storytelling_presentation(
         right_footer=str(count_),
         export_file=export_file
     )
+def focus_group_relative_profile(
+    info_dict,
+    format_dict=None,
+    width=1400,
+    height=700,
+    title="Default Presentation Title",
+    subtitle="Default Presentation Subtitle",
+    max_relative_difference=100,
+    positive_color="#668CA8",
+    negative_color="#B49A76",
+    neutral_color="#D9DDE2",
+    export_file=False,
+    output="focus_group_relative_profile.png",
+    return_value=False
+):
+    '''
+    Definition:
+        Generates a comparative presentation visual that characterizes a focus group through its demographic and activity characteristics relative to comparison
+        groups. Absolute values are displayed for the focus group, while diverging horizontal bars represent the relative differences of each comparison group.
+
+    Parameters:
+        info_dict(dict): Dictionary containing the focus group and comparison group characteristics. Values may be numeric or (value, format_string) tuples/lists.
+        format_dict(dict): Optional fallback dictionary specifying the display format for each characteristic. Embedded formatting takes priority.
+        width(int):Width of the output image in pixels.
+        height(int):Height of the output image in pixels.
+        title(str):Main presentation title.
+        subtitle(str):Supporting presentation description.
+        max_relative_difference(int):Maximum absolute percentage difference representedby the full length of a comparison bar. Larger differences are visually truncated but retain their actual percentage labels.
+        positive_color(str):Colour representing values above the focus group.
+        negative_color(str):Colour representing values below the focus group.
+        neutral_color(str):Colour used for neutral visual elements.
+        export_file(bool):Boolean indicating whether to export the image.
+        output(str):Output image filename.
+        return_value(bool): Whether to return the PIL Image object.
+
+    Returns:
+        PIL Image object if return_value=True; otherwise None.
+
+    Date Created: 19-Dec-26
+    Date Last Modified: 19-Dec-26
+    Process: Data Visualization
+    Categorization: Comparative Profile
+    Usage: Presentation Visualization
+
+    Notes:
+        Embedded formats must be valid Python format strings. Empty tuples/lists and missing values are treated as N/A.
+        Relative differences use numeric values only.
+
+    Required Functions:
+        load_presentation_font
+        show_slide
+
+    Required Variables:
+        color_dict
+    
+    '''
+
+    # --------------------------------------------------
+    # 1. Initialize
+    # --------------------------------------------------
+
+    format_dict = format_dict or {}
+
+    if max_relative_difference <= 0:
+        raise ValueError(
+            "max_relative_difference must be greater than zero."
+        )
+
+    target = info_dict["target"]
+
+    comparison_groups = [
+        group
+        for key, group in info_dict.items()
+        if key != "target"
+    ]
+
+    if not comparison_groups:
+        raise ValueError(
+            "At least one comparison group is required."
+        )
+
+    sections = {
+        "demo_characteristics":
+            "DEMOGRAPHIC CHARACTERISTICS",
+        "activity_characteristics":
+            "ACTIVITY CHARACTERISTICS"
+    }
+
+    active_sections = [
+        (key, label)
+        for key, label in sections.items()
+        if target.get(key)
+    ]
+
+    total_metrics = sum(
+        len(target[key])
+        for key, label in active_sections
+    )
+
+    if total_metrics == 0:
+        raise ValueError(
+            "No focus group characteristics were provided."
+        )
+
+    # --------------------------------------------------
+    # 2. Define Supporting Functions
+    # --------------------------------------------------
+
+    def extract_value(value):
+
+        if isinstance(value, (tuple, list)):
+            return value[0] if value else None
+
+        return value
+
+    def is_valid_number(value):
+
+        try:
+            return math.isfinite(float(value))
+        except (TypeError, ValueError, OverflowError):
+            return False
+
+    def format_value(metric, value):
+
+        # Extract optional embedded formatting
+        value_format = None
+
+        if isinstance(value, (tuple, list)) and len(value) > 1:
+            value_format = value[1]
+
+        value = extract_value(value)
+
+        if not is_valid_number(value):
+            return "N/A"
+
+        value = float(value)
+
+        # Embedded formatting takes priority
+        if value_format is not None:
+            return value_format.format(value)
+
+        # Optional formatting dictionary
+        if metric in format_dict:
+            return format_dict[metric].format(value)
+
+        # Default numeric formatting
+        return f"{value:,.1f}".rstrip("0").rstrip(".")
+
+    def calculate_relative_difference(
+        target_value,
+        comparison_value
+    ):
+
+        target_value = extract_value(target_value)
+        comparison_value = extract_value(comparison_value)
+
+        if not is_valid_number(target_value):
+            return None
+
+        if not is_valid_number(comparison_value):
+            return None
+
+        target_value = float(target_value)
+        comparison_value = float(comparison_value)
+
+        if target_value <= 0:
+            return None
+
+        return (
+            (comparison_value - target_value)
+            / target_value
+        ) * 100
+
+    # --------------------------------------------------
+    # 3. Create Image and Define Layout
+    # --------------------------------------------------
+
+    img = Image.new(
+        "RGB",
+        (width, height),
+        color_dict["white"]
+    )
+
+    d = ImageDraw.Draw(img)
+
+    scale = min(width / 1600, height / 900)
+
+    def px(value):
+        return max(1, round(value * scale))
+
+    margin = px(25)
+    header_height = px(110)
+    footer_height = px(70)
+    column_header_height = px(65)
+    section_height = px(36)
+
+    content_top = header_height + px(15)
+    content_bottom = height - footer_height
+
+    content_width = width - 2 * margin
+
+    metric_width = int(content_width * 0.20)
+    target_width = int(content_width * 0.13)
+
+    comparison_width = (
+        content_width
+        - metric_width
+        - target_width
+    ) / len(comparison_groups)
+
+    target_x = margin + metric_width
+
+    comparison_x = (
+        target_x + target_width
+    )
+
+    row_height = (
+        content_bottom
+        - content_top
+        - column_header_height
+        - len(active_sections) * section_height
+    ) / total_metrics
+
+    if row_height < px(22):
+        raise ValueError(
+            "Insufficient image height for the number "
+            "of characteristics. Increase height."
+        )
+
+    # --------------------------------------------------
+    # 4. Load Presentation Fonts
+    # --------------------------------------------------
+
+    title_font = load_presentation_font(
+        px(36), bold=True
+    )
+
+    subtitle_font = load_presentation_font(
+        px(20)
+    )
+
+    column_font = load_presentation_font(
+        px(22), bold=True
+    )
+
+    section_font = load_presentation_font(
+        px(19), bold=True
+    )
+
+    metric_font = load_presentation_font(
+        min(px(22), int(row_height * 0.60))
+    )
+
+    target_font = load_presentation_font(
+        min(px(25), int(row_height * 0.65)),
+        bold=True
+    )
+
+    relative_font = load_presentation_font(
+        min(px(17), int(row_height * 0.50))
+    )
+
+    small_font = load_presentation_font(
+        px(15)
+    )
+
+    navy = color_dict["navy"]
+    white = color_dict["white"]
+    pale = color_dict["pale"]
+
+    text_color = "#303840"
+    target_background = "#EDF3F7"
+    section_background = "#E8EDF2"
+    line_color = "#DCE1E6"
+
+    # --------------------------------------------------
+    # 5. Draw Header
+    # --------------------------------------------------
+
+    d.rounded_rectangle(
+        (
+            margin,
+            0,
+            width - margin,
+            header_height
+        ),
+        radius=px(20),
+        fill=navy
+    )
+
+    d.rectangle(
+        (
+            margin,
+            header_height - px(25),
+            width - margin,
+            header_height
+        ),
+        fill=navy
+    )
+
+    d.text(
+        (margin + px(25), px(18)),
+        title,
+        font=title_font,
+        fill=white
+    )
+
+    d.text(
+        (margin + px(25), px(66)),
+        subtitle,
+        font=subtitle_font,
+        fill=pale
+    )
+
+    # --------------------------------------------------
+    # 6. Draw Focus Group Column
+    # --------------------------------------------------
+
+    d.rounded_rectangle(
+        (
+            target_x,
+            content_top,
+            target_x + target_width,
+            content_bottom
+        ),
+        radius=px(8),
+        fill=target_background
+    )
+
+    d.rounded_rectangle(
+        (
+            target_x,
+            content_top,
+            target_x + target_width,
+            content_top + column_header_height
+        ),
+        radius=px(8),
+        fill=navy
+    )
+
+    target_center = target_x + target_width / 2
+
+    d.text(
+        (
+            target_center,
+            content_top + px(20)
+        ),
+        target["target_name"],
+        font=column_font,
+        fill=white,
+        anchor="mm"
+    )
+
+    d.text(
+        (
+            target_center,
+            content_top + px(46)
+        ),
+        "Actual Value",
+        font=small_font,
+        fill=pale,
+        anchor="mm"
+    )
+
+    # --------------------------------------------------
+    # 7. Draw Comparison Group Headers
+    # --------------------------------------------------
+
+    for i, group in enumerate(comparison_groups):
+
+        x_center = (
+            comparison_x
+            + i * comparison_width
+            + comparison_width / 2
+        )
+
+        d.text(
+            (
+                x_center,
+                content_top + px(20)
+            ),
+            group["target_name"],
+            font=column_font,
+            fill=navy,
+            anchor="mm"
+        )
+
+        d.text(
+            (
+                x_center,
+                content_top + px(46)
+            ),
+            "Relative Difference",
+            font=small_font,
+            fill=text_color,
+            anchor="mm"
+        )
+
+    # --------------------------------------------------
+    # 8. Draw Characteristics and Relative Bars
+    # --------------------------------------------------
+
+    y = content_top + column_header_height
+
+    for section_key, section_name in active_sections:
+
+        # Section Header
+
+        d.rectangle(
+            (
+                margin,
+                y,
+                width - margin,
+                y + section_height
+            ),
+            fill=section_background
+        )
+
+        d.text(
+            (
+                margin + px(10),
+                y + section_height / 2
+            ),
+            section_name,
+            font=section_font,
+            fill=navy,
+            anchor="lm"
+        )
+
+        y += section_height
+
+        # Individual Characteristics
+
+        for metric, target_value in target[section_key].items():
+
+            y_center = y + row_height / 2
+
+            # Metric Name
+
+            d.text(
+                (
+                    margin + px(10),
+                    y_center
+                ),
+                metric,
+                font=metric_font,
+                fill=text_color,
+                anchor="lm"
+            )
+
+            # Add Borders
+            target_box_padding_x = px(12)
+            target_box_padding_y = row_height * 0.12
+
+            d.rounded_rectangle(
+                (
+                    target_x + target_box_padding_x,
+                    y + target_box_padding_y,
+                    target_x + target_width - target_box_padding_x,
+                    y + row_height - target_box_padding_y
+                ),
+                radius=px(5),
+                outline=color_dict["black"],
+                width=px(1)
+            )
+
+            # Focus Group Actual Value
+
+            d.text(
+                (
+                    target_center,
+                    y_center
+                ),
+                format_value(metric, target_value),
+                font=target_font,
+                fill=navy,
+                anchor="mm"
+            )
+
+            # Comparison Groups
+
+            for i, group in enumerate(comparison_groups):
+
+                x_center = (
+                    comparison_x
+                    + i * comparison_width
+                    + comparison_width / 2
+                )
+
+                comparison_value = group.get(
+                    section_key, {}
+                ).get(metric)
+
+                relative_difference = (
+                    calculate_relative_difference(
+                        target_value,
+                        comparison_value
+                    )
+                )
+
+                # Reserve space for percentage labels
+
+                max_bar_width = comparison_width * 0.28
+
+                bar_height = min(
+                    px(16),
+                    row_height * 0.40
+                )
+
+                # Background Track
+
+                d.rounded_rectangle(
+                    (
+                        x_center - max_bar_width,
+                        y_center - bar_height / 2,
+                        x_center + max_bar_width,
+                        y_center + bar_height / 2
+                    ),
+                    radius=px(3),
+                    fill="#F0F2F4"
+                )
+
+                # Handle Undefined Differences
+
+                if relative_difference is None:
+
+                    d.text(
+                        (x_center, y_center),
+                        "N/A",
+                        font=relative_font,
+                        fill=text_color,
+                        anchor="mm"
+                    )
+
+                    continue
+
+                # Cap Visual Length, Not Actual Value
+
+                capped_difference = min(
+                    abs(relative_difference),
+                    max_relative_difference
+                )
+
+                bar_width = (
+                    capped_difference
+                    / max_relative_difference
+                ) * max_bar_width
+
+                # Relative Difference Label
+
+                relative_label = (
+                    f"{relative_difference:+.0f}%"
+                )
+
+                if (
+                    abs(relative_difference)
+                    > max_relative_difference
+                ):
+                    relative_label += "*"
+
+                # Positive Relative Difference
+
+                if relative_difference > 0:
+
+                    d.rectangle(
+                        (
+                            x_center,
+                            y_center - bar_height / 2,
+                            x_center + bar_width,
+                            y_center + bar_height / 2
+                        ),
+                        fill=positive_color
+                    )
+
+                    label_x = (
+                        x_center
+                        + bar_width
+                        + px(6)
+                    )
+
+                    label_anchor = "lm"
+
+                # Negative Relative Difference
+
+                elif relative_difference < 0:
+
+                    d.rectangle(
+                        (
+                            x_center - bar_width,
+                            y_center - bar_height / 2,
+                            x_center,
+                            y_center + bar_height / 2
+                        ),
+                        fill=negative_color
+                    )
+
+                    label_x = (
+                        x_center
+                        - bar_width
+                        - px(6)
+                    )
+
+                    label_anchor = "rm"
+
+                # No Relative Difference
+
+                else:
+
+                    relative_label = "0%"
+
+                    label_x = x_center + px(6)
+                    label_anchor = "lm"
+
+                # Zero Reference Line
+
+                d.line(
+                    (
+                        x_center,
+                        y_center - row_height * 0.40,
+                        x_center,
+                        y_center + row_height * 0.40
+                    ),
+                    fill=neutral_color,
+                    width=px(2)
+                )
+
+                # Display Actual Relative Difference
+
+                d.text(
+                    (label_x, y_center),
+                    relative_label,
+                    font=relative_font,
+                    fill=text_color,
+                    anchor=label_anchor
+                )
+
+            # Horizontal Row Divider
+
+            d.line(
+                (
+                    margin,
+                    y + row_height,
+                    width - margin,
+                    y + row_height
+                ),
+                fill=line_color,
+                width=1
+            )
+
+            y += row_height
+
+    # --------------------------------------------------
+    # 9. Draw Legend
+    # --------------------------------------------------
+
+    legend_y = height - px(48)
+
+    legend_items = [
+        (
+            negative_color,
+            "Lower than focus group"
+        ),
+        (
+            positive_color,
+            "Higher than focus group"
+        )
+    ]
+
+    for i, (color, label) in enumerate(legend_items):
+
+        legend_x = margin + i * px(350)
+
+        d.rounded_rectangle(
+            (
+                legend_x,
+                legend_y,
+                legend_x + px(25),
+                legend_y + px(14)
+            ),
+            radius=px(3),
+            fill=color
+        )
+
+        d.text(
+            (
+                legend_x + px(35),
+                legend_y + px(7)
+            ),
+            label,
+            font=small_font,
+            fill=text_color,
+            anchor="lm"
+        )
+
+    # Methodological Footnote
+
+    d.text(
+        (
+            margin,
+            height - px(17)
+        ),
+        (
+            "Reference = focus group. "
+            f"* Bar lengths capped at "
+            f"+/-{max_relative_difference:g}%. "
+            "N/A = undefined or missing comparison."
+        ),
+        font=small_font,
+        fill=text_color,
+        anchor="lm"
+    )
+
+    # --------------------------------------------------
+    # 10. Display and Export
+    # --------------------------------------------------
+
+    show_slide(
+        img,
+        export_file=export_file,
+        output=output
+    )
+
+    if not return_value:
+        return
+        
+    return img
