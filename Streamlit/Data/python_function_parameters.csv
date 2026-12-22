@@ -462,18 +462,20 @@ storytelling_presentation.py,focus_group_relative_profile,neutral_color,str,Colo
 storytelling_presentation.py,focus_group_relative_profile,export_file,bool,Boolean indicating whether to export the image.
 storytelling_presentation.py,focus_group_relative_profile,output,str,Output image filename.
 storytelling_presentation.py,focus_group_relative_profile,return_value,bool,Whether to return the PIL Image object.
-d_daily_test.py,daily_test_add_manual_record,word_list,,
-d_daily_test.py,daily_test_add_manual_record,classification,,
-d_daily_test.py,daily_test_add_manual_record,file_location,,
-d_daily_test.py,daily_test_add_manual_record,def_df,,
-d_daily_test.py,daily_test_add_manual_record,word_quote_df,,
-d_daily_test.py,daily_test_add_manual_record,date_dt,,
-d_daily_test.py,daily_test_automated_add_records,new_records_dict,,
-d_daily_test.py,daily_test_automated_add_records,def_df,,
-d_daily_test.py,daily_test_automated_add_records,word_quote_df,,
+d_daily_test.py,update_daily_test_defitions,df,dataframe,daily_test_log.xlsx
+d_daily_test.py,update_daily_test_defitions,def_df,dataframe,definitions.xlsx
+d_daily_test.py,update_daily_test_defitions,word_df,,
+d_daily_test.py,update_daily_test_defitions,return_value,,
+d_daily_test.py,daily_test_add_manual_record,word_list,list,List of Words to Add.
+d_daily_test.py,daily_test_add_manual_record,classification,str,"(Definition, Scripture, Quote, Psalm,Proverb)"
+d_daily_test.py,daily_test_add_manual_record,file_location,str,Location of Excel File
+d_daily_test.py,daily_test_add_manual_record,def_df,df,"Dataframe. ""/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx"""
+d_daily_test.py,daily_test_add_manual_record,word_df,,
+d_daily_test.py,daily_test_add_manual_record,date_dt,datetime,Date Added
 d_daily_test.py,test_daily_knowledge,file_location,,
 d_daily_test.py,test_daily_knowledge,minimum_correct_records,,
 d_daily_test.py,test_daily_knowledge,correct_sample,,
+d_daily_test.py,test_daily_knowledge,order_,,
 statistical_analysis.py,t_value_test,df,,
 statistical_analysis.py,t_value_test,observed_col,,
 statistical_analysis.py,t_value_test,mean_col,,

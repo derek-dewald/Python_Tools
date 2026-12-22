@@ -228,9 +228,16 @@ focus_group_relative_profile,"Generates a comparative presentation visual that c
 groups. Absolute values are displayed for the focus group, while diverging horizontal bars represent the relative differences of each comparison group.","['info_dict', 'format_dict', 'width', 'height', 'title', 'subtitle', 'max_relative_difference', 'positive_color', 'negative_color', 'neutral_color', 'export_file', 'output', 'return_value']",PIL Image object if return_value=True; otherwise None.,19-Dec-26,19-Dec-26,Data Visualization,Comparative Profile,Presentation Visualization,"Embedded formats must be valid Python format strings. Empty tuples/lists and missing values are treated as N/A.
 Relative differences use numeric values only.","load_presentation_font
 show_slide",storytelling_presentation.py
-daily_test_add_manual_record,,"['word_list', 'classification', 'file_location', 'def_df', 'word_quote_df', 'date_dt']",,,,,,,,,d_daily_test.py
-daily_test_automated_add_records,,"['new_records_dict', 'def_df', 'word_quote_df']",,,,,,,,,d_daily_test.py
-test_daily_knowledge,,"['file_location', 'minimum_correct_records', 'correct_sample']",,,,,,,,,d_daily_test.py
+update_daily_test_defitions,"Function to Update the Definitions included in Daily Test Log from Definitions, Word.
+Lopic includes ability to match both Word and Process.","['df', 'def_df', 'word_df', 'return_value']",df,21-Dec-26,21-Dec-26,TBD,TBD,TBD,None,"pandas
+/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/daily_test_log.xlsx
+/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx
+/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/word_quote.xlsx",d_daily_test.py
+daily_test_add_manual_record,"Function to Manually Add Records to Daily Test Log. Records can only be added 1 classification (Definition, Scripture, Quote, Psalm,Proverb) at a time.","['word_list', 'classification', 'file_location', 'def_df', 'word_df', 'date_dt']",TBD,21-Dec-26,21-Dec-26,TBD,TBD,"daily_test_add_manual_record(['Tokenization','Attention','Information Gain','Motivated Reasoning'],date_dt=datetime.datetime(2026,12,13))
+daily_test_add_manual_record(['Latent'],'Word',date_dt=datetime.datetime(2026,12,13))
+daily_test_add_manual_record(['Forrester'],'Quote',date_dt=datetime.datetime(2026,12,13))
+daily_test_add_manual_record(['1 Corinthians 10:12:13'],'Scripture',date_dt=datetime.datetime(2026,12,13))",None,None,d_daily_test.py
+test_daily_knowledge,,"['file_location', 'minimum_correct_records', 'correct_sample', 'order_']",,,,,,,,,d_daily_test.py
 t_value_test,,"['df', 'observed_col', 'mean_col', 'std_col', 'observations', 'confidence_level', 'alternative']",,,,,,,,,statistical_analysis.py
 welch_t_test,,"['df', 'observed_mean_col', 'observed_std_col', 'observed_n_col', 'reference_mean_col', 'reference_std_col', 'reference_n_col', 'confidence_level', 'alternative']",,,,,,,,,statistical_analysis.py
 predictive_t_test,,"['df', 'observed_col', 'mean_col', 'std_col', 'observations', 'confidence_level', 'alternative']",,,,,,,,,statistical_analysis.py
