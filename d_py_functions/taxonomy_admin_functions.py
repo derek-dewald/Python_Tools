@@ -87,7 +87,7 @@ def create_knowledge_base(
         except:
             pass
 
-def create_blank_function_doc_string():
+def generate_blank_python_function_doc_categories():
 
     '''
     Definition:
@@ -99,15 +99,15 @@ def create_blank_function_doc_string():
     Date Created:
         28-Aug-26
     Date Last Modified:
-        28-Aug-26
+        22-Dec-26
     Process:
         TBD
     Categorization:
         TBD
     Usage:
-        create_blank_function_doc_string()
+        generate_blank_python_function_doc_categories()
     Notes:
-        None
+        Renamed from generate_blank_python_function_doc_categories() on 22-Dec-26
     Required Functions:
         None
 

@@ -1,30 +1,30 @@
-Function,Definition,Parameters,Returns,Date Created,Date Last Modified,Process,Categorization,Usage,Notes,Required Functions,Folder
-binary_complex_equivalency,Function which tests the Equivalence of 2 Columns in a dataframe to determine whether they are Equal or Not.,"['df', 'column_name', 'column_name1', 'new_column_name', 'eq', 'ne', 'tolerance', 'include_difference']",df,28-Aug-26,28-Aug-26,TBD,TBD,"binary_complex_equivalency(df,'SCORE1','SCORE2')",None,None,feature_engineering.py
-create_segment_range,,"['df', 'column_name', 'segment_range', 'new_column_name', 'print_']",,,,,,,,,feature_engineering.py
-lognormal_distribution_generator,"Random number generator that produces values according to a specific distribution, rather than distributing them uniformly.","['base', 'std_dev', 'rng']",TBD,11-Nov-26,11-Nov-26,TBD,TBD,TBD,None,None,feature_engineering.py
-consolidate_relationship_grouper,"Identifies groups of interconnected members based on direct and indirect relationships using the Union-Find algorithm. Members are assigned to the same group when a relationship exists between them, either directly or through other members.","['df', 'parent_col', 'child_col']",df,,,TBD,TBD,"identify_connected_member_groups(df,parent,child)","Relationships are treated as bidirectional.
+Function,Taxonomy Definition,Definition,Parameters,Returns,Date Created,Date Last Modified,Process,Categorization,Usage,Notes,Required Functions,Folder
+binary_complex_equivalency,,Function which tests the Equivalence of 2 Columns in a dataframe to determine whether they are Equal or Not.,"['df', 'column_name', 'column_name1', 'new_column_name', 'eq', 'ne', 'tolerance', 'include_difference']",df,28-Aug-26,28-Aug-26,TBD,TBD,"binary_complex_equivalency(df,'SCORE1','SCORE2')",None,None,feature_engineering.py
+create_segment_range,,,"['df', 'column_name', 'segment_range', 'new_column_name', 'print_']",,,,,,,,,feature_engineering.py
+lognormal_distribution_generator,,"Random number generator that produces values according to a specific distribution, rather than distributing them uniformly.","['base', 'std_dev', 'rng']",TBD,11-Nov-26,11-Nov-26,TBD,TBD,TBD,None,None,feature_engineering.py
+consolidate_relationship_grouper,,"Identifies groups of interconnected members based on direct and indirect relationships using the Union-Find algorithm. Members are assigned to the same group when a relationship exists between them, either directly or through other members.","['df', 'parent_col', 'child_col']",df,,,TBD,TBD,"identify_connected_member_groups(df,parent,child)","Relationships are treated as bidirectional.
 Indirect relationships are included (transitive grouping).
 Duplicate and circular relationships are handled.
 Members without valid relationships are excluded.
 Group IDs may change when the underlying data changes.
 Groups represent connected networks, not necessarily households or families.",pandas,feature_engineering.py
-df_column_map_text_patterns,"Function which text mines a dataframe column and allows the application of a provisional dictionary to replace values into a new column, using .str.contains(na=False).","['df', 'column_name', 'new_column_name', 'mapping_dict', 'print_', 'default_value']",TBD,11-Nov-26,11-Nov-26,TBD,TBD,TBD,TBD,"visualize_dataframe_in_notebook
+df_column_map_text_patterns,,"Function which text mines a dataframe column and allows the application of a provisional dictionary to replace values into a new column, using .str.contains(na=False).","['df', 'column_name', 'new_column_name', 'mapping_dict', 'print_', 'default_value']",TBD,11-Nov-26,11-Nov-26,TBD,TBD,TBD,TBD,"visualize_dataframe_in_notebook
 numpy",feature_engineering.py
-log_transformation,"Applies a logarithmic transformation to a numeric column, reducing the influence of extreme values while preserving relative differences between observations.","['df', 'column_name', 'new_column_name', 'include_negative']",None,13-Nov-26,13-Nov-26,TBD,TBD,"og_transformation(df,column_name='TRANSACTION_VALUE',include_negative=True)",TBD,numpy,feature_engineering.py
-clip_distribution,"Applies optional upper and lower boundaries to a numeric column, limiting extreme values without removing records. Values outside the specified boundaries are replaced with the nearest boundary value.","['df', 'column_name', 'new_column_name', 'head', 'tail']",None,13-Nov-26,13-Nov-26,TBD,TBD,"clip_distribution(df=member_df,column_name='TRANSACTION_VALUE',head=10000,tail=0)",TBD,pandas,feature_engineering.py
-plot_categorical_bar_frequency_distribution,,"['df', 'column', 'top_n', 'ax']",,,,,,,,,eda_functions.py
-plot_numeric_histogram,,"['df', 'column', 'bins', 'ax']",,,,,,,,,eda_functions.py
-plot_visualization_grid,,"['visualizations', 'ncols', 'figsize']",,,,,,,,,eda_functions.py
-classify_distribution,,['skew'],,,,,,,,,eda_functions.py
-classify_kurtosis,,['kurtosis'],,,,,,,,,eda_functions.py
-classify_outliers,,['outlier_pct'],,,,,,,,,eda_functions.py
-classify_concentration,,['dominant_pct'],,,,,,,,,eda_functions.py
-recommend_log_scale,,"['s', 'threshold']",,,,,,,,,eda_functions.py
-plot_categorical_bar_frequency_distribution,,"['df', 'column', 'top_n', 'ax']",,,,,,,,,eda_functions.py
-plot_numeric_histogram,,"['df', 'column', 'bins', 'ax', 'log_scale']",,,,,,,,,eda_functions.py
-plot_visualization_grid_,,"['visualizations', 'ncols', 'figsize']",,,,,,,,,eda_functions.py
-plot_visualization_grid,,"['visualizations', 'ncols', 'figsize', 'max_rows']",,,,,,,,,eda_functions.py
-review_dataset_lvl1,"Function used to provide a Level 1 assessment of
+log_transformation,,"Applies a logarithmic transformation to a numeric column, reducing the influence of extreme values while preserving relative differences between observations.","['df', 'column_name', 'new_column_name', 'include_negative']",None,13-Nov-26,13-Nov-26,TBD,TBD,"og_transformation(df,column_name='TRANSACTION_VALUE',include_negative=True)",TBD,numpy,feature_engineering.py
+clip_distribution,,"Applies optional upper and lower boundaries to a numeric column, limiting extreme values without removing records. Values outside the specified boundaries are replaced with the nearest boundary value.","['df', 'column_name', 'new_column_name', 'head', 'tail']",None,13-Nov-26,13-Nov-26,TBD,TBD,"clip_distribution(df=member_df,column_name='TRANSACTION_VALUE',head=10000,tail=0)",TBD,pandas,feature_engineering.py
+plot_categorical_bar_frequency_distribution,,,"['df', 'column', 'top_n', 'ax']",,,,,,,,,eda_functions.py
+plot_numeric_histogram,,,"['df', 'column', 'bins', 'ax']",,,,,,,,,eda_functions.py
+plot_visualization_grid,,,"['visualizations', 'ncols', 'figsize']",,,,,,,,,eda_functions.py
+classify_distribution,,,['skew'],,,,,,,,,eda_functions.py
+classify_kurtosis,,,['kurtosis'],,,,,,,,,eda_functions.py
+classify_outliers,,,['outlier_pct'],,,,,,,,,eda_functions.py
+classify_concentration,,,['dominant_pct'],,,,,,,,,eda_functions.py
+recommend_log_scale,,,"['s', 'threshold']",,,,,,,,,eda_functions.py
+plot_categorical_bar_frequency_distribution,,,"['df', 'column', 'top_n', 'ax']",,,,,,,,,eda_functions.py
+plot_numeric_histogram,,,"['df', 'column', 'bins', 'ax', 'log_scale']",,,,,,,,,eda_functions.py
+plot_visualization_grid_,,,"['visualizations', 'ncols', 'figsize']",,,,,,,,,eda_functions.py
+plot_visualization_grid,,,"['visualizations', 'ncols', 'figsize', 'max_rows']",,,,,,,,,eda_functions.py
+review_dataset_lvl1,,"Function used to provide a Level 1 assessment of
 the dataset through descriptive statistics,
 distribution analysis and visualizations.","['df', 'top_n', 'min_top_count', 'acceptable_zero']",dict: Numerical Columns Text Columns,,,"1. Calculate descriptive statistics.
 2. Classify numeric distribution shape.
@@ -38,92 +38,92 @@ recommend_log_scale
 plot_numeric_histogram
 plot_categorical_bar_frequency_distribution
 plot_visualization_grid",eda_functions.py
-review_dataset_lvl2,,"['df', 'exclude_columns', 'top_n']",,,,,,,,,eda_functions.py
-InspectFunction,,['function_name'],,,,,,,,,utility_functions.py
-extract_tables_from_db,,"['db_name', 'table_dictionary_source', 'include_columns', 'exclude_schemas']",,,,,,,,,utility_functions.py
-gpt_question,,['list_'],,,,,,,,,utility_functions.py
-net_present_value_calculator,,"['annual_interest', 'payment', 'total_amount', 'payments', 'annual_payments']",,,,,,,,,utility_functions.py
-password_generator,,"['minimum', 'maximum']",Object Type date_created:15-Dec-25 date_last_modified: 15-Dec-25 classification:TBD sub_classification:TBD,,,,,password_generator(),,,utility_functions.py
-standardize_column_text,"Function which is used to Standardize Text, specifically it replaces anything that is [^\w\s] - anything that is not a word character (\w) and not whitespace (\s) or [\d] is a digit (0–9), and lower cases it.","['df', 'column_name', 'new_column_name']",TBD,09-Sep-26,09-Sep-26,TBD,TBD,TBD,None,None,df_column_engineering.py
-word_counts_from_column,,"['df', 'column_name', 'lower', 'pattern', 'min_len', 'dropna']",pd.Series. Word counts indexed by token (sorted desc). date_created:01-Feb-26 date_last_modified: 01-Feb-26 classification:TBD sub_classification:TBD,,,,,Example Function Call,,,df_column_engineering.py
-set_manual_column_order,,"['df', 'column_name', 'column_order']",,,,,,,,,df_column_engineering.py
-calculate_boundaries,,"['df', 'column_name', 'breaks']",,,,,,,,,df_column_engineering.py
-dq_search_df_column_for_str,"Identifies observations that would cause an integer conversion to fail, supporting data quality validation.
+review_dataset_lvl2,,,"['df', 'exclude_columns', 'top_n']",,,,,,,,,eda_functions.py
+InspectFunction,,,['function_name'],,,,,,,,,utility_functions.py
+extract_tables_from_db,,,"['db_name', 'table_dictionary_source', 'include_columns', 'exclude_schemas']",,,,,,,,,utility_functions.py
+gpt_question,,,['list_'],,,,,,,,,utility_functions.py
+net_present_value_calculator,,,"['annual_interest', 'payment', 'total_amount', 'payments', 'annual_payments']",,,,,,,,,utility_functions.py
+password_generator,,,"['minimum', 'maximum']",Object Type date_created:15-Dec-25 date_last_modified: 15-Dec-25 classification:TBD sub_classification:TBD,,,,,password_generator(),,,utility_functions.py
+standardize_column_text,,"Function which is used to Standardize Text, specifically it replaces anything that is [^\w\s] - anything that is not a word character (\w) and not whitespace (\s) or [\d] is a digit (0–9), and lower cases it.","['df', 'column_name', 'new_column_name']",TBD,09-Sep-26,09-Sep-26,TBD,TBD,TBD,None,None,df_column_engineering.py
+word_counts_from_column,,,"['df', 'column_name', 'lower', 'pattern', 'min_len', 'dropna']",pd.Series. Word counts indexed by token (sorted desc). date_created:01-Feb-26 date_last_modified: 01-Feb-26 classification:TBD sub_classification:TBD,,,,,Example Function Call,,,df_column_engineering.py
+set_manual_column_order,,,"['df', 'column_name', 'column_order']",,,,,,,,,df_column_engineering.py
+calculate_boundaries,,,"['df', 'column_name', 'breaks']",,,,,,,,,df_column_engineering.py
+dq_search_df_column_for_str,,"Identifies observations that would cause an integer conversion to fail, supporting data quality validation.
 Used when trying to merge and running into Errors/Issues, and need to track wonky column down.","['df', 'column_name']",render,11-Nov-26,11-Nov-26,Data Quality,Troubleshooting,TBD,None,None,df_column_engineering.py
-synthetic_txn_dataset,,['months'],,,,,,,,,synthetic_datasets.py
-generate_process_dictionary_from_knowledge_base,"Function Used to created a Dataframe and Dictionary which Extracts the Expected Processes for a specific activity from Knowledge Base. To be used to help
+synthetic_txn_dataset,,,['months'],,,,,,,,,synthetic_datasets.py
+generate_process_dictionary_from_knowledge_base,,"Function Used to created a Dataframe and Dictionary which Extracts the Expected Processes for a specific activity from Knowledge Base. To be used to help
 guidance project requirements and activities required.","['df', 'process', 'return_value']","dict_, rendered object",09-Oct-26,17-Dec-26,TBD,TBD,project_df = generate_process(knowledge_base),"Update to enable a seamless usage with ML Lifecycle implementation,. Included adding the individual item description and returned a Dictionary for maintaining information.","print_dict
 object_dict",project_process_tools.py
-update_process_df_status,Function Used to Quickly Visualize and Calculate the Status of a Project which has utilized the Manual Dictionary Maintenance approach as exported from generate_process_dictionary_from_knowledge_base,['project_status_dict'],Text,09-Oct-26,09-Oct-26,TBD,TBD,"update_process_df_status(df,project_status_dict)",None,"generate_process_dictionary_from_knowledge_base
+update_process_df_status,,Function Used to Quickly Visualize and Calculate the Status of a Project which has utilized the Manual Dictionary Maintenance approach as exported from generate_process_dictionary_from_knowledge_base,['project_status_dict'],Text,09-Oct-26,09-Oct-26,TBD,TBD,"update_process_df_status(df,project_status_dict)",None,"generate_process_dictionary_from_knowledge_base
 visualize_dataframe_in_notebook
 Markdown
 display",project_process_tools.py
-statistical_analytics_time_series,Apply Statistical Analysis to all columns in a Time Series Dataframe,"['df', 'index']",df,10-Sep-26,10-Sep-26,TBD,TBD,df = statistical_analytics_time_series(df),None,None,time_series.py
-visualize_overtime_change,,"['pivot_df', 'decimals', 'cmap', 'calculation', 'return_value', 'hide_index']",,,,,,,,,time_series.py
-calculate_member_profile,,['df'],,,,,,,,,synthetic_member.py
-distribute_member_debt,,"['df', 'market_interest_rates', 'rng', 'concentration']",,,,,,,,,synthetic_member.py
-car_ownership,,"['df', 'car_ownership_probability', 'rng']",,,,,,,,,synthetic_member.py
-generate_branch_distribution,,"['branches', 'rng']",,,,,,,,,synthetic_member.py
-generate_member_income,,"['df', 'income_distribution', 'rng']",,,,,,,,,synthetic_member.py
-generate_homeownership,,"['df', 'homeownership_probability', 'geography_multiplier', 'rng']",,,,,,,,,synthetic_member.py
-generate_marital_status,,"['df', 'marital_status_distribution', 'rng']",,,,,,,,,synthetic_member.py
-generate_member_financials,,"['df', 'income_distribution', 'zero_debt_probability', 'rng']",,,,,,,,,synthetic_member.py
-generate_mbr_expenses,,"['df', 'rng', 'expenses_dict']",,,,,,,,,synthetic_member.py
-generate_kids_count,,"['df', 'random_state']",,,,,,,,,synthetic_member.py
-generate_member_behaviour_profiles,,"['df', 'random_state']",,,,,,,,,synthetic_member.py
-assign_renewal_date,,"['df', 'column', 'rng', 'new_column_name']",,,,,,,,,synthetic_member.py
-create_mbr_base_df,,"['geography_dict', 'age_distribution', 'branches', 'duration_dict', 'entity_map', 'income_distribution', 'geography_multiplier', 'seed', 'members']",,,,,,,,,synthetic_member.py
-create_knowledge_base,"Process Utilized to create Knowledge Base.
+statistical_analytics_time_series,,Apply Statistical Analysis to all columns in a Time Series Dataframe,"['df', 'index']",df,10-Sep-26,10-Sep-26,TBD,TBD,df = statistical_analytics_time_series(df),None,None,time_series.py
+visualize_overtime_change,,,"['pivot_df', 'decimals', 'cmap', 'calculation', 'return_value', 'hide_index']",,,,,,,,,time_series.py
+calculate_member_profile,,,['df'],,,,,,,,,synthetic_member.py
+distribute_member_debt,,,"['df', 'market_interest_rates', 'rng', 'concentration']",,,,,,,,,synthetic_member.py
+car_ownership,,,"['df', 'car_ownership_probability', 'rng']",,,,,,,,,synthetic_member.py
+generate_branch_distribution,,,"['branches', 'rng']",,,,,,,,,synthetic_member.py
+generate_member_income,,,"['df', 'income_distribution', 'rng']",,,,,,,,,synthetic_member.py
+generate_homeownership,,,"['df', 'homeownership_probability', 'geography_multiplier', 'rng']",,,,,,,,,synthetic_member.py
+generate_marital_status,,,"['df', 'marital_status_distribution', 'rng']",,,,,,,,,synthetic_member.py
+generate_member_financials,,,"['df', 'income_distribution', 'zero_debt_probability', 'rng']",,,,,,,,,synthetic_member.py
+generate_mbr_expenses,,,"['df', 'rng', 'expenses_dict']",,,,,,,,,synthetic_member.py
+generate_kids_count,,,"['df', 'random_state']",,,,,,,,,synthetic_member.py
+generate_member_behaviour_profiles,,,"['df', 'random_state']",,,,,,,,,synthetic_member.py
+assign_renewal_date,,,"['df', 'column', 'rng', 'new_column_name']",,,,,,,,,synthetic_member.py
+create_mbr_base_df,,,"['geography_dict', 'age_distribution', 'branches', 'duration_dict', 'entity_map', 'income_distribution', 'geography_multiplier', 'seed', 'members']",,,,,,,,,synthetic_member.py
+create_knowledge_base,,"Process Utilized to create Knowledge Base.
 Knowledge base has had multiple iterations, currently it is Definitions, with Process Steps Merged back into Process to Make a completely and simply filterable file","['df', 'columns', 'file_name']",knowledge_base.xlsx,02-Jul-26,7-Oct-26,TBD,TBD,create_knowledge_base(),"22-Jul - Overhauled merge. Attempted to streamline, simplify and reduce duplication. Increase Visability.
 28-Jul - Originally Named - generate_knowledge_base, stream lined to remove usage of Dictionary, which were complex and operationally inefficient.
 29-Jul - Changed Foundational Structure. Simplified with Clarity on Input.
 26-Sep - Tested full functionality.
 10-Oct - With a material restructure of Definitions/Notes. Was able to drastically simplify this process.",None,taxonomy_admin_functions.py
-create_blank_function_doc_string,Function which generates Default Documentation for Python Function Documentaiton in consistent format.,[],str,28-Aug-26,28-Aug-26,TBD,TBD,create_blank_function_doc_string(),None,None,taxonomy_admin_functions.py
-parse_dot_py_file,Function which parses a .py file which has been read into python into a DataFrame categorizing function for ease of articulation and classification,"['file_text', 'function_columns']",Excel File(s),05-Aug-25,06-Jul-26,OS Folder Management,File Management,"location = '/Users/derekdewald/Documents/Python/Github_Repo/d_py_functions/'
+generate_blank_python_function_doc_categories,,Function which generates Default Documentation for Python Function Documentaiton in consistent format.,[],str,28-Aug-26,22-Dec-26,TBD,TBD,generate_blank_python_function_doc_categories(),Renamed from generate_blank_python_function_doc_categories() on 22-Dec-26,None,taxonomy_admin_functions.py
+parse_dot_py_file,,Function which parses a .py file which has been read into python into a DataFrame categorizing function for ease of articulation and classification,"['file_text', 'function_columns']",Excel File(s),05-Aug-25,06-Jul-26,OS Folder Management,File Management,"location = '/Users/derekdewald/Documents/Python/Github_Repo/d_py_functions/'
 file_text = txt_to_python(f""{location}/filesystem_tools.py"")
 a,b = parse_dot_py_file(file_text)","Update on 6-Jul-26 included generalization of List, and Formation of Tab/Indent structure.",,taxonomy_admin_functions.py
-create_python_documentation,"Function which Generates Documentation related to Python Functions, which are annotated in a specific manner.","['location', 'export_location']",dataframe python_function_list.csv python_function_parameters.csv python_function_file_definition.csv,4-Dec-25,06-Jul-26,OS Folder Management,File Management,"function_list,parameter_list,function_file_definition = create_python_documentation(export_location=False)",None,"Read Directory
+create_python_documentation,,"Function which Generates Documentation related to Python Functions, which are annotated in a specific manner.","['location', 'export_location']",dataframe python_function_list.csv python_function_parameters.csv python_function_file_definition.csv,4-Dec-25,06-Jul-26,OS Folder Management,File Management,"function_list,parameter_list,function_file_definition = create_python_documentation(export_location=False)",None,"Read Directory
 create_df_dot_py_doc_string
 txt_to_python
 parse_dot_py_file",taxonomy_admin_functions.py
-create_df_dot_py_doc_string,"Function which iterates over a directory, looking for .py files which it can read the File Doc String, to understand the .py Purpose.",['location'],DataFrame(s),28-Aug-26,28-Aug-26,TBD,TBD,df = create_df_dot_py_doc_string(),None,"Read Directory
+create_df_dot_py_doc_string,,"Function which iterates over a directory, looking for .py files which it can read the File Doc String, to understand the .py Purpose.",['location'],DataFrame(s),28-Aug-26,28-Aug-26,TBD,TBD,df = create_df_dot_py_doc_string(),None,"Read Directory
 read_dot_py_doc_string",taxonomy_admin_functions.py
-read_dot_py_doc_string,"Function which reads the Doc String of .py files, specifically looking for text which can be used to documents the function Name and Purpose.",['file'],DataFrame(s),28-Aug-26,28-Aug-26,TBD,TBD,df = read_dot_py_function_notes(),None,None,taxonomy_admin_functions.py
-generate_objects_automated_py,Create Automated Python File,"['links_df', 'knowledge_base_df']",Dot Py File,29-Jun-26,28-Aug-26,TBD,TBD,"generate_objects_automated_py(links_df,consolidated_df)","20Jul Update included definition_df, specifically because certain values aren't being passed forward to consolidated_df, values where I do not want to manually maintain the
+read_dot_py_doc_string,,"Function which reads the Doc String of .py files, specifically looking for text which can be used to documents the function Name and Purpose.",['file'],DataFrame(s),28-Aug-26,28-Aug-26,TBD,TBD,df = read_dot_py_function_notes(),None,None,taxonomy_admin_functions.py
+generate_objects_automated_py,,Create Automated Python File,"['links_df', 'knowledge_base_df']",Dot Py File,29-Jun-26,28-Aug-26,TBD,TBD,"generate_objects_automated_py(links_df,consolidated_df)","20Jul Update included definition_df, specifically because certain values aren't being passed forward to consolidated_df, values where I do not want to manually maintain the
 list, I want it to be included based on Automated Definition. Based on process this data isn't exposed, so when running this function the only way to access the list is
 from the direct source. Slightly confusing perhaps could remove consolidated_df, can iterate.
 24Jul. Updated Algo Classification to not print. Added 4 New Lists to Dict.
 28Aug. Changed to meet new structure.",,taxonomy_admin_functions.py
-create_ml_category_printout,,['df'],,,,,,,,,taxonomy_admin_functions.py
-create_parent_hierarchy,,['df'],,,,,,,,,taxonomy_admin_functions.py
-read_directory,Function which reads reads a directory and returns a list of files included within,"['location', 'file_type', 'match_str']",Dataframe,3-Dec-25,3-Dec-25,OS Folder Management,Directory Management,"d_py_function =  '/Users/derekdewald/Documents/Python/Github_Repo/d_py_functions/'
+create_ml_category_printout,,,['df'],,,,,,,,,taxonomy_admin_functions.py
+create_parent_hierarchy,,,['df'],,,,,,,,,taxonomy_admin_functions.py
+read_directory,,Function which reads reads a directory and returns a list of files included within,"['location', 'file_type', 'match_str']",Dataframe,3-Dec-25,3-Dec-25,OS Folder Management,Directory Management,"d_py_function =  '/Users/derekdewald/Documents/Python/Github_Repo/d_py_functions/'
 read_directory(d_py_function)",,,filesystem_tools.py
-move_file_in_folder,"Function Created to Help Move Files Between Folders Directly in Python.
+move_file_in_folder,,"Function Created to Help Move Files Between Folders Directly in Python.
 Function will validate that the Folders both exist and there currently isn't a file of the same name, to reduce risk of overwriting
 unexpectedly. (There is a manual override).","['folder1', 'folder2', 'file_name', 'overwrite_without_validation']",None date_created:09-Feb-26 date_last_modified: 09-Feb-26 classification: OS Folder Management sub_classification: File Management,,,,,,,,filesystem_tools.py
-ReadTextFiles,,"['file_name', 'read', 'encoding', 'errors']",,,,,,,,,filesystem_tools.py
-extract_py_folder_from_git_repo,,"['folder_git_url', 'output_location']",,,,,,,,,filesystem_tools.py
-copy_os_folder,Function which copies all files of a certain extension in one folder and moves them to another.,"['source', 'destinition', 'extension', 'exclude_file_list']",Copies Files from one folder to another,09-Sep-26,09-Sep-26,TBD,TBD,TBD,None,shutil,filesystem_tools.py
-dataframe_to_dict,,['df'],,,,,,,,,df_creation_maint.py
-dict_to_dataframe,,"['dict_', 'dict_is_structured', 'index_name']",,,,,,,,,df_creation_maint.py
-highlight_observations_in_df,"Function to Highlight Columns in a Dataframe which meet a certain Text Based Condition. Designed as part of ML Lifecycle, Data Remedation, Highlighting Anomolies","['df', 'red_values', 'blue_values']",df,17-Dec-26,17-Dec-26,TBD,TBD,TBD,None,None,df_creation_maint.py
-df_compare,"Function which compares the Column Structure of 2 Dataframe. When a Primary Key List is Included, it will also test at a Element level the equivalency of information contained within","['df', 'df1', 'primary_key_list']",df,26-Sep-26,26-Sep-26,TBD,TBD,"df_compare(df, df1)
+ReadTextFiles,,,"['file_name', 'read', 'encoding', 'errors']",,,,,,,,,filesystem_tools.py
+extract_py_folder_from_git_repo,,,"['folder_git_url', 'output_location']",,,,,,,,,filesystem_tools.py
+copy_os_folder,,Function which copies all files of a certain extension in one folder and moves them to another.,"['source', 'destinition', 'extension', 'exclude_file_list']",Copies Files from one folder to another,09-Sep-26,09-Sep-26,TBD,TBD,TBD,None,shutil,filesystem_tools.py
+dataframe_to_dict,,,['df'],,,,,,,,,df_creation_maint.py
+dict_to_dataframe,,,"['dict_', 'dict_is_structured', 'index_name']",,,,,,,,,df_creation_maint.py
+highlight_observations_in_df,,"Function to Highlight Columns in a Dataframe which meet a certain Text Based Condition. Designed as part of ML Lifecycle, Data Remedation, Highlighting Anomolies","['df', 'red_values', 'blue_values']",df,17-Dec-26,17-Dec-26,TBD,TBD,TBD,None,None,df_creation_maint.py
+df_compare,,"Function which compares the Column Structure of 2 Dataframe. When a Primary Key List is Included, it will also test at a Element level the equivalency of information contained within","['df', 'df1', 'primary_key_list']",df,26-Sep-26,26-Sep-26,TBD,TBD,"df_compare(df, df1)
 df_compare(df,df1,['Function','Folder'])","This is to set Structure and changes in information at a high level. For a more granular understanding of data level change, refer to EDA functions.","binary_complex_equivalency
 visualize_dataframe_in_notebook
 display
 markdown
 pandas",data_validation.py
-df_single_column_comparison,"Compare 2 Columns in a Dataframe. Excellent for a quick understand of Time Series Data, or DQ analysis when attempting to validate lack (or presence of change).","['df', 'column_name', 'primary_key', 'column_name1', 'secondary_filter_list', 'column_distinction', 'bracketing']",dict,21-Aug-25,18-Nov-26,TBD,TBD,"a=df_single_column_comparison(final_df,'ANNUAL_INCOME','MEMBERNBR')","Updated, to have Primary Key and Secondary Filter be Lists.",None,data_validation.py
-df_column_comparison,"Function which applies df_single_column_comparison to a Dataframe automatically, by searching for columns which are relevant and then applying.","['df', 'primary_key_list', 'secondary_filter_list', 'column_distinction', 'bracketing']",dict,18-Nov-26,18-Nov-26,TBD,TBD,"a=df_column_comparison(final_df,'MEMBERNBR')","Updated, to have Primary Key and Secondary Filter be Lists.","display
+df_single_column_comparison,,"Compare 2 Columns in a Dataframe. Excellent for a quick understand of Time Series Data, or DQ analysis when attempting to validate lack (or presence of change).","['df', 'column_name', 'primary_key', 'column_name1', 'secondary_filter_list', 'column_distinction', 'bracketing']",dict,21-Aug-25,18-Nov-26,TBD,TBD,"a=df_single_column_comparison(final_df,'ANNUAL_INCOME','MEMBERNBR')","Updated, to have Primary Key and Secondary Filter be Lists.",None,data_validation.py
+df_column_comparison,,"Function which applies df_single_column_comparison to a Dataframe automatically, by searching for columns which are relevant and then applying.","['df', 'primary_key_list', 'secondary_filter_list', 'column_distinction', 'bracketing']",dict,18-Nov-26,18-Nov-26,TBD,TBD,"a=df_column_comparison(final_df,'MEMBERNBR')","Updated, to have Primary Key and Secondary Filter be Lists.","display
 Markdown
 visualize_dataframe_in_notebook
 df_single_column_comparison",data_validation.py
-set_report_style,,[],,,,,,,,,visualizations.py
-set_axis_number_format,"Standardizes numeric axis labels using automatic
+set_report_style,,,[],,,,,,,,,visualizations.py
+set_axis_number_format,,"Standardizes numeric axis labels using automatic
 magnitude detection (K, M, B) or explicit formatting.","['ax', 'values', 'axis', 'format_type', 'decimals']",formatter: Matplotlib FuncFormatter.,,,,,,,"numpy
 matplotlib",visualizations.py
-presentation_histogram,"Creates a standardized presentation histogram showing the distribution of a numeric DataFrame column, with optional statistical reference lines and distribution curves.","['df', 'column_name', 'bins', 'title', 'xlabel', 'ylabel', 'show_mean', 'show_median', 'show_normal', 'show_kde', 'ax', 'show', 'dpi', 'file_name', 'fig_size']","tuple: (fig, ax), allowing reuse in chart matrices.",14-Nov-26,14-Nov-26,,Data Visualization / Presentation Charts,"fig, ax = presentation_histogram(
+presentation_histogram,,"Creates a standardized presentation histogram showing the distribution of a numeric DataFrame column, with optional statistical reference lines and distribution curves.","['df', 'column_name', 'bins', 'title', 'xlabel', 'ylabel', 'show_mean', 'show_median', 'show_normal', 'show_kde', 'ax', 'show', 'dpi', 'file_name', 'fig_size']","tuple: (fig, ax), allowing reuse in chart matrices.",14-Nov-26,14-Nov-26,,Data Visualization / Presentation Charts,"fig, ax = presentation_histogram(
 df=activity_df,
 column_name='RENT_M',
 bins=40,
@@ -143,7 +143,7 @@ numpy
 pandas
 matplotlib
 scipy",visualizations.py
-presentation_distribution_analysis,"Creates a standardized 1 x 3 presentation showing:
+presentation_distribution_analysis,,"Creates a standardized 1 x 3 presentation showing:
 1. Ranked distribution of observations.
 2. Cumulative concentration of values.
 3. Segment boundary comparison.","['df', 'column_name', 'use_log', 'breaks_df', 'title', 'figsize', 'show', 'dpi', 'file_name', 'print_', 'ylabel']","tuple: (fig, axes), where axes contains the three charts.",14-Nov-26,14-Nov-26,,Data Visualization / Presentation Charts,"fig, axes = presentation_distribution_analysis(
@@ -162,7 +162,7 @@ color_dict
 numpy
 pandas
 matplotlib",visualizations.py
-presentation_bar_chart,Creates a standardized presentation bar chart showing categorical frequencies or aggregated numerical values.,"['df', 'column_name', 'value_column', 'title', 'xlabel', 'ylabel', 'orientation', 'xrotation', 'sort', 'ascending', 'show_values', 'rotation', 'value_format', 'agg', 'ax', 'show', 'dpi', 'file_name', 'fig_size']","tuple: (fig, ax), allowing reuse in chart matrices.",14-Nov-26,14-Nov-26,,Data Visualization / Presentation Charts,"fig, ax = presentation_bar_chart(
+presentation_bar_chart,,Creates a standardized presentation bar chart showing categorical frequencies or aggregated numerical values.,"['df', 'column_name', 'value_column', 'title', 'xlabel', 'ylabel', 'orientation', 'xrotation', 'sort', 'ascending', 'show_values', 'rotation', 'value_format', 'agg', 'ax', 'show', 'dpi', 'file_name', 'fig_size']","tuple: (fig, ax), allowing reuse in chart matrices.",14-Nov-26,14-Nov-26,,Data Visualization / Presentation Charts,"fig, ax = presentation_bar_chart(
 df=member_df,
 column_name='BRANCH',
 value_column='TOTAL_DEPOSIT',
@@ -181,7 +181,7 @@ color_dict
 numpy
 pandas
 matplotlib",visualizations.py
-generate_data_header_box,"Creates a standardized KPI dashboard using the global
+generate_data_header_box,,"Creates a standardized KPI dashboard using the global
 color_dict, with a configurable number of columns.","['value_dict', 'leading_text', 'trailing_text', 'columns', 'width']",Rendered HTML dashboard.,21-Oct-26,14-Nov-26,,Data Visualization / Presentation Dashboards,"generate_data_header_box(
 value_dict=kpi_dict,
 columns=4
@@ -191,92 +191,92 @@ Numeric values automatically receive comma formatting.
 Preformatted strings are displayed unchanged.","color_dict
 html
 IPython.display",visualizations.py
-presentation_heatmap,Creates a standardized heatmap from an existing pivot table.,"['df', 'title', 'xlabel', 'ylabel', 'show_values', 'value_format', 'figsize', 'dpi', 'ax', 'show', 'file_name']","tuple: (fig, ax)",14-Nov-26,,,Data Visualization / Heatmap,,,"set_report_style()
+presentation_heatmap,,Creates a standardized heatmap from an existing pivot table.,"['df', 'title', 'xlabel', 'ylabel', 'show_values', 'value_format', 'figsize', 'dpi', 'ax', 'show', 'file_name']","tuple: (fig, ax)",14-Nov-26,,,Data Visualization / Heatmap,,,"set_report_style()
 color_dict
 chart_format",visualizations.py
-preview_images_in_n_by_n_matrix,Display all PNG images in a directory as a gallery.,"['folder_location', 'columns', 'image_size', 'show_filename']",Rendered,04-Nov-26,04-Nov-26,TBD,TBD,preview_images_in_n_by_n_matrix('/Users/derekdewald/Documents/Python/Github_Repo/images/'),None,"from pathlib import Path
+preview_images_in_n_by_n_matrix,,Display all PNG images in a directory as a gallery.,"['folder_location', 'columns', 'image_size', 'show_filename']",Rendered,04-Nov-26,04-Nov-26,TBD,TBD,preview_images_in_n_by_n_matrix('/Users/derekdewald/Documents/Python/Github_Repo/images/'),None,"from pathlib import Path
 import math
 import matplotlib.pyplot as plt
 from PIL import Image",visualizations.py
-frame_the_question,"Creates a 1600x900 presentation slide with a central
+frame_the_question,,"Creates a 1600x900 presentation slide with a central
 analytical question and three supporting sections.","['question', 'context', 'why', 'scope', 'title', 'header', 'left_footer', 'right_footer', 'context_image', 'why_image', 'scope_image', 'image_size', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
-member_population_overview,,"['demographics', 'activity', 'observations', 'images', 'title', 'header', 'left_footer', 'right_footer', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
-peer_group_introduction,,"['groups', 'target_population', 'images', 'title', 'header', 'subtitle', 'methodology_note', 'left_footer', 'right_footer', 'color_dict', 'group_image_size', 'concept_image_size', 'export_file']",,,,,,,,,storytelling_presentation.py
-opportunities_next_steps,,"['opportunities', 'title', 'subtitle', 'left_footer', 'right_footer', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
-key_findings,,"['findings', 'title', 'subtitle', 'left_footer', 'right_footer', 'font_path', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
-engagement_comparison_matrix,,"['df', 'title', 'subtitle', 'left_footer', 'right_footer', 'font_path', 'row_formats', 'output', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
-engagement_measurement_grid,,"['questions', 'title', 'subtitle', 'left_footer', 'right_footer', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
-statistical_assessment_matrix,,"['df', 'title', 'subtitle', 'question', 'rationale', 'left_footer', 'right_footer', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
-load_presentation_font,"Function Created by ChatGpt to Render Font, for Pillow Usage. Needed as original version of coding did not work in PC environment.","['size', 'bold', 'font_path']",TBD,04-Nov-26,04-Nov-26,TBD,TBD,TBD,None,None,storytelling_presentation.py
-render_visual_text_storytelling_framework,,"['df', 'process_col', 'item_col', 'description_col', 'title']",,,,,,,,,storytelling_presentation.py
-create_slide,,"['width', 'height']",,,,,,,,,storytelling_presentation.py
-draw_title,,"['img', 'title', 'x', 'y']",,,,,,,,,storytelling_presentation.py
-draw_blue_box,,"['img', 'x', 'y', 'width', 'height', 'title', 'text']",,,,,,,,,storytelling_presentation.py
-draw_content_box,,"['img', 'x', 'y', 'width', 'height', 'title', 'text', 'image', 'image_size']",,,,,,,,,storytelling_presentation.py
-show_slide,,"['img', 'export_file', 'output']",,,,,,,,,storytelling_presentation.py
-three_boxes_with_shaded_title,,"['info_dict', 'width', 'height', 'image_size', 'export_file', 'output']",,,,,,,,,storytelling_presentation.py
-six_boxes_two_by_three_with_description_box,,"['info_dict', 'increase_y', 'box_width', 'box_height']",,,,,,,,,storytelling_presentation.py
-one_box,,"['info_dict', 'width', 'height', 'image_size', 'font']",,,,,,,,,storytelling_presentation.py
-engagement_comparison_matrix_appendix,,"['df', 'title', 'left_footer', 'right_footer', 'font_path', 'row_formats', 'output', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
-three_boxes_with_shaded_title_horizontal,,"['info_dict', 'width', 'height', 'image_size', 'image_centering', 'font_size']",,,,,,,,,storytelling_presentation.py
-html_text_box_display,,"['title', 'text_list', 'font_size', 'background_color', 'border']",,,,,,,,,storytelling_presentation.py
-measurement_framework_slide,,"['data', 'images', 'color_dict', 'font_path', 'export_file']",,,,,,,,,storytelling_presentation.py
-measurement_examples_slide,,"['data', 'images', 'color_dict', 'font_loader', 'export_file', 'width', 'height']",,,,,,,,,storytelling_presentation.py
-meaningful_metrics_slide,,"['data', 'color_dict', 'font_loader']",,,,,,,,,storytelling_presentation.py
-generate_storytelling_presentation,,"['presentation_dict', 'performance_df', 'df_assessment', 'target_final_assessment', 'process_df', 'export_file']",,,,,,,,,storytelling_presentation.py
-focus_group_relative_profile,"Generates a comparative presentation visual that characterizes a focus group through its demographic and activity characteristics relative to comparison
+member_population_overview,,,"['demographics', 'activity', 'observations', 'images', 'title', 'header', 'left_footer', 'right_footer', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
+peer_group_introduction,,,"['groups', 'target_population', 'images', 'title', 'header', 'subtitle', 'methodology_note', 'left_footer', 'right_footer', 'color_dict', 'group_image_size', 'concept_image_size', 'export_file']",,,,,,,,,storytelling_presentation.py
+opportunities_next_steps,,,"['opportunities', 'title', 'subtitle', 'left_footer', 'right_footer', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
+key_findings,,,"['findings', 'title', 'subtitle', 'left_footer', 'right_footer', 'font_path', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
+engagement_comparison_matrix,,,"['df', 'title', 'subtitle', 'left_footer', 'right_footer', 'font_path', 'row_formats', 'output', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
+engagement_measurement_grid,,,"['questions', 'title', 'subtitle', 'left_footer', 'right_footer', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
+statistical_assessment_matrix,,,"['df', 'title', 'subtitle', 'question', 'rationale', 'left_footer', 'right_footer', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
+load_presentation_font,,"Function Created by ChatGpt to Render Font, for Pillow Usage. Needed as original version of coding did not work in PC environment.","['size', 'bold', 'font_path']",TBD,04-Nov-26,04-Nov-26,TBD,TBD,TBD,None,None,storytelling_presentation.py
+render_visual_text_storytelling_framework,,,"['df', 'process_col', 'item_col', 'description_col', 'title']",,,,,,,,,storytelling_presentation.py
+create_slide,,,"['width', 'height']",,,,,,,,,storytelling_presentation.py
+draw_title,,,"['img', 'title', 'x', 'y']",,,,,,,,,storytelling_presentation.py
+draw_blue_box,,,"['img', 'x', 'y', 'width', 'height', 'title', 'text']",,,,,,,,,storytelling_presentation.py
+draw_content_box,,,"['img', 'x', 'y', 'width', 'height', 'title', 'text', 'image', 'image_size']",,,,,,,,,storytelling_presentation.py
+show_slide,,,"['img', 'export_file', 'output']",,,,,,,,,storytelling_presentation.py
+three_boxes_with_shaded_title,,,"['info_dict', 'width', 'height', 'image_size', 'export_file', 'output']",,,,,,,,,storytelling_presentation.py
+six_boxes_two_by_three_with_description_box,,,"['info_dict', 'increase_y', 'box_width', 'box_height']",,,,,,,,,storytelling_presentation.py
+one_box,,,"['info_dict', 'width', 'height', 'image_size', 'font']",,,,,,,,,storytelling_presentation.py
+engagement_comparison_matrix_appendix,,,"['df', 'title', 'left_footer', 'right_footer', 'font_path', 'row_formats', 'output', 'color_dict', 'export_file']",,,,,,,,,storytelling_presentation.py
+three_boxes_with_shaded_title_horizontal,,,"['info_dict', 'width', 'height', 'image_size', 'image_centering', 'font_size']",,,,,,,,,storytelling_presentation.py
+html_text_box_display,,,"['title', 'text_list', 'font_size', 'background_color', 'border']",,,,,,,,,storytelling_presentation.py
+measurement_framework_slide,,,"['data', 'images', 'color_dict', 'font_path', 'export_file']",,,,,,,,,storytelling_presentation.py
+measurement_examples_slide,,,"['data', 'images', 'color_dict', 'font_loader', 'export_file', 'width', 'height']",,,,,,,,,storytelling_presentation.py
+meaningful_metrics_slide,,,"['data', 'color_dict', 'font_loader']",,,,,,,,,storytelling_presentation.py
+generate_storytelling_presentation,,,"['presentation_dict', 'performance_df', 'df_assessment', 'target_final_assessment', 'process_df', 'export_file']",,,,,,,,,storytelling_presentation.py
+focus_group_relative_profile,,"Generates a comparative presentation visual that characterizes a focus group through its demographic and activity characteristics relative to comparison
 groups. Absolute values are displayed for the focus group, while diverging horizontal bars represent the relative differences of each comparison group.","['info_dict', 'format_dict', 'width', 'height', 'title', 'subtitle', 'max_relative_difference', 'positive_color', 'negative_color', 'neutral_color', 'export_file', 'output', 'return_value']",PIL Image object if return_value=True; otherwise None.,19-Dec-26,19-Dec-26,Data Visualization,Comparative Profile,Presentation Visualization,"Embedded formats must be valid Python format strings. Empty tuples/lists and missing values are treated as N/A.
 Relative differences use numeric values only.","load_presentation_font
 show_slide",storytelling_presentation.py
-update_daily_test_defitions,"Function to Update the Definitions included in Daily Test Log from Definitions, Word.
+update_daily_test_defitions,,"Function to Update the Definitions included in Daily Test Log from Definitions, Word.
 Lopic includes ability to match both Word and Process.","['df', 'def_df', 'word_df', 'return_value']",df,21-Dec-26,21-Dec-26,TBD,TBD,TBD,None,"pandas
 /Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/daily_test_log.xlsx
 /Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx
 /Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/word_quote.xlsx",d_daily_test.py
-daily_test_add_manual_record,"Function to Manually Add Records to Daily Test Log. Records can only be added 1 classification (Definition, Scripture, Quote, Psalm,Proverb) at a time.","['word_list', 'classification', 'file_location', 'def_df', 'word_df', 'date_dt']",TBD,21-Dec-26,21-Dec-26,TBD,TBD,"daily_test_add_manual_record(['Tokenization','Attention','Information Gain','Motivated Reasoning'],date_dt=datetime.datetime(2026,12,13))
+daily_test_add_manual_record,,"Function to Manually Add Records to Daily Test Log. Records can only be added 1 classification (Definition, Scripture, Quote, Psalm,Proverb) at a time.","['word_list', 'classification', 'file_location', 'def_df', 'word_df', 'date_dt']",TBD,21-Dec-26,21-Dec-26,TBD,TBD,"daily_test_add_manual_record(['Tokenization','Attention','Information Gain','Motivated Reasoning'],date_dt=datetime.datetime(2026,12,13))
 daily_test_add_manual_record(['Latent'],'Word',date_dt=datetime.datetime(2026,12,13))
 daily_test_add_manual_record(['Forrester'],'Quote',date_dt=datetime.datetime(2026,12,13))
 daily_test_add_manual_record(['1 Corinthians 10:12:13'],'Scripture',date_dt=datetime.datetime(2026,12,13))",None,None,d_daily_test.py
-test_daily_knowledge,,"['file_location', 'minimum_correct_records', 'correct_sample', 'order_']",,,,,,,,,d_daily_test.py
-t_value_test,,"['df', 'observed_col', 'mean_col', 'std_col', 'observations', 'confidence_level', 'alternative']",,,,,,,,,statistical_analysis.py
-welch_t_test,,"['df', 'observed_mean_col', 'observed_std_col', 'observed_n_col', 'reference_mean_col', 'reference_std_col', 'reference_n_col', 'confidence_level', 'alternative']",,,,,,,,,statistical_analysis.py
-predictive_t_test,,"['df', 'observed_col', 'mean_col', 'std_col', 'observations', 'confidence_level', 'alternative']",,,,,,,,,statistical_analysis.py
-create_stratified_sample,TBD,"['df', 'column_list', 'flag_name', 'target_flag', 'dropna', 'rng', 'print_']",df,12-Nov-26,12-Nov-26,TBD,TBD,"member_df = create_stratified_sample(member_df,column_list = ['AGE_SEGMENT','DURATION_YEARS_SEGMENT'])",None,None,statistical_analysis.py
-create_target_population,"Creates a randomly selected target population based on
+test_daily_knowledge,,,"['file_location', 'minimum_correct_records', 'correct_sample', 'order_']",,,,,,,,,d_daily_test.py
+t_value_test,,,"['df', 'observed_col', 'mean_col', 'std_col', 'observations', 'confidence_level', 'alternative']",,,,,,,,,statistical_analysis.py
+welch_t_test,,,"['df', 'observed_mean_col', 'observed_std_col', 'observed_n_col', 'reference_mean_col', 'reference_std_col', 'reference_n_col', 'confidence_level', 'alternative']",,,,,,,,,statistical_analysis.py
+predictive_t_test,,,"['df', 'observed_col', 'mean_col', 'std_col', 'observations', 'confidence_level', 'alternative']",,,,,,,,,statistical_analysis.py
+create_stratified_sample,,TBD,"['df', 'column_list', 'flag_name', 'target_flag', 'dropna', 'rng', 'print_']",df,12-Nov-26,12-Nov-26,TBD,TBD,"member_df = create_stratified_sample(member_df,column_list = ['AGE_SEGMENT','DURATION_YEARS_SEGMENT'])",None,None,statistical_analysis.py
+create_target_population,,"Creates a randomly selected target population based on
 specified eligibility conditions and inclusion probability.","['df', 'include_condition', 'percent_include', 'new_column_name', 'rng']",None,13-Nov-26,13-Nov-26,TBD,TBD,"create_target_population(df=member_df,include_condition=(member_df['CITY'].isin(['Burnaby', 'Vancouver']) &(member_df['LEGACY_CU'] == 'Fishermans Friend')),percent_include=0.5)",TBD,numpy,statistical_analysis.py
-extract_object_dot_py,Generate an Excel file of all parameters which are manually stored and maintained. File which is generated is used a input component for generate_knowledgebase.,"['object_dict', 'export_location']",df date_created:29-Jun-26 date_last_modified: 3-Jul-26 classification:TBD sub_classification:TBD,,,,,"manual_object_df(object_dict_manual,'/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/object_manual_published.xlsx')
+extract_object_dot_py,,Generate an Excel file of all parameters which are manually stored and maintained. File which is generated is used a input component for generate_knowledgebase.,"['object_dict', 'export_location']",df date_created:29-Jun-26 date_last_modified: 3-Jul-26 classification:TBD sub_classification:TBD,,,,,"manual_object_df(object_dict_manual,'/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/object_manual_published.xlsx')
 update:
 Added Definition as new record, added column definition.
 To support Automated Object included dict Argument in Required definitions, removed default string",,,archive.py
-ETL,Function which refreshes Organizational Processes and Files.,['print_'],objects_automated.py object_manual_published.xlsx object_auto_published.xlsx knowledge_base.xlsx defined_processes.xlsx consolidated_dataset.xlsx python_function_list.csv python_function_parameters.csv date_created:16-Jul-26 date_last_modified: 16-Jul-26 classification:ETL sub_classification: ETL,,,,,Example Function Call,,,archive.py
-generate_knowledgebase,"Process Utilized to Combine Notes/ Definitions and Logic into Knowledge Base, which is utilized to Create, Processes, Parameters.","['notes_df', 'definition_df', 'manual_object_df', 'auto_object_df', 'export_location']",Excel File,02-Jul-26,22-Jul-26,Definition,Definition,"d = generate_knowledgebase(notes_df,definition_df,manual_object_df)
+ETL,,Function which refreshes Organizational Processes and Files.,['print_'],objects_automated.py object_manual_published.xlsx object_auto_published.xlsx knowledge_base.xlsx defined_processes.xlsx consolidated_dataset.xlsx python_function_list.csv python_function_parameters.csv date_created:16-Jul-26 date_last_modified: 16-Jul-26 classification:ETL sub_classification: ETL,,,,,Example Function Call,,,archive.py
+generate_knowledgebase,,"Process Utilized to Combine Notes/ Definitions and Logic into Knowledge Base, which is utilized to Create, Processes, Parameters.","['notes_df', 'definition_df', 'manual_object_df', 'auto_object_df', 'export_location']",Excel File,02-Jul-26,22-Jul-26,Definition,Definition,"d = generate_knowledgebase(notes_df,definition_df,manual_object_df)
 d = generate_knowledgebase()","22-Jul - Overhauled merge. Attempted to streamline, simplify and reduce duplication. Increase Visability.",,archive.py
-generate_objects_automated_py,Create Automated Python File,"['links_df', 'consolidated_df', 'dot_py_documentation', 'definition_df', 'method']",Dot Py File,29-Jun-26,24-Jul-26,Documentation,Manual File Creator,"generate_objects_automated_py(links_df,consolidated_df)","20Jul Update included definition_df, specifically because certain values aren't being passed forward to consolidated_df, values where I do not want to manually maintain the
+generate_objects_automated_py,,Create Automated Python File,"['links_df', 'consolidated_df', 'dot_py_documentation', 'definition_df', 'method']",Dot Py File,29-Jun-26,24-Jul-26,Documentation,Manual File Creator,"generate_objects_automated_py(links_df,consolidated_df)","20Jul Update included definition_df, specifically because certain values aren't being passed forward to consolidated_df, values where I do not want to manually maintain the
 list, I want it to be included based on Automated Definition. Based on process this data isn't exposed, so when running this function the only way to access the list is
 from the direct source. Slightly confusing perhaps could remove consolidated_df, can iterate.
 24Jul. Updated Algo Classification to not print. Added 4 New Lists to Dict.",,archive.py
-extract_consolidated_raw_dataset,"Create a Consolidated Dataset of files in Dictionary, which are meant to be of the structure Process, Categorization, Word and Definition. Data set for the purposes, of aggregating totals and _____________. Used as a input for generate_objects_automated_py.","['df_dict', 'export_location']",Excel File,06-Jul-26,06-Jul-26,ETL,Excel File Creation,"df_dict = {
+extract_consolidated_raw_dataset,,"Create a Consolidated Dataset of files in Dictionary, which are meant to be of the structure Process, Categorization, Word and Definition. Data set for the purposes, of aggregating totals and _____________. Used as a input for generate_objects_automated_py.","['df_dict', 'export_location']",Excel File,06-Jul-26,06-Jul-26,ETL,Excel File Creation,"df_dict = {
 'Notes':notes_df,
 'Definitions':definition_df,
 'Knowledge Base':knowledge_base_df,
 'Manual Objects':manual_object_df
 }
 extract_consolidated_raw_dataset(df_dict)",Definition,,archive.py
-extract_table_structure_from_sql,,['database_name'],,,,,,,,,archive.py
-ColumnDQComparison,,"['df', 'column_name', 'primary_key', 'column_name1', 'secondary_filter', 'column_distinction', 'bracketing']","Dictionary of 3 Dataframes, Account, Summary and Group By. Values: date_created: 21-Aug-25 date_last_modified:22-Jun-26 classification:TBD sub_classification:TBD",,,,,"TBD
+extract_table_structure_from_sql,,,['database_name'],,,,,,,,,archive.py
+ColumnDQComparison,,,"['df', 'column_name', 'primary_key', 'column_name1', 'secondary_filter', 'column_distinction', 'bracketing']","Dictionary of 3 Dataframes, Account, Summary and Group By. Values: date_created: 21-Aug-25 date_last_modified:22-Jun-26 classification:TBD sub_classification:TBD",,,,,"TBD
 update_notes:
 22-Jun-26: Inconsistent utilization of functions.",,,archive.py
-DfDqComparison,,"['df', 'primary_key', 'secondary_filter', 'column_distinction', 'bracketing', 'file_name']",,,,,,,,,archive.py
-create_knowledge_base_V0,"Process Utilized to create Knowledge Base. Knowledge base combines Notes/Definition Datasets into a single expanded piece which expands individual Processes, Taxonomy and Definitions into complete data assets. Important. To Retain Order in Consolidated Data, or to be included in Process it must be defined as a process.
+DfDqComparison,,,"['df', 'primary_key', 'secondary_filter', 'column_distinction', 'bracketing', 'file_name']",,,,,,,,,archive.py
+create_knowledge_base_V0,,"Process Utilized to create Knowledge Base. Knowledge base combines Notes/Definition Datasets into a single expanded piece which expands individual Processes, Taxonomy and Definitions into complete data assets. Important. To Retain Order in Consolidated Data, or to be included in Process it must be defined as a process.
 Machine Learning - Process. Which is Comprised of Processes. Goal Setting, Data Preparation etc.","['definition_df', 'notes_df', 'generate_excel_files', 'ignore_words_from_lvl1_lvl2']",df knowledge_base.xlsx,02-Jul-26,29-Jul-26,Definition,Definition,"knowledge_base_df,process_df,consolidated_data = generate_files_for_streamlit(definition_df,notes_df)
 knowledge_base_df,process_df,consolidated_data = generate_files_for_streamlit()","22-Jul - Overhauled merge. Attempted to streamline, simplify and reduce duplication. Increase Visability.
 28-Jul - Originally Named - generate_knowledge_base, stream lined to remove usage of Dictionary, which were complex and operationally inefficient.
 29-Jul - Changed Foundational Structure. Simplified with Clarity on Input.
 26-Sep - Tested full functionality.",objects_automated,archive.py
-create_short_form_ml_project_dict,Creates a formatted text representation of a wireframe dictionary for the Short Form ML Project Process.,['df'],"str: Formatted text containing a valid Python dictionary assignment that can be printed, displayed, or saved.",28-Aug-26,09-Sep-26,TBD,Object Rendering,short_form_text = create_short_form_ml_project_dict(),This function is slightly unique as it takes the DataFrame directly and converts it into a formatted dictionary representation. Solely used for the Short Form ML Project Process.,None,archive.py
-create_machine_learning_project_baseline,Create Baseline Formatted Machine Learning Dictionary for purposes of copy and pasting into new Project.,[],dict,09-Sep-26,09-Sep-26,TBD,TBD,TBD,Created for simplificity.,None,archive.py
-create_base_ml_dictionary_from_df,,[],,,,,,,,,archive.py
-create_baseline_dictionary_for_project,"Creates a formatted text representation of a dictionary that
+create_short_form_ml_project_dict,,Creates a formatted text representation of a wireframe dictionary for the Short Form ML Project Process.,['df'],"str: Formatted text containing a valid Python dictionary assignment that can be printed, displayed, or saved.",28-Aug-26,09-Sep-26,TBD,Object Rendering,short_form_text = create_short_form_ml_project_dict(),This function is slightly unique as it takes the DataFrame directly and converts it into a formatted dictionary representation. Solely used for the Short Form ML Project Process.,None,archive.py
+create_machine_learning_project_baseline,,Create Baseline Formatted Machine Learning Dictionary for purposes of copy and pasting into new Project.,[],dict,09-Sep-26,09-Sep-26,TBD,TBD,TBD,Created for simplificity.,None,archive.py
+create_base_ml_dictionary_from_df,,,[],,,,,,,,,archive.py
+create_baseline_dictionary_for_project,,"Creates a formatted text representation of a dictionary that
 can be used in a Notebook to track project completion.
 Note that the ML Project requires an intermediary step because
 the DataFrame is first processed in a unique way.","['d', 'dict_name', 'blank_keys']",str: Formatted text containing a valid Python dictionary assignment.,09-Sep-26,09-Sep-26,TBD,Object Rendering,"baseline_text = create_baseline_dictionary_for_project(
@@ -288,47 +288,47 @@ blank_keys=[
 ]
 )","Recursively processes nested dictionaries and lists.
 Keys identified in blank_keys are returned with blank values.",None,archive.py
-visualize_dict_as_docx,"Convert a Python Dictionary Object into a visually appealing .docx document.
+visualize_dict_as_docx,,"Convert a Python Dictionary Object into a visually appealing .docx document.
 Primarily used to convert Short Form ML Projects or Machine Learning Projects to Stakeholders.","['data', 'output_file', 'split_pages']",docx,28-Aug-26,28-Aug-26,TBD,TBD,"visualize_dict_as_docx(short_form_dict,'text.docx')
 visualize_dict_as_docx(base_dict,'text1.docx',True)",100% Created by GPT.,None,archive.py
-univariate_analysis,,"['df', 'sparsity_threshold', 'skew_threshold', 'extreme_threshold', 'high_cardinality_threshold']",,,,,,,,,archive.py
-generate_summary_status,,['project_dict'],,,,,,,,,archive.py
-generate_summary_status_v0,,['project_dict'],,,,,,,,,archive.py
-ml_validation_data_cleaning,,['df'],,,,,,,,,archive.py
-pixelate_image,,"['image_path', 'PixelSizeList']",pix,,,,,,,,archive.py
-JupyterNotebookMarkdown,,"['df', 'return_value']",Conditional on Return Value. Please read Args.,,,,,,,,archive.py
-generate_summary_status,,['project_dict'],,,,,,,,,archive.py
-create_ml_dictionary_template,,['df'],,,,,,,,,archive.py
-generate_summary_status,,['project_dict'],,,,,,,,,archive.py
-sample_knowledge_test_single_df,,"['base_df', 'pause', 'test_name']",,,,,,,,,archive.py
-test_previous_errors,,"['max_correct', 'max_incorrect']",,,,,,,,,archive.py
-add_word_quote,"Function to add a new Word, Quote, Scripture, Proverb or Concept and Definition to Daily Test.","['word', 'text', 'classification']",Nil (Adds new record to excel file),05-Oct-26,05-Oct-26,TBD,TBD,"add_word_quote(
+univariate_analysis,,,"['df', 'sparsity_threshold', 'skew_threshold', 'extreme_threshold', 'high_cardinality_threshold']",,,,,,,,,archive.py
+generate_summary_status,,,['project_dict'],,,,,,,,,archive.py
+generate_summary_status_v0,,,['project_dict'],,,,,,,,,archive.py
+ml_validation_data_cleaning,,,['df'],,,,,,,,,archive.py
+pixelate_image,,,"['image_path', 'PixelSizeList']",pix,,,,,,,,archive.py
+JupyterNotebookMarkdown,,,"['df', 'return_value']",Conditional on Return Value. Please read Args.,,,,,,,,archive.py
+generate_summary_status,,,['project_dict'],,,,,,,,,archive.py
+create_ml_dictionary_template,,,['df'],,,,,,,,,archive.py
+generate_summary_status,,,['project_dict'],,,,,,,,,archive.py
+sample_knowledge_test_single_df,,,"['base_df', 'pause', 'test_name']",,,,,,,,,archive.py
+test_previous_errors,,,"['max_correct', 'max_incorrect']",,,,,,,,,archive.py
+add_word_quote,,"Function to add a new Word, Quote, Scripture, Proverb or Concept and Definition to Daily Test.","['word', 'text', 'classification']",Nil (Adds new record to excel file),05-Oct-26,05-Oct-26,TBD,TBD,"add_word_quote(
 'Latent',
 'Present or existing but not currently visible, active, or apparent, although capable of becoming evident or developing in the future.',
 'Word'
 )",None,None,archive.py
-d_daily_test,,"['words', 'sample', 'pause', 'exclude_processes']",,,,,,,,,archive.py
-txt_to_python,Function Used to Import .txt or .py File into Python.,"['file_name', 'encoding']",Dataframe,3-Dec-25,3-Dec-25,OS Folder Management,File Management,"location = '/Users/derekdewald/Documents/Python/Github_Repo/d_py_functions/DFProcessing.py'
+d_daily_test,,,"['words', 'sample', 'pause', 'exclude_processes']",,,,,,,,,archive.py
+txt_to_python,,Function Used to Import .txt or .py File into Python.,"['file_name', 'encoding']",Dataframe,3-Dec-25,3-Dec-25,OS Folder Management,File Management,"location = '/Users/derekdewald/Documents/Python/Github_Repo/d_py_functions/DFProcessing.py'
 file = TextFileImport(location)",,,object_rendering.py
-export_formatted_df_to_single_xlsx,Function Used to Simplify the required formating to a excel output from Python to Excel,"['df', 'file_name', 'sheet_name', 'index', 'freeze_header', 'column_formats']",TBD,28-Aug-26,28-Aug-26,TBD,TBD,TBD,None,None,object_rendering.py
-print_dict,Print Text from Dictionary into a structured output in Console.,"['d', 'indent', 'width']",None. Prints Structured Text in Console.,28-Aug-26,28-Aug-26,TBD,TBD,TBD,Developed for usage with Machine Learning Project.,None,object_rendering.py
-generate_formated_excel_file,,"['df', 'filename', 'sheet_name', 'wrap', 'align', 'valign', 'currency_columns', 'balance_columns', 'date_columns', 'int_columns', 'decimal_columns']",,,,,,,,,object_rendering.py
-visualize_dataframe_in_notebook,Function which applies some modest formating to a Dataframe to increase visual astetic.,"['df', 'show_as_int', 'show_as_number', 'show_as_currency', 'show_as_currency_without_dec', 'show_as_percentage', 'normalize_percentage', 'return_value', 'hide_index']",Object Type date_created: 27-Aug-26 date_last_modified: 27-Aug-26 classification:TBD sub_classification:TBD,,,,,visualize_dataframe_in_notebook(df),,,object_rendering.py
-visualize_dataframe_by_row,,"['df', 'show_as_int', 'show_as_number', 'show_as_currency', 'show_as_currency_without_dec', 'show_as_percentage', 'return_value']",,,,,,,,,object_rendering.py
-extract_py_folder_from_git_repo,Function Used to Extract Files from Git Hub Manually. Where a direct Git Connection can not be utilzied.,"['folder_git_url', 'output_location', 'file_extension']",TXT Files,05-Oct-26,05-Oct-26,TBD,TBD,"extract_py_folder_from_git_repo(
+export_formatted_df_to_single_xlsx,,Function Used to Simplify the required formating to a excel output from Python to Excel,"['df', 'file_name', 'sheet_name', 'index', 'freeze_header', 'column_formats']",TBD,28-Aug-26,28-Aug-26,TBD,TBD,TBD,None,None,object_rendering.py
+print_dict,,Print Text from Dictionary into a structured output in Console.,"['d', 'indent', 'width']",None. Prints Structured Text in Console.,28-Aug-26,28-Aug-26,TBD,TBD,TBD,Developed for usage with Machine Learning Project.,None,object_rendering.py
+generate_formated_excel_file,,,"['df', 'filename', 'sheet_name', 'wrap', 'align', 'valign', 'currency_columns', 'balance_columns', 'date_columns', 'int_columns', 'decimal_columns']",,,,,,,,,object_rendering.py
+visualize_dataframe_in_notebook,,Function which applies some modest formating to a Dataframe to increase visual astetic.,"['df', 'show_as_int', 'show_as_number', 'show_as_currency', 'show_as_currency_without_dec', 'show_as_percentage', 'normalize_percentage', 'return_value', 'hide_index']",Object Type date_created: 27-Aug-26 date_last_modified: 27-Aug-26 classification:TBD sub_classification:TBD,,,,,visualize_dataframe_in_notebook(df),,,object_rendering.py
+visualize_dataframe_by_row,,,"['df', 'show_as_int', 'show_as_number', 'show_as_currency', 'show_as_currency_without_dec', 'show_as_percentage', 'return_value']",,,,,,,,,object_rendering.py
+extract_py_folder_from_git_repo,,Function Used to Extract Files from Git Hub Manually. Where a direct Git Connection can not be utilzied.,"['folder_git_url', 'output_location', 'file_extension']",TXT Files,05-Oct-26,05-Oct-26,TBD,TBD,"extract_py_folder_from_git_repo(
 folder_git_url='https://api.github.com/repos/derek-dewald/Python_Tools/contents/d_py_functions',
 output_location='/Users/derekdewald/Documents/Python/Github_Repo/JupyterNotebooks/test/')",None,None,external_connections.py
-review_dataset_lvl0,"Function used to provide a level 0 assessment of the data to understand a mimimum state of the dataset.
+review_dataset_lvl0,,"Function used to provide a level 0 assessment of the data to understand a mimimum state of the dataset.
 Used as Step 1 in Exploratory Data Analysis.","['df', 'print_']",rendered_object,09-Oct-26,03-Nov-26,TBD,TBD,test = review_dataset_lvl0(df),None,"visualize_dataframe_in_notebook
 display
 Markdown",data_preparation.py
-df_column_imputer,Function which enables the quick imputation of a Column,"['df', 'column', 'impute_type', 'constant', 'include_explanation']",None,27-Nov-26,27-Nov-26,TBD,TBD,TBD,None,None,data_preparation.py
-FunctionToSTR,,['func'],list date_created:17-Dec-25 date_last_modified: 17-Dec-25 classification:TBD sub_classification:TBD,,,,,"from data_d_strings import template_doc_string_print
+df_column_imputer,,Function which enables the quick imputation of a Column,"['df', 'column', 'impute_type', 'constant', 'include_explanation']",None,27-Nov-26,27-Nov-26,TBD,TBD,TBD,None,None,data_preparation.py
+FunctionToSTR,,,['func'],list date_created:17-Dec-25 date_last_modified: 17-Dec-25 classification:TBD sub_classification:TBD,,,,,"from data_d_strings import template_doc_string_print
 FunctionToSTR(template_doc_string_print)",,,text_parsing.py
-compare_function,,"['func1', 'func2', 'additional_records', 'strip_docstring']",Object Type date_created:17-Dec-25 date_last_modified: 17-Dec-25 classification:TBD sub_classification:TBD,,,,,Example Function Call,,,text_parsing.py
-string_to_python_literal,"Python Function which takes a string Text, often from unformated and converts it into python code. Useful wben having read
+compare_function,,,"['func1', 'func2', 'additional_records', 'strip_docstring']",Object Type date_created:17-Dec-25 date_last_modified: 17-Dec-25 classification:TBD sub_classification:TBD,,,,,Example Function Call,,,text_parsing.py
+string_to_python_literal,,"Python Function which takes a string Text, often from unformated and converts it into python code. Useful wben having read
 .txt or other dumped information not in python format.",['x'],str,13-Nov-26,13-Nov-26,TBD,TBD,"string_to_python_literal('[1,2,3]')
 df[column_name].appy(string_to_python_literal)",None,ast,text_parsing.py
-determine_default_acceptance,,"['warning', 'problem']",,,,,,,,,data_remediation.py
-ml_dp_data_remediation,,"['df', 'default_imputation_strategy', 'default_imputation_constant']",,,,,,,,,data_remediation.py
-create_ml_dictionary_template,Function used to create a Data Dictionary for a New Data set using a residual manual definition arepository.,['source'],str,28-Aug-26,28-Aug-26,TBD,TBD,create_blank_function_doc_string(),None,NoneGood,ml_project.py
+determine_default_acceptance,,,"['warning', 'problem']",,,,,,,,,data_remediation.py
+ml_dp_data_remediation,,,"['df', 'default_imputation_strategy', 'default_imputation_constant']",,,,,,,,,data_remediation.py
+create_ml_dictionary_template,,Function used to create a Data Dictionary for a New Data set using a residual manual definition arepository.,['source'],str,28-Aug-26,28-Aug-26,TBD,TBD,create_blank_function_doc_string(),None,NoneGood,ml_project.py
