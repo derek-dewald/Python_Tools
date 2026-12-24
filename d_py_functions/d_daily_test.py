@@ -201,7 +201,6 @@ def test_daily_knowledge(
             display(Markdown(text))
             df['Correct'] = np.where(df['Word']==word,correct,df['Correct'])
 
-    print("Exporting Updated Information")
     df.to_excel(file_location,index=False)
 
     #Create A Dictionary of Word Lists with which to iterate through to test words which aren't currently correct.
@@ -233,9 +232,102 @@ def test_daily_knowledge(
                 break
             else:
                 clear_output()
-                test_list_dict[word] = temp_list.remove(word)
+                if len(temp_list)>0:
+                    test_list_dict[word] = temp_list.remove(word)
 
     df.to_excel(file_location,index=False)
     
     return df
-                                
+
+
+
+
+# def test_daily_knowledge(
+#     file_location='/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/daily_test_log.xlsx',
+#     minimum_correct_records=100,
+#     correct_sample=5
+# ):
+    
+#     '''
+
+#     Test Principles:
+#     1) I will test Everything that is not Correct (which wasn't added Today).
+#     2) I will test Everything from Yesterday. Regardless
+#     3) I will randomly test 5 Correct Records.
+    
+#     '''
+
+#     df = pd.read_excel(file_location)
+    
+    
+#     condition = [
+#         df['Date Added']==datetime.datetime.now().strftime('%d-%b-%y'),
+#         df['Date Added']== (datetime.datetime.now()-datetime.timedelta(days=1)).strftime('%d-%b-%y'),
+#         df['Correct']==0,
+        
+#     ]
+
+#     value = [
+#         -1,
+#         1,
+#         2,
+#     ]
+
+#     df['Test'] = np.select(condition,value,0)
+
+#     today_df = df[df['Test']==-1]
+#     yesterday_df = df[df['Test']==1]
+#     not_correct_df = df[df['Test']==2]
+#     random = df[df['Test']==0]
+    
+#     df.drop('Test',axis=1,inplace=True)
+    
+#     text = f"""
+# Total Items from Today: {len(today_df)}<br>
+# Total Items from Yesterday: {len(yesterday_df)}<br>
+# Total Items Not Correct: {len(not_correct_df)}
+#     """
+
+#     display(Markdown(text))
+    
+#     display(Markdown('### Items from Today'))
+#     visualize_dataframe_in_notebook(today_df[['Word','Classification','Definition']])
+#     input('Start Test')
+#     clear_output()
+
+#     if len(yesterday_df)>0:
+#         display(Markdown('### Testing Items from Yesterday'))
+        
+#         for _,row in yesterday_df.iterrows():
+#             word = row['Word']
+#             definition = row['Definition']
+#             display(Markdown(word))
+#             correct = input("Correct. 1/0")
+#             text = f"{word}: {definition}"
+#             display(Markdown(text))
+#             df['Correct'] = np.where(df['Word']==word,correct,df['Correct'])
+
+#     if len(not_correct_df)>0:
+#         display(Markdown('### Testing Items Which are Not Correct'))
+#         for _,row in not_correct_df.iterrows():
+#             word = row['Word']
+#             definition = row['Definition']
+#             display(Markdown(word))
+#             correct = input("Correct. 1/0")
+#             text = f"{word}: {definition}"
+#             display(Markdown(text))    
+#             df['Correct'] = np.where(df['Word']==word,correct,df['Correct'])
+        
+#     if len(random)>minimum_correct_records:
+#         random = random.sample(correct_sample)
+#         display(Markdown('### Testing Random Correct Examples'))
+#         for _,row in random.iterrows():
+#             word = row['Word']
+#             definition = row['Definition']
+#             display(Markdown(word))
+#             correct = input("Correct. 1/0")
+#             text = f"{word}: {definition}"
+#             display(Markdown(text))
+#             df['Correct'] = np.where(df['Word']==word,correct,df['Correct'])
+
+#     df.to_excel(file_location,index=False)
