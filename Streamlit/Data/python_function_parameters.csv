@@ -1,640 +1,640 @@
-Folder,Function,Parameters,Type,Definition
-feature_engineering.py,binary_complex_equivalency,df,dataframe,DataFrame
-feature_engineering.py,binary_complex_equivalency,column_name,str,Name of Column to be tested against column_name1.
-feature_engineering.py,binary_complex_equivalency,column_name1,str,Name of Column to be tested against column_name.
-feature_engineering.py,binary_complex_equivalency,new_column_name,str,"Name of Created Column, representing where values are either Equal, or Not Equal. Default Name is EQ_FLAG"
-feature_engineering.py,binary_complex_equivalency,eq,str,Any Value which will represent condition Matching.
-feature_engineering.py,binary_complex_equivalency,ne,str,"Any value, representing Not Equal Condition"
-feature_engineering.py,binary_complex_equivalency,tolerance,float,Degree of grace to be applied by np.is_close() to minimize python rounding errors.
-feature_engineering.py,binary_complex_equivalency,include_difference,bool,Boolean flag to determine whether to include arthematic difference in addition to binary flag.
-feature_engineering.py,create_segment_range,df,,
-feature_engineering.py,create_segment_range,column_name,,
-feature_engineering.py,create_segment_range,segment_range,,
-feature_engineering.py,create_segment_range,new_column_name,,
-feature_engineering.py,create_segment_range,print_,,
-feature_engineering.py,lognormal_distribution_generator,base,list,List of Numbers to be applied to
-feature_engineering.py,lognormal_distribution_generator,std_dev,float,Standard Dev to be used
-feature_engineering.py,lognormal_distribution_generator,rng,rng,"Random Number Genarator Object to be used. Default will create one with a seed of 42, can use existing to insure consistency and replicatability."
-feature_engineering.py,consolidate_relationship_grouper,df,df,DataFrame containing member relationship pairs.
-feature_engineering.py,consolidate_relationship_grouper,parent_col,str,Column identifying the primary member.
-feature_engineering.py,consolidate_relationship_grouper,child_col,str,Column identifying the related member.
-feature_engineering.py,df_column_map_text_patterns,df,df,DataFrame
-feature_engineering.py,df_column_map_text_patterns,column_name,str,Name of column which will have the .map applied to
-feature_engineering.py,df_column_map_text_patterns,new_column_name,str,Name of New column which is mapped.
-feature_engineering.py,df_column_map_text_patterns,mapping_dict,dict,"Dictionary, which will be mapped to column and create new column name"
-feature_engineering.py,df_column_map_text_patterns,print_,binary,Determine whether a summary value count will be provided to validate Output. Default to Suppress.
-feature_engineering.py,df_column_map_text_patterns,default_value,str,If you would like to override the default value where conditions are not Met. None will return the value from Column
-feature_engineering.py,log_transformation,df,df,DataFrame containing the values to transform.
-feature_engineering.py,log_transformation,column_name,str,Name of the numeric column to transform.
-feature_engineering.py,log_transformation,new_column_name,str,Name of the transformed column. Defaults to the original column name with '_LOG' appended.
-feature_engineering.py,log_transformation,include_negative,binary,Determines whether negative values are preserved using a signed logarithmic transformation. Defaults to False.
-feature_engineering.py,clip_distribution,df,df,DataFrame containing the values to clip.
-feature_engineering.py,clip_distribution,column_name,str,Name of the numeric column to transform.
-feature_engineering.py,clip_distribution,new_column_name,str,Name of the resulting column. Defaults to the original column name with '_CLIPPED'.
-feature_engineering.py,clip_distribution,head,float,Upper boundary (ceiling). Values exceeding this threshold are replaced with the threshold. Defaults to None.
-feature_engineering.py,clip_distribution,tail,float,Lower boundary (floor). Values below this threshold are replaced with the threshold. Defaults to None.
-eda_functions.py,plot_categorical_bar_frequency_distribution,df,,
-eda_functions.py,plot_categorical_bar_frequency_distribution,column,,
-eda_functions.py,plot_categorical_bar_frequency_distribution,top_n,,
-eda_functions.py,plot_categorical_bar_frequency_distribution,ax,,
-eda_functions.py,plot_numeric_histogram,df,,
-eda_functions.py,plot_numeric_histogram,column,,
-eda_functions.py,plot_numeric_histogram,bins,,
-eda_functions.py,plot_numeric_histogram,ax,,
-eda_functions.py,plot_visualization_grid,visualizations,,
-eda_functions.py,plot_visualization_grid,ncols,,
-eda_functions.py,plot_visualization_grid,figsize,,
-eda_functions.py,classify_distribution,skew,,
-eda_functions.py,classify_kurtosis,kurtosis,,
-eda_functions.py,classify_outliers,outlier_pct,,
-eda_functions.py,classify_concentration,dominant_pct,,
-eda_functions.py,recommend_log_scale,s,,
-eda_functions.py,recommend_log_scale,threshold,,
-eda_functions.py,plot_categorical_bar_frequency_distribution,df,,
-eda_functions.py,plot_categorical_bar_frequency_distribution,column,,
-eda_functions.py,plot_categorical_bar_frequency_distribution,top_n,,
-eda_functions.py,plot_categorical_bar_frequency_distribution,ax,,
-eda_functions.py,plot_numeric_histogram,df,,
-eda_functions.py,plot_numeric_histogram,column,,
-eda_functions.py,plot_numeric_histogram,bins,,
-eda_functions.py,plot_numeric_histogram,ax,,
-eda_functions.py,plot_numeric_histogram,log_scale,,
-eda_functions.py,plot_visualization_grid_,visualizations,,
-eda_functions.py,plot_visualization_grid_,ncols,,
-eda_functions.py,plot_visualization_grid_,figsize,,
-eda_functions.py,plot_visualization_grid,visualizations,,
-eda_functions.py,plot_visualization_grid,ncols,,
-eda_functions.py,plot_visualization_grid,figsize,,
-eda_functions.py,plot_visualization_grid,max_rows,,
-eda_functions.py,review_dataset_lvl1,df,dataframe,Dataset.
-eda_functions.py,review_dataset_lvl1,top_n,int,Number of top observations to include.
-eda_functions.py,review_dataset_lvl1,min_top_count,int,Minimum frequency required for top observations.
-eda_functions.py,review_dataset_lvl1,acceptable_zero,,
-eda_functions.py,review_dataset_lvl2,df,,
-eda_functions.py,review_dataset_lvl2,exclude_columns,,
-eda_functions.py,review_dataset_lvl2,top_n,,
-utility_functions.py,InspectFunction,function_name,,
-utility_functions.py,extract_tables_from_db,db_name,,
-utility_functions.py,extract_tables_from_db,table_dictionary_source,,
-utility_functions.py,extract_tables_from_db,include_columns,,
-utility_functions.py,extract_tables_from_db,exclude_schemas,,
-utility_functions.py,gpt_question,list_,,
-utility_functions.py,net_present_value_calculator,annual_interest,,
-utility_functions.py,net_present_value_calculator,payment,,
-utility_functions.py,net_present_value_calculator,total_amount,,
-utility_functions.py,net_present_value_calculator,payments,,
-utility_functions.py,net_present_value_calculator,annual_payments,,
-utility_functions.py,password_generator,minimum,int,Minimum Number of Required Characters
-utility_functions.py,password_generator,maximum,int,Maximum Number of Required Characters
-df_column_engineering.py,standardize_column_text,df,,
-df_column_engineering.py,standardize_column_text,column_name,str,Column Name of DF column to update.
-df_column_engineering.py,standardize_column_text,new_column_name,str,"New Column Name of Updated Field. If Blank, then it replaces exists column"
-df_column_engineering.py,word_counts_from_column,df,df,DataFrame
-df_column_engineering.py,word_counts_from_column,column_name,str,Column containing text to iterate through.
-df_column_engineering.py,word_counts_from_column,lower,bool,Apply Lowercasing for consistency before counting.
-df_column_engineering.py,word_counts_from_column,pattern,re,"r""[A-Za-z']+"". Regex for tokens (words). Adjust for unicode if needed. [A-Za-z0-9']+ if you want to include Numbers"
-df_column_engineering.py,word_counts_from_column,min_len,int,Minimum token length to keep.
-df_column_engineering.py,word_counts_from_column,dropna,bool,Whether to drop empty tokens.
-df_column_engineering.py,set_manual_column_order,df,,
-df_column_engineering.py,set_manual_column_order,column_name,,
-df_column_engineering.py,set_manual_column_order,column_order,,
-df_column_engineering.py,calculate_boundaries,df,df,DataFrame containing the observations.
-df_column_engineering.py,calculate_boundaries,column_name,str,Numeric column to analyze.
-df_column_engineering.py,calculate_boundaries,breaks,int,"Number of percentile divisions.Defaults to 10 (deciles). Retuns: df Date Created: 11-Nov-26 Date Last Modified: 11-Nov-26 Process: TBD Categorization: TBD Usage: from synthetic_member import member_df,activity_df,mbr_profile a = calculate_boundaries(activity_df,'RENT_M') Notes: None Required Functions: None"
-df_column_engineering.py,dq_search_df_column_for_str,df,df,Dataframe
-df_column_engineering.py,dq_search_df_column_for_str,column_name,str,Column to Test
-synthetic_datasets.py,synthetic_txn_dataset,months,,
-project_process_tools.py,generate_process_dictionary_from_knowledge_base,df,Dataframe,Can import Knowledge Base Directly to save from calling Git.
-project_process_tools.py,generate_process_dictionary_from_knowledge_base,process,str,Desired Process to be manually documented. Default is Machine Learning Lifecycle
-project_process_tools.py,generate_process_dictionary_from_knowledge_base,return_value,str,"Three Options. print_dict/project_dict project_dict: Returns a Python Dictionary, which can be used to manage the project print_dict: Returns Text, Explaining Steps as Outlined in Knowledge Base"
-project_process_tools.py,update_process_df_status,project_status_dict,dict,Dictionary. Manually created from generate_process_dictionary_from_knowledge_base
-time_series.py,statistical_analytics_time_series,df,dataframe,DataFrame
-time_series.py,statistical_analytics_time_series,index,,
-time_series.py,visualize_overtime_change,pivot_df,,
-time_series.py,visualize_overtime_change,decimals,,
-time_series.py,visualize_overtime_change,cmap,,
-time_series.py,visualize_overtime_change,calculation,,
-time_series.py,visualize_overtime_change,return_value,,
-time_series.py,visualize_overtime_change,hide_index,,
-synthetic_member.py,calculate_member_profile,df,,
-synthetic_member.py,distribute_member_debt,df,,
-synthetic_member.py,distribute_member_debt,market_interest_rates,,
-synthetic_member.py,distribute_member_debt,rng,,
-synthetic_member.py,distribute_member_debt,concentration,,
-synthetic_member.py,car_ownership,df,,
-synthetic_member.py,car_ownership,car_ownership_probability,,
-synthetic_member.py,car_ownership,rng,,
-synthetic_member.py,generate_branch_distribution,branches,,
-synthetic_member.py,generate_branch_distribution,rng,,
-synthetic_member.py,generate_member_income,df,,
-synthetic_member.py,generate_member_income,income_distribution,,
-synthetic_member.py,generate_member_income,rng,,
-synthetic_member.py,generate_homeownership,df,,
-synthetic_member.py,generate_homeownership,homeownership_probability,,
-synthetic_member.py,generate_homeownership,geography_multiplier,,
-synthetic_member.py,generate_homeownership,rng,,
-synthetic_member.py,generate_marital_status,df,,
-synthetic_member.py,generate_marital_status,marital_status_distribution,,
-synthetic_member.py,generate_marital_status,rng,,
-synthetic_member.py,generate_member_financials,df,,
-synthetic_member.py,generate_member_financials,income_distribution,,
-synthetic_member.py,generate_member_financials,zero_debt_probability,,
-synthetic_member.py,generate_member_financials,rng,,
-synthetic_member.py,generate_mbr_expenses,df,,
-synthetic_member.py,generate_mbr_expenses,rng,,
-synthetic_member.py,generate_mbr_expenses,expenses_dict,,
-synthetic_member.py,generate_kids_count,df,,
-synthetic_member.py,generate_kids_count,random_state,,
-synthetic_member.py,generate_member_behaviour_profiles,df,,
-synthetic_member.py,generate_member_behaviour_profiles,random_state,,
-synthetic_member.py,assign_renewal_date,df,,
-synthetic_member.py,assign_renewal_date,column,,
-synthetic_member.py,assign_renewal_date,rng,,
-synthetic_member.py,assign_renewal_date,new_column_name,,
-synthetic_member.py,create_mbr_base_df,geography_dict,,
-synthetic_member.py,create_mbr_base_df,age_distribution,,
-synthetic_member.py,create_mbr_base_df,branches,,
-synthetic_member.py,create_mbr_base_df,duration_dict,,
-synthetic_member.py,create_mbr_base_df,entity_map,,
-synthetic_member.py,create_mbr_base_df,income_distribution,,
-synthetic_member.py,create_mbr_base_df,geography_multiplier,,
-synthetic_member.py,create_mbr_base_df,seed,,
-synthetic_member.py,create_mbr_base_df,members,,
-taxonomy_admin_functions.py,create_knowledge_base,df,dataframe,"File, if None it will call Google Sheet."
-taxonomy_admin_functions.py,create_knowledge_base,columns,list,Default columns to include in extract
-taxonomy_admin_functions.py,create_knowledge_base,file_name,str,"File Name of Export File, If Blank it WILL NOT export a file."
-taxonomy_admin_functions.py,parse_dot_py_file,file_text,str,"Text, which should be structured someone in format of function_columns, based on prevailing default Python String Documentation"
-taxonomy_admin_functions.py,parse_dot_py_file,function_columns,list,List of columns to include in output file and to be parsed on. Default is to import from object_dict which represents default Python String Documentation.
-taxonomy_admin_functions.py,create_python_documentation,location,str,Location of Folder to be read for .py files. Default is defined as /Users/derekdewald/Documents/Python/Github_Repo/d_py_functions
-taxonomy_admin_functions.py,create_python_documentation,export_location,str,"Location to where CSV file is to be exported. If left Blank, will not export a CSV."
-taxonomy_admin_functions.py,create_df_dot_py_doc_string,location,str,Name of Windows/IOS Folder.
-taxonomy_admin_functions.py,read_dot_py_doc_string,file,str,Name of file as documented in local Folder.
-taxonomy_admin_functions.py,generate_objects_automated_py,links_df,df,"Data from Google Sheets with Location of CSV and Links. If Nothing, it will pull from Google."
-taxonomy_admin_functions.py,generate_objects_automated_py,knowledge_base_df,,
-taxonomy_admin_functions.py,create_ml_category_printout,df,,
-taxonomy_admin_functions.py,create_parent_hierarchy,df,,
-filesystem_tools.py,read_directory,location,str,The path to the directory. Defaults to the current working directory if not provided.
-filesystem_tools.py,read_directory,file_type,str,"The file extension or type to filter by (e.g., '.ipynb'). If empty, returns all files."
-filesystem_tools.py,read_directory,match_str,str,Option to be applied to help filter only wanted files by portion of string condition.
-filesystem_tools.py,move_file_in_folder,folder1,str,Folder of First File
-filesystem_tools.py,move_file_in_folder,folder2,str,Folder of Second File
-filesystem_tools.py,move_file_in_folder,file_name,str,"Name of File to be moved, does not matter of file type)"
-filesystem_tools.py,move_file_in_folder,overwrite_without_validation,bool,Optional Argument allowing user to automate by apply to default overwrite (also meant to help reduce risk of losting information due to inadvertent overwriting)
-filesystem_tools.py,ReadTextFiles,file_name,,
-filesystem_tools.py,ReadTextFiles,read,,
-filesystem_tools.py,ReadTextFiles,encoding,,
-filesystem_tools.py,ReadTextFiles,errors,,
-filesystem_tools.py,extract_py_folder_from_git_repo,folder_git_url,,
-filesystem_tools.py,extract_py_folder_from_git_repo,output_location,,
-filesystem_tools.py,copy_os_folder,source,str,Folder location to be copied.
-filesystem_tools.py,copy_os_folder,destinition,,
-filesystem_tools.py,copy_os_folder,extension,str,Type of file to be copied
-filesystem_tools.py,copy_os_folder,exclude_file_list,list,List of file names which can be excluded from copy
-df_creation_maint.py,dataframe_to_dict,df,,
-df_creation_maint.py,dict_to_dataframe,dict_,,
-df_creation_maint.py,dict_to_dataframe,dict_is_structured,,
-df_creation_maint.py,dict_to_dataframe,index_name,,
-df_creation_maint.py,highlight_observations_in_df,df,,
-df_creation_maint.py,highlight_observations_in_df,red_values,list,LIst of text based values which will flag a Red Background (Red ideally being Fail).
-df_creation_maint.py,highlight_observations_in_df,blue_values,list,LIst of text based values which will flag a Blue Background (Blue Ideally being Pass)
-data_validation.py,df_compare,df,,
-data_validation.py,df_compare,df1,,
-data_validation.py,df_compare,primary_key_list,list,List of Elements to Merge DataFrame on. If left blank it will only test column structure of Dataframes.
-data_validation.py,df_single_column_comparison,df,df,Dataframe.
-data_validation.py,df_single_column_comparison,column_name,str,Primary column to compare.
-data_validation.py,df_single_column_comparison,primary_key,str,Reference Column (used when presenting Account DF).
-data_validation.py,df_single_column_comparison,column_name1,str,"Comparison column. Defaults to f""{column_name}{column_distinction}""."
-data_validation.py,df_single_column_comparison,secondary_filter_list,"list, optional",Optional column used to segment summary results.
-data_validation.py,df_single_column_comparison,column_distinction,str,Suffix used to identify the comparison column.
-data_validation.py,df_single_column_comparison,bracketing,list,"Breakpoints used to categorize numeric differences. Defaults to [-10000, -1000, -100, -1,0,1, 100, 1000, 10000]"
-data_validation.py,df_column_comparison,df,df,Dataframe.
-data_validation.py,df_column_comparison,primary_key_list,,
-data_validation.py,df_column_comparison,secondary_filter_list,"list, optional",Optional column used to segment summary results.
-data_validation.py,df_column_comparison,column_distinction,str,Suffix used to identify the comparison column.
-data_validation.py,df_column_comparison,bracketing,list,"Breakpoints used to categorize numeric differences. Defaults to [-10000, -1000, -100, -1,0,1, 100, 1000, 10000]"
-visualizations.py,set_axis_number_format,ax,,
-visualizations.py,set_axis_number_format,values,,
-visualizations.py,set_axis_number_format,axis,str,'x' or 'y'.
-visualizations.py,set_axis_number_format,format_type,str,"'auto', 'commas', or 'percent'."
-visualizations.py,set_axis_number_format,decimals,int,Maximum decimal places for compact values.
-visualizations.py,presentation_histogram,df,pd.DataFrame,Source dataset.
-visualizations.py,presentation_histogram,column_name,str,Numeric column to visualize.
-visualizations.py,presentation_histogram,bins,int,Number of histogram bins.
-visualizations.py,presentation_histogram,title,str,Optional chart title.
-visualizations.py,presentation_histogram,xlabel,str,Optional horizontal axis label.
-visualizations.py,presentation_histogram,ylabel,str,Vertical axis label.
-visualizations.py,presentation_histogram,show_mean,bool,Display mean reference line.
-visualizations.py,presentation_histogram,show_median,bool,Display median reference line.
-visualizations.py,presentation_histogram,show_normal,bool,Overlay theoretical normal distribution.
-visualizations.py,presentation_histogram,show_kde,bool,Overlay actual distribution using KDE.
-visualizations.py,presentation_histogram,ax,matplotlib.axes.Axes,Optional existing axis.
-visualizations.py,presentation_histogram,show,bool,Display chart when True.
-visualizations.py,presentation_histogram,dpi,int,Resolution of saved image.
-visualizations.py,presentation_histogram,file_name,str,"Optional output filename, including path."
-visualizations.py,presentation_histogram,fig_size,,
-visualizations.py,presentation_distribution_analysis,df,pd.DataFrame,Source dataset.
-visualizations.py,presentation_distribution_analysis,column_name,str,Numeric column to analyze.
-visualizations.py,presentation_distribution_analysis,use_log,bool,Apply log1p transformation to charts 1 and 3.
-visualizations.py,presentation_distribution_analysis,breaks_df,pd.DataFrame,Optional segment boundaries. Defaults to calculate_boundaries().
-visualizations.py,presentation_distribution_analysis,title,str,Optional overall figure title.
-visualizations.py,presentation_distribution_analysis,figsize,tuple,Overall figure dimensions.
-visualizations.py,presentation_distribution_analysis,show,bool,Display figure when True.
-visualizations.py,presentation_distribution_analysis,dpi,int,Resolution of saved image.
-visualizations.py,presentation_distribution_analysis,file_name,str,"Optional output filename, including path."
-visualizations.py,presentation_distribution_analysis,print_,bool,Display brief chart descriptions.
-visualizations.py,presentation_distribution_analysis,ylabel,,
-visualizations.py,presentation_bar_chart,df,pd.DataFrame,Source dataset.
-visualizations.py,presentation_bar_chart,column_name,str,Categorical column to visualize.
-visualizations.py,presentation_bar_chart,value_column,str,"Optional numeric column. If None, displays frequency counts."
-visualizations.py,presentation_bar_chart,title,str,Optional chart title.
-visualizations.py,presentation_bar_chart,xlabel,str,Optional horizontal axis label.
-visualizations.py,presentation_bar_chart,ylabel,str,Optional vertical axis label.
-visualizations.py,presentation_bar_chart,orientation,str,'vertical' or 'horizontal'.
-visualizations.py,presentation_bar_chart,xrotation,,
-visualizations.py,presentation_bar_chart,sort,bool,Sort bars by value.
-visualizations.py,presentation_bar_chart,ascending,bool,Sort direction.
-visualizations.py,presentation_bar_chart,show_values,bool,Display values on bars.
-visualizations.py,presentation_bar_chart,rotation,int,Rotation of category labels.
-visualizations.py,presentation_bar_chart,value_format,str,"'auto', 'commas', or 'percent'."
-visualizations.py,presentation_bar_chart,agg,str,"Aggregation for value_column, e.g. 'sum', 'mean', 'median', 'count'."
-visualizations.py,presentation_bar_chart,ax,matplotlib.axes.Axes,Optional existing axis.
-visualizations.py,presentation_bar_chart,show,bool,Display chart when True.
-visualizations.py,presentation_bar_chart,dpi,int,Resolution of saved image.
-visualizations.py,presentation_bar_chart,file_name,str,"Optional output filename, including path."
-visualizations.py,presentation_bar_chart,fig_size,,
-visualizations.py,generate_data_header_box,value_dict,dict,Dictionary containing KPI labels and values.
-visualizations.py,generate_data_header_box,leading_text,str,Optional Markdown before dashboard.
-visualizations.py,generate_data_header_box,trailing_text,str,Optional Markdown after dashboard.
-visualizations.py,generate_data_header_box,columns,int,Number of columns in the dashboard. Rows are calculated automatically.
-visualizations.py,generate_data_header_box,width,int,Maximum dashboard width in pixels.
-visualizations.py,presentation_heatmap,df,DataFrame,Pivot table to visualize.
-visualizations.py,presentation_heatmap,title,str,Optional chart title.
-visualizations.py,presentation_heatmap,xlabel,str,Optional X-axis label.
-visualizations.py,presentation_heatmap,ylabel,str,Optional Y-axis label.
-visualizations.py,presentation_heatmap,show_values,bool,Display cell values.
-visualizations.py,presentation_heatmap,value_format,str,Number formatting for annotations.
-visualizations.py,presentation_heatmap,figsize,tuple,Optional figure dimensions.
-visualizations.py,presentation_heatmap,dpi,int,Optional figure resolution.
-visualizations.py,presentation_heatmap,ax,Axes,Optional existing Matplotlib axis.
-visualizations.py,presentation_heatmap,show,bool,Whether to display the figure.
-visualizations.py,presentation_heatmap,file_name,str,Optional file path for saving.
-visualizations.py,preview_images_in_n_by_n_matrix,folder_location,str,Directory containing PNG images.
-visualizations.py,preview_images_in_n_by_n_matrix,columns,int,Number of columns in the gallery.
-visualizations.py,preview_images_in_n_by_n_matrix,image_size,int,Size of each gallery cell in inches.
-visualizations.py,preview_images_in_n_by_n_matrix,show_filename,bool,Whether to display filenames beneath images.
-storytelling_presentation.py,frame_the_question,question,,
-storytelling_presentation.py,frame_the_question,context,,
-storytelling_presentation.py,frame_the_question,why,,
-storytelling_presentation.py,frame_the_question,scope,,
-storytelling_presentation.py,frame_the_question,title,,
-storytelling_presentation.py,frame_the_question,header,,
-storytelling_presentation.py,frame_the_question,left_footer,,
-storytelling_presentation.py,frame_the_question,right_footer,,
-storytelling_presentation.py,frame_the_question,context_image,,
-storytelling_presentation.py,frame_the_question,why_image,,
-storytelling_presentation.py,frame_the_question,scope_image,,
-storytelling_presentation.py,frame_the_question,image_size,,
-storytelling_presentation.py,frame_the_question,color_dict,,
-storytelling_presentation.py,frame_the_question,export_file,,
-storytelling_presentation.py,member_population_overview,demographics,,
-storytelling_presentation.py,member_population_overview,activity,,
-storytelling_presentation.py,member_population_overview,observations,,
-storytelling_presentation.py,member_population_overview,images,,
-storytelling_presentation.py,member_population_overview,title,,
-storytelling_presentation.py,member_population_overview,header,,
-storytelling_presentation.py,member_population_overview,left_footer,,
-storytelling_presentation.py,member_population_overview,right_footer,,
-storytelling_presentation.py,member_population_overview,color_dict,,
-storytelling_presentation.py,member_population_overview,export_file,,
-storytelling_presentation.py,peer_group_introduction,groups,,
-storytelling_presentation.py,peer_group_introduction,target_population,,
-storytelling_presentation.py,peer_group_introduction,images,,
-storytelling_presentation.py,peer_group_introduction,title,,
-storytelling_presentation.py,peer_group_introduction,header,,
-storytelling_presentation.py,peer_group_introduction,subtitle,,
-storytelling_presentation.py,peer_group_introduction,methodology_note,,
-storytelling_presentation.py,peer_group_introduction,left_footer,,
-storytelling_presentation.py,peer_group_introduction,right_footer,,
-storytelling_presentation.py,peer_group_introduction,color_dict,,
-storytelling_presentation.py,peer_group_introduction,group_image_size,,
-storytelling_presentation.py,peer_group_introduction,concept_image_size,,
-storytelling_presentation.py,peer_group_introduction,export_file,,
-storytelling_presentation.py,opportunities_next_steps,opportunities,,
-storytelling_presentation.py,opportunities_next_steps,title,,
-storytelling_presentation.py,opportunities_next_steps,subtitle,,
-storytelling_presentation.py,opportunities_next_steps,left_footer,,
-storytelling_presentation.py,opportunities_next_steps,right_footer,,
-storytelling_presentation.py,opportunities_next_steps,color_dict,,
-storytelling_presentation.py,opportunities_next_steps,export_file,,
-storytelling_presentation.py,key_findings,findings,,
-storytelling_presentation.py,key_findings,title,,
-storytelling_presentation.py,key_findings,subtitle,,
-storytelling_presentation.py,key_findings,left_footer,,
-storytelling_presentation.py,key_findings,right_footer,,
-storytelling_presentation.py,key_findings,font_path,,
-storytelling_presentation.py,key_findings,color_dict,,
-storytelling_presentation.py,key_findings,export_file,,
-storytelling_presentation.py,engagement_comparison_matrix,df,,
-storytelling_presentation.py,engagement_comparison_matrix,title,,
-storytelling_presentation.py,engagement_comparison_matrix,subtitle,,
-storytelling_presentation.py,engagement_comparison_matrix,left_footer,,
-storytelling_presentation.py,engagement_comparison_matrix,right_footer,,
-storytelling_presentation.py,engagement_comparison_matrix,font_path,,
-storytelling_presentation.py,engagement_comparison_matrix,row_formats,,
-storytelling_presentation.py,engagement_comparison_matrix,output,,
-storytelling_presentation.py,engagement_comparison_matrix,color_dict,,
-storytelling_presentation.py,engagement_comparison_matrix,export_file,,
-storytelling_presentation.py,engagement_measurement_grid,questions,,
-storytelling_presentation.py,engagement_measurement_grid,title,,
-storytelling_presentation.py,engagement_measurement_grid,subtitle,,
-storytelling_presentation.py,engagement_measurement_grid,left_footer,,
-storytelling_presentation.py,engagement_measurement_grid,right_footer,,
-storytelling_presentation.py,engagement_measurement_grid,color_dict,,
-storytelling_presentation.py,engagement_measurement_grid,export_file,,
-storytelling_presentation.py,statistical_assessment_matrix,df,,
-storytelling_presentation.py,statistical_assessment_matrix,title,,
-storytelling_presentation.py,statistical_assessment_matrix,subtitle,,
-storytelling_presentation.py,statistical_assessment_matrix,question,,
-storytelling_presentation.py,statistical_assessment_matrix,rationale,,
-storytelling_presentation.py,statistical_assessment_matrix,left_footer,,
-storytelling_presentation.py,statistical_assessment_matrix,right_footer,,
-storytelling_presentation.py,statistical_assessment_matrix,color_dict,,
-storytelling_presentation.py,statistical_assessment_matrix,export_file,,
-storytelling_presentation.py,load_presentation_font,size,,
-storytelling_presentation.py,load_presentation_font,bold,,
-storytelling_presentation.py,load_presentation_font,font_path,,
-storytelling_presentation.py,render_visual_text_storytelling_framework,df,,
-storytelling_presentation.py,render_visual_text_storytelling_framework,process_col,,
-storytelling_presentation.py,render_visual_text_storytelling_framework,item_col,,
-storytelling_presentation.py,render_visual_text_storytelling_framework,description_col,,
-storytelling_presentation.py,render_visual_text_storytelling_framework,title,,
-storytelling_presentation.py,create_slide,width,,
-storytelling_presentation.py,create_slide,height,,
-storytelling_presentation.py,draw_title,img,,
-storytelling_presentation.py,draw_title,title,,
-storytelling_presentation.py,draw_title,x,,
-storytelling_presentation.py,draw_title,y,,
-storytelling_presentation.py,draw_blue_box,img,,
-storytelling_presentation.py,draw_blue_box,x,,
-storytelling_presentation.py,draw_blue_box,y,,
-storytelling_presentation.py,draw_blue_box,width,,
-storytelling_presentation.py,draw_blue_box,height,,
-storytelling_presentation.py,draw_blue_box,title,,
-storytelling_presentation.py,draw_blue_box,text,,
-storytelling_presentation.py,draw_content_box,img,,
-storytelling_presentation.py,draw_content_box,x,,
-storytelling_presentation.py,draw_content_box,y,,
-storytelling_presentation.py,draw_content_box,width,,
-storytelling_presentation.py,draw_content_box,height,,
-storytelling_presentation.py,draw_content_box,title,,
-storytelling_presentation.py,draw_content_box,text,,
-storytelling_presentation.py,draw_content_box,image,,
-storytelling_presentation.py,draw_content_box,image_size,,
-storytelling_presentation.py,show_slide,img,,
-storytelling_presentation.py,show_slide,export_file,,
-storytelling_presentation.py,show_slide,output,,
-storytelling_presentation.py,three_boxes_with_shaded_title,info_dict,,
-storytelling_presentation.py,three_boxes_with_shaded_title,width,,
-storytelling_presentation.py,three_boxes_with_shaded_title,height,,
-storytelling_presentation.py,three_boxes_with_shaded_title,image_size,,
-storytelling_presentation.py,three_boxes_with_shaded_title,export_file,,
-storytelling_presentation.py,three_boxes_with_shaded_title,output,,
-storytelling_presentation.py,six_boxes_two_by_three_with_description_box,info_dict,,
-storytelling_presentation.py,six_boxes_two_by_three_with_description_box,increase_y,,
-storytelling_presentation.py,six_boxes_two_by_three_with_description_box,box_width,,
-storytelling_presentation.py,six_boxes_two_by_three_with_description_box,box_height,,
-storytelling_presentation.py,one_box,info_dict,,
-storytelling_presentation.py,one_box,width,,
-storytelling_presentation.py,one_box,height,,
-storytelling_presentation.py,one_box,image_size,,
-storytelling_presentation.py,one_box,font,,
-storytelling_presentation.py,engagement_comparison_matrix_appendix,df,,
-storytelling_presentation.py,engagement_comparison_matrix_appendix,title,,
-storytelling_presentation.py,engagement_comparison_matrix_appendix,left_footer,,
-storytelling_presentation.py,engagement_comparison_matrix_appendix,right_footer,,
-storytelling_presentation.py,engagement_comparison_matrix_appendix,font_path,,
-storytelling_presentation.py,engagement_comparison_matrix_appendix,row_formats,,
-storytelling_presentation.py,engagement_comparison_matrix_appendix,output,,
-storytelling_presentation.py,engagement_comparison_matrix_appendix,color_dict,,
-storytelling_presentation.py,engagement_comparison_matrix_appendix,export_file,,
-storytelling_presentation.py,three_boxes_with_shaded_title_horizontal,info_dict,,
-storytelling_presentation.py,three_boxes_with_shaded_title_horizontal,width,,
-storytelling_presentation.py,three_boxes_with_shaded_title_horizontal,height,,
-storytelling_presentation.py,three_boxes_with_shaded_title_horizontal,image_size,,
-storytelling_presentation.py,three_boxes_with_shaded_title_horizontal,image_centering,,
-storytelling_presentation.py,three_boxes_with_shaded_title_horizontal,font_size,,
-storytelling_presentation.py,html_text_box_display,title,,
-storytelling_presentation.py,html_text_box_display,text_list,,
-storytelling_presentation.py,html_text_box_display,font_size,,
-storytelling_presentation.py,html_text_box_display,background_color,,
-storytelling_presentation.py,html_text_box_display,border,,
-storytelling_presentation.py,measurement_framework_slide,data,,
-storytelling_presentation.py,measurement_framework_slide,images,,
-storytelling_presentation.py,measurement_framework_slide,color_dict,,
-storytelling_presentation.py,measurement_framework_slide,font_path,,
-storytelling_presentation.py,measurement_framework_slide,export_file,,
-storytelling_presentation.py,measurement_examples_slide,data,,
-storytelling_presentation.py,measurement_examples_slide,images,,
-storytelling_presentation.py,measurement_examples_slide,color_dict,,
-storytelling_presentation.py,measurement_examples_slide,font_loader,,
-storytelling_presentation.py,measurement_examples_slide,export_file,,
-storytelling_presentation.py,measurement_examples_slide,width,,
-storytelling_presentation.py,measurement_examples_slide,height,,
-storytelling_presentation.py,meaningful_metrics_slide,data,,
-storytelling_presentation.py,meaningful_metrics_slide,color_dict,,
-storytelling_presentation.py,meaningful_metrics_slide,font_loader,,
-storytelling_presentation.py,generate_storytelling_presentation,presentation_dict,,
-storytelling_presentation.py,generate_storytelling_presentation,performance_df,,
-storytelling_presentation.py,generate_storytelling_presentation,df_assessment,,
-storytelling_presentation.py,generate_storytelling_presentation,target_final_assessment,,
-storytelling_presentation.py,generate_storytelling_presentation,process_df,,
-storytelling_presentation.py,generate_storytelling_presentation,export_file,,
-storytelling_presentation.py,focus_group_relative_profile,info_dict,dict,"Dictionary containing the focus group and comparison group characteristics. Values may be numeric or (value, format_string) tuples/lists."
-storytelling_presentation.py,focus_group_relative_profile,format_dict,dict,Optional fallback dictionary specifying the display format for each characteristic. Embedded formatting takes priority.
-storytelling_presentation.py,focus_group_relative_profile,width,int,Width of the output image in pixels.
-storytelling_presentation.py,focus_group_relative_profile,height,int,Height of the output image in pixels.
-storytelling_presentation.py,focus_group_relative_profile,title,str,Main presentation title.
-storytelling_presentation.py,focus_group_relative_profile,subtitle,str,Supporting presentation description.
-storytelling_presentation.py,focus_group_relative_profile,max_relative_difference,int,Maximum absolute percentage difference representedby the full length of a comparison bar. Larger differences are visually truncated but retain their actual percentage labels.
-storytelling_presentation.py,focus_group_relative_profile,positive_color,str,Colour representing values above the focus group.
-storytelling_presentation.py,focus_group_relative_profile,negative_color,str,Colour representing values below the focus group.
-storytelling_presentation.py,focus_group_relative_profile,neutral_color,str,Colour used for neutral visual elements.
-storytelling_presentation.py,focus_group_relative_profile,export_file,bool,Boolean indicating whether to export the image.
-storytelling_presentation.py,focus_group_relative_profile,output,str,Output image filename.
-storytelling_presentation.py,focus_group_relative_profile,return_value,bool,Whether to return the PIL Image object.
-d_daily_test.py,update_daily_test_defitions,df,dataframe,daily_test_log.xlsx
-d_daily_test.py,update_daily_test_defitions,def_df,dataframe,definitions.xlsx
-d_daily_test.py,update_daily_test_defitions,word_df,,
-d_daily_test.py,update_daily_test_defitions,return_value,,
-d_daily_test.py,daily_test_add_manual_record,word_list,list,List of Words to Add.
-d_daily_test.py,daily_test_add_manual_record,classification,str,"(Definition, Scripture, Quote, Psalm,Proverb)"
-d_daily_test.py,daily_test_add_manual_record,file_location,str,Location of Excel File
-d_daily_test.py,daily_test_add_manual_record,def_df,df,"Dataframe. ""/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx"""
-d_daily_test.py,daily_test_add_manual_record,word_df,,
-d_daily_test.py,daily_test_add_manual_record,date_dt,datetime,Date Added
-d_daily_test.py,test_daily_knowledge,file_location,,
-d_daily_test.py,test_daily_knowledge,minimum_correct_records,,
-d_daily_test.py,test_daily_knowledge,correct_sample,,
-d_daily_test.py,test_daily_knowledge,order_,,
-statistical_analysis.py,t_value_test,df,,
-statistical_analysis.py,t_value_test,observed_col,,
-statistical_analysis.py,t_value_test,mean_col,,
-statistical_analysis.py,t_value_test,std_col,,
-statistical_analysis.py,t_value_test,observations,,
-statistical_analysis.py,t_value_test,confidence_level,,
-statistical_analysis.py,t_value_test,alternative,,
-statistical_analysis.py,welch_t_test,df,,
-statistical_analysis.py,welch_t_test,observed_mean_col,,
-statistical_analysis.py,welch_t_test,observed_std_col,,
-statistical_analysis.py,welch_t_test,observed_n_col,,
-statistical_analysis.py,welch_t_test,reference_mean_col,,
-statistical_analysis.py,welch_t_test,reference_std_col,,
-statistical_analysis.py,welch_t_test,reference_n_col,,
-statistical_analysis.py,welch_t_test,confidence_level,,
-statistical_analysis.py,welch_t_test,alternative,,
-statistical_analysis.py,predictive_t_test,df,,
-statistical_analysis.py,predictive_t_test,observed_col,,
-statistical_analysis.py,predictive_t_test,mean_col,,
-statistical_analysis.py,predictive_t_test,std_col,,
-statistical_analysis.py,predictive_t_test,observations,,
-statistical_analysis.py,predictive_t_test,confidence_level,,
-statistical_analysis.py,predictive_t_test,alternative,,
-statistical_analysis.py,create_stratified_sample,df,df,Dataframe
-statistical_analysis.py,create_stratified_sample,column_list,list,List of Columns to Match Target Group
-statistical_analysis.py,create_stratified_sample,flag_name,str,Name of New Segment. If blank default to SAMPLE_FLAG.
-statistical_analysis.py,create_stratified_sample,target_flag,str,Name of column in DF which is Target Group. MUST be included. Must be Binary.
-statistical_analysis.py,create_stratified_sample,dropna,binary,Condition for Group By.
-statistical_analysis.py,create_stratified_sample,rng,object,Random Number Generator. By Default will create with seed 42.
-statistical_analysis.py,create_stratified_sample,print_,Binary,"OPtional argument to display some visualizations after processing, to help assess impact of creation."
-statistical_analysis.py,create_target_population,df,df,DataFrame containing the population.
-statistical_analysis.py,create_target_population,include_condition,Series,Boolean condition identifying members eligible for selection.
-statistical_analysis.py,create_target_population,percent_include,float,Probability of including each eligible member. Defaults to 0.5 (50%).
-statistical_analysis.py,create_target_population,new_column_name,str,Name of the new binary target flag. Defaults to TARGET_MBR.
-statistical_analysis.py,create_target_population,rng,object,"Random Number Generator. By default, creates a generator with seed 42."
-archive.py,extract_object_dot_py,object_dict,dict,Dictionary Object from either objects_manual or objects_automated
-archive.py,extract_object_dot_py,export_location,str,Location where .xlsx file will be saved.
-archive.py,ETL,print_,bool,To Be Determined Utilization.
-archive.py,generate_knowledgebase,notes_df,dataframe,Dataframe containing Notes from Google. Default is none and it will pull directly from Google.
-archive.py,generate_knowledgebase,definition_df,dataframe,Dataframe containing Definitions from Google. Default is none and it will pull directly from Google.
-archive.py,generate_knowledgebase,manual_object_df,dataframe,"Dataframe containining Dataframe of Parameters, generated from Python Process _____, which converts lists in objects_manual.py."
-archive.py,generate_knowledgebase,auto_object_df,,
-archive.py,generate_knowledgebase,export_location,str,"Name of File to export excel file to. If Blank, returns nothing"
-archive.py,generate_objects_automated_py,links_df,df,"Data from Google Sheets with Location of CSV and Links. If Nothing, it will pull from Google."
-archive.py,generate_objects_automated_py,consolidated_df,df,"Dataset created from extract_consolidated_raw_dataset.py. If nothing, it will pull from Local Source."
-archive.py,generate_objects_automated_py,dot_py_documentation,df,"Dataset created from _______, representing Python String Documentation. If nothing, it will pull from local Source."
-archive.py,generate_objects_automated_py,definition_df,df,Data from Google Sheets. If nothing will pull from Google.
-archive.py,generate_objects_automated_py,method,,
-archive.py,extract_consolidated_raw_dataset,df_dict,dict,Dictionary of files to be included.
-archive.py,extract_consolidated_raw_dataset,export_location,str,"Location to where CSV file is to be exported. If left Blank, will not export a CSV."
-archive.py,extract_table_structure_from_sql,database_name,,
-archive.py,ColumnDQComparison,df,,
-archive.py,ColumnDQComparison,column_name,str,
-archive.py,ColumnDQComparison,primary_key,,
-archive.py,ColumnDQComparison,column_name1,str,
-archive.py,ColumnDQComparison,secondary_filter,,
-archive.py,ColumnDQComparison,column_distinction,,
-archive.py,ColumnDQComparison,bracketing,list,Value to create Distintion when Calculated Difference between columns is numeric.
-archive.py,DfDqComparison,df,,
-archive.py,DfDqComparison,primary_key,,
-archive.py,DfDqComparison,secondary_filter,,
-archive.py,DfDqComparison,column_distinction,str,String which is expected to compare Columns. Added as default with MergeIdenticalDF
-archive.py,DfDqComparison,bracketing,list,Numbers which can be used to Calculate a Bracketed difference Column in COmparison
-archive.py,DfDqComparison,file_name,str,"If Included, it will generate Excel Copies (Excel Used as CSV had issues uploading to DF) Return: DataFrame of Groupby, Account and Summary calculations. Account: Listing of All Account Values, with Calculations Summary: A summary Calculation Speaking to Overall Comparison Groupby: List of Equivalent Values, to compare Material Record Change/Consistency date_created: 21-Aug-25 date_last_modified:21-Aug-25 classification:TBD sub_classification:TBD usage: TBD update_notes: 22-Jun-26: Inconsistent utilization of functions."
-archive.py,create_knowledge_base_V0,definition_df,dataframe,Dataframe containing Definitions from Google. Default is none and it will pull directly from Google.
-archive.py,create_knowledge_base_V0,notes_df,dataframe,Dataframe containing Notes from Google Sheet Page. Default is none and program will call csv from google using pandas.
-archive.py,create_knowledge_base_V0,generate_excel_files,,
-archive.py,create_knowledge_base_V0,ignore_words_from_lvl1_lvl2,,
-archive.py,create_short_form_ml_project_dict,df,dataframe,"Optional. DataFrame containing the Short Form ML Project definitions. If not provided, the knowledge base is loaded directly."
-archive.py,create_baseline_dictionary_for_project,d,dict,
-archive.py,create_baseline_dictionary_for_project,dict_name,str,
-archive.py,create_baseline_dictionary_for_project,blank_keys,list,
-archive.py,visualize_dict_as_docx,data,dict,Dictionary
-archive.py,visualize_dict_as_docx,output_file,str,Name of docx file.
-archive.py,visualize_dict_as_docx,split_pages,bool,True or False Flag to determine whether each 1st level key will be generated immediately after or split to a new page.
-archive.py,univariate_analysis,df,,
-archive.py,univariate_analysis,sparsity_threshold,,
-archive.py,univariate_analysis,skew_threshold,,
-archive.py,univariate_analysis,extreme_threshold,,
-archive.py,univariate_analysis,high_cardinality_threshold,,
-archive.py,generate_summary_status,project_dict,,
-archive.py,generate_summary_status_v0,project_dict,,
-archive.py,ml_validation_data_cleaning,df,,
-archive.py,pixelate_image,image_path,,
-archive.py,pixelate_image,PixelSizeList,,
-archive.py,JupyterNotebookMarkdown,df,,
-archive.py,JupyterNotebookMarkdown,return_value,,
-archive.py,generate_summary_status,project_dict,,
-archive.py,create_ml_dictionary_template,df,,
-archive.py,generate_summary_status,project_dict,,
-archive.py,sample_knowledge_test_single_df,base_df,,
-archive.py,sample_knowledge_test_single_df,pause,,
-archive.py,sample_knowledge_test_single_df,test_name,,
-archive.py,test_previous_errors,max_correct,,
-archive.py,test_previous_errors,max_incorrect,,
-archive.py,add_word_quote,word,str,Word to be added.
-archive.py,add_word_quote,text,str,Definition of word
-archive.py,add_word_quote,classification,str,"Classification of Type, choices include Word, Quote, Scripture, Proverb or Concept and Definition"
-archive.py,d_daily_test,words,,
-archive.py,d_daily_test,sample,,
-archive.py,d_daily_test,pause,,
-archive.py,d_daily_test,exclude_processes,,
-object_rendering.py,txt_to_python,file_name,str,"Name of File, including path location for import"
-object_rendering.py,txt_to_python,encoding,str,Encoding to be applied by With Open call. Default is utf-8.
-object_rendering.py,export_formatted_df_to_single_xlsx,df,dataframe,Any Dataframe
-object_rendering.py,export_formatted_df_to_single_xlsx,file_name,str,Name of Excel Output File
-object_rendering.py,export_formatted_df_to_single_xlsx,sheet_name,str,Name of Sheet to be generated in Excel
-object_rendering.py,export_formatted_df_to_single_xlsx,index,bool,Include DF index in output as default action
-object_rendering.py,export_formatted_df_to_single_xlsx,freeze_header,bool,Freeze Excel File Column Header as default action
-object_rendering.py,export_formatted_df_to_single_xlsx,column_formats,,
-object_rendering.py,print_dict,d,dict,Any Dictionary.
-object_rendering.py,print_dict,indent,float,Indent Required
-object_rendering.py,print_dict,width,,
-object_rendering.py,generate_formated_excel_file,df,,
-object_rendering.py,generate_formated_excel_file,filename,,
-object_rendering.py,generate_formated_excel_file,sheet_name,,
-object_rendering.py,generate_formated_excel_file,wrap,,
-object_rendering.py,generate_formated_excel_file,align,,
-object_rendering.py,generate_formated_excel_file,valign,,
-object_rendering.py,generate_formated_excel_file,currency_columns,,
-object_rendering.py,generate_formated_excel_file,balance_columns,,
-object_rendering.py,generate_formated_excel_file,date_columns,,
-object_rendering.py,generate_formated_excel_file,int_columns,,
-object_rendering.py,generate_formated_excel_file,decimal_columns,,
-object_rendering.py,visualize_dataframe_in_notebook,df,dataframe,Any DataFrame
-object_rendering.py,visualize_dataframe_in_notebook,show_as_int,list,"List of Columns which are to be displayed as format :,.0f"
-object_rendering.py,visualize_dataframe_in_notebook,show_as_number,list,"List of Columns which are to be displayed as format :,.2f"
-object_rendering.py,visualize_dataframe_in_notebook,show_as_currency,list,"List of Columns which are to be displayed as format $:,.2f"
-object_rendering.py,visualize_dataframe_in_notebook,show_as_currency_without_dec,list,"List of Columns which are to be displayed as format $:,.0f"
-object_rendering.py,visualize_dataframe_in_notebook,show_as_percentage,list,List of Columns which are to be displayed as format :.2f%
-object_rendering.py,visualize_dataframe_in_notebook,normalize_percentage,binary,"Optional Argument to multiple Percentage Column by 100, to take ensure percentages display consistent visually."
-object_rendering.py,visualize_dataframe_in_notebook,return_value,,
-object_rendering.py,visualize_dataframe_in_notebook,hide_index,,
-object_rendering.py,visualize_dataframe_by_row,df,,
-object_rendering.py,visualize_dataframe_by_row,show_as_int,,
-object_rendering.py,visualize_dataframe_by_row,show_as_number,,
-object_rendering.py,visualize_dataframe_by_row,show_as_currency,,
-object_rendering.py,visualize_dataframe_by_row,show_as_currency_without_dec,,
-object_rendering.py,visualize_dataframe_by_row,show_as_percentage,,
-object_rendering.py,visualize_dataframe_by_row,return_value,,
-external_connections.py,extract_py_folder_from_git_repo,folder_git_url,str,Link to Git Repo
-external_connections.py,extract_py_folder_from_git_repo,output_location,str,"Location to Export Files. If Blank, then returns to local directory where file is read from."
-external_connections.py,extract_py_folder_from_git_repo,file_extension,str,Filter Applied to limit types of file
-data_preparation.py,review_dataset_lvl0,df,dataframe,Dataset.
-data_preparation.py,review_dataset_lvl0,print_,,
-data_preparation.py,df_column_imputer,df,df,Dataframe
-data_preparation.py,df_column_imputer,column,str,Name of Column to Impute
-data_preparation.py,df_column_imputer,impute_type,str,Type of Imputation based on Dictionary.
-data_preparation.py,df_column_imputer,constant,int,Number to use as Constant Impute
-data_preparation.py,df_column_imputer,include_explanation,Binary,Whether a Explanation is included.
-text_parsing.py,FunctionToSTR,func,function,Python Function
-text_parsing.py,compare_function,func1,function,Python Function
-text_parsing.py,compare_function,func2,function,Python Function
-text_parsing.py,compare_function,additional_records,int,Number of String Characters for each function which will be displayed after the point of identifying difference.
-text_parsing.py,compare_function,strip_docstring,bool,Boolean to determine whether you wish to compare the Doc String aswell as the function.
-text_parsing.py,string_to_python_literal,x,str,String Text. Ideally could be in a better python format
-data_remediation.py,determine_default_acceptance,warning,,
-data_remediation.py,determine_default_acceptance,problem,,
-data_remediation.py,ml_dp_data_remediation,df,,
-data_remediation.py,ml_dp_data_remediation,default_imputation_strategy,,
-data_remediation.py,ml_dp_data_remediation,default_imputation_constant,,
-ml_project.py,create_ml_dictionary_template,source,str,location of manual Excel File. Can be updated to take multiple input types is necessary
+Function,Parameters,Type,Definition,Folder
+binary_complex_equivalency,df,dataframe,DataFrame,feature_engineering.py
+binary_complex_equivalency,column_name,str,Name of Column to be tested against column_name1.,feature_engineering.py
+binary_complex_equivalency,column_name1,str,Name of Column to be tested against column_name.,feature_engineering.py
+binary_complex_equivalency,new_column_name,str,"Name of Created Column, representing where values are either Equal, or Not Equal. Default Name is EQ_FLAG",feature_engineering.py
+binary_complex_equivalency,eq,str,Any Value which will represent condition Matching.,feature_engineering.py
+binary_complex_equivalency,ne,str,"Any value, representing Not Equal Condition",feature_engineering.py
+binary_complex_equivalency,tolerance,float,Degree of grace to be applied by np.is_close() to minimize python rounding errors.,feature_engineering.py
+binary_complex_equivalency,include_difference,bool,Boolean flag to determine whether to include arthematic difference in addition to binary flag.,feature_engineering.py
+create_segment_range,df,,,feature_engineering.py
+create_segment_range,column_name,,,feature_engineering.py
+create_segment_range,segment_range,,,feature_engineering.py
+create_segment_range,new_column_name,,,feature_engineering.py
+create_segment_range,print_,,,feature_engineering.py
+lognormal_distribution_generator,base,list,List of Numbers to be applied to,feature_engineering.py
+lognormal_distribution_generator,std_dev,float,Standard Dev to be used,feature_engineering.py
+lognormal_distribution_generator,rng,rng,"Random Number Genarator Object to be used. Default will create one with a seed of 42, can use existing to insure consistency and replicatability.",feature_engineering.py
+consolidate_relationship_grouper,df,df,DataFrame containing member relationship pairs.,feature_engineering.py
+consolidate_relationship_grouper,parent_col,str,Column identifying the primary member.,feature_engineering.py
+consolidate_relationship_grouper,child_col,str,Column identifying the related member.,feature_engineering.py
+df_column_map_text_patterns,df,df,DataFrame,feature_engineering.py
+df_column_map_text_patterns,column_name,str,Name of column which will have the .map applied to,feature_engineering.py
+df_column_map_text_patterns,new_column_name,str,Name of New column which is mapped.,feature_engineering.py
+df_column_map_text_patterns,mapping_dict,dict,"Dictionary, which will be mapped to column and create new column name",feature_engineering.py
+df_column_map_text_patterns,print_,binary,Determine whether a summary value count will be provided to validate Output. Default to Suppress.,feature_engineering.py
+df_column_map_text_patterns,default_value,str,If you would like to override the default value where conditions are not Met. None will return the value from Column,feature_engineering.py
+log_transformation,df,df,DataFrame containing the values to transform.,feature_engineering.py
+log_transformation,column_name,str,Name of the numeric column to transform.,feature_engineering.py
+log_transformation,new_column_name,str,Name of the transformed column. Defaults to the original column name with '_LOG' appended.,feature_engineering.py
+log_transformation,include_negative,binary,Determines whether negative values are preserved using a signed logarithmic transformation. Defaults to False.,feature_engineering.py
+clip_distribution,df,df,DataFrame containing the values to clip.,feature_engineering.py
+clip_distribution,column_name,str,Name of the numeric column to transform.,feature_engineering.py
+clip_distribution,new_column_name,str,Name of the resulting column. Defaults to the original column name with '_CLIPPED'.,feature_engineering.py
+clip_distribution,head,float,Upper boundary (ceiling). Values exceeding this threshold are replaced with the threshold. Defaults to None.,feature_engineering.py
+clip_distribution,tail,float,Lower boundary (floor). Values below this threshold are replaced with the threshold. Defaults to None.,feature_engineering.py
+plot_categorical_bar_frequency_distribution,df,,,eda_functions.py
+plot_categorical_bar_frequency_distribution,column,,,eda_functions.py
+plot_categorical_bar_frequency_distribution,top_n,,,eda_functions.py
+plot_categorical_bar_frequency_distribution,ax,,,eda_functions.py
+plot_numeric_histogram,df,,,eda_functions.py
+plot_numeric_histogram,column,,,eda_functions.py
+plot_numeric_histogram,bins,,,eda_functions.py
+plot_numeric_histogram,ax,,,eda_functions.py
+plot_visualization_grid,visualizations,,,eda_functions.py
+plot_visualization_grid,ncols,,,eda_functions.py
+plot_visualization_grid,figsize,,,eda_functions.py
+classify_distribution,skew,,,eda_functions.py
+classify_kurtosis,kurtosis,,,eda_functions.py
+classify_outliers,outlier_pct,,,eda_functions.py
+classify_concentration,dominant_pct,,,eda_functions.py
+recommend_log_scale,s,,,eda_functions.py
+recommend_log_scale,threshold,,,eda_functions.py
+plot_categorical_bar_frequency_distribution,df,,,eda_functions.py
+plot_categorical_bar_frequency_distribution,column,,,eda_functions.py
+plot_categorical_bar_frequency_distribution,top_n,,,eda_functions.py
+plot_categorical_bar_frequency_distribution,ax,,,eda_functions.py
+plot_numeric_histogram,df,,,eda_functions.py
+plot_numeric_histogram,column,,,eda_functions.py
+plot_numeric_histogram,bins,,,eda_functions.py
+plot_numeric_histogram,ax,,,eda_functions.py
+plot_numeric_histogram,log_scale,,,eda_functions.py
+plot_visualization_grid_,visualizations,,,eda_functions.py
+plot_visualization_grid_,ncols,,,eda_functions.py
+plot_visualization_grid_,figsize,,,eda_functions.py
+plot_visualization_grid,visualizations,,,eda_functions.py
+plot_visualization_grid,ncols,,,eda_functions.py
+plot_visualization_grid,figsize,,,eda_functions.py
+plot_visualization_grid,max_rows,,,eda_functions.py
+review_dataset_lvl1,df,dataframe,Dataset.,eda_functions.py
+review_dataset_lvl1,top_n,int,Number of top observations to include.,eda_functions.py
+review_dataset_lvl1,min_top_count,int,Minimum frequency required for top observations.,eda_functions.py
+review_dataset_lvl1,acceptable_zero,,,eda_functions.py
+review_dataset_lvl2,df,,,eda_functions.py
+review_dataset_lvl2,exclude_columns,,,eda_functions.py
+review_dataset_lvl2,top_n,,,eda_functions.py
+InspectFunction,function_name,,,utility_functions.py
+extract_tables_from_db,db_name,,,utility_functions.py
+extract_tables_from_db,table_dictionary_source,,,utility_functions.py
+extract_tables_from_db,include_columns,,,utility_functions.py
+extract_tables_from_db,exclude_schemas,,,utility_functions.py
+gpt_question,list_,,,utility_functions.py
+net_present_value_calculator,annual_interest,,,utility_functions.py
+net_present_value_calculator,payment,,,utility_functions.py
+net_present_value_calculator,total_amount,,,utility_functions.py
+net_present_value_calculator,payments,,,utility_functions.py
+net_present_value_calculator,annual_payments,,,utility_functions.py
+password_generator,minimum,int,Minimum Number of Required Characters,utility_functions.py
+password_generator,maximum,int,Maximum Number of Required Characters,utility_functions.py
+standardize_column_text,df,,,df_column_engineering.py
+standardize_column_text,column_name,str,Column Name of DF column to update.,df_column_engineering.py
+standardize_column_text,new_column_name,str,"New Column Name of Updated Field. If Blank, then it replaces exists column",df_column_engineering.py
+word_counts_from_column,df,df,DataFrame,df_column_engineering.py
+word_counts_from_column,column_name,str,Column containing text to iterate through.,df_column_engineering.py
+word_counts_from_column,lower,bool,Apply Lowercasing for consistency before counting.,df_column_engineering.py
+word_counts_from_column,pattern,re,"r""[A-Za-z']+"". Regex for tokens (words). Adjust for unicode if needed. [A-Za-z0-9']+ if you want to include Numbers",df_column_engineering.py
+word_counts_from_column,min_len,int,Minimum token length to keep.,df_column_engineering.py
+word_counts_from_column,dropna,bool,Whether to drop empty tokens.,df_column_engineering.py
+set_manual_column_order,df,,,df_column_engineering.py
+set_manual_column_order,column_name,,,df_column_engineering.py
+set_manual_column_order,column_order,,,df_column_engineering.py
+calculate_boundaries,df,df,DataFrame containing the observations.,df_column_engineering.py
+calculate_boundaries,column_name,str,Numeric column to analyze.,df_column_engineering.py
+calculate_boundaries,breaks,int,"Number of percentile divisions.Defaults to 10 (deciles). Retuns: df Date Created: 11-Nov-26 Date Last Modified: 11-Nov-26 Process: TBD Categorization: TBD Usage: from synthetic_member import member_df,activity_df,mbr_profile a = calculate_boundaries(activity_df,'RENT_M') Notes: None Required Functions: None",df_column_engineering.py
+dq_search_df_column_for_str,df,df,Dataframe,df_column_engineering.py
+dq_search_df_column_for_str,column_name,str,Column to Test,df_column_engineering.py
+synthetic_txn_dataset,months,,,synthetic_datasets.py
+generate_process_dictionary_from_knowledge_base,df,Dataframe,Can import Knowledge Base Directly to save from calling Git.,project_process_tools.py
+generate_process_dictionary_from_knowledge_base,process,str,Desired Process to be manually documented. Default is Machine Learning Lifecycle,project_process_tools.py
+generate_process_dictionary_from_knowledge_base,return_value,str,"Three Options. print_dict/project_dict project_dict: Returns a Python Dictionary, which can be used to manage the project print_dict: Returns Text, Explaining Steps as Outlined in Knowledge Base",project_process_tools.py
+update_process_df_status,project_status_dict,dict,Dictionary. Manually created from generate_process_dictionary_from_knowledge_base,project_process_tools.py
+statistical_analytics_time_series,df,dataframe,DataFrame,time_series.py
+statistical_analytics_time_series,index,,,time_series.py
+visualize_overtime_change,pivot_df,,,time_series.py
+visualize_overtime_change,decimals,,,time_series.py
+visualize_overtime_change,cmap,,,time_series.py
+visualize_overtime_change,calculation,,,time_series.py
+visualize_overtime_change,return_value,,,time_series.py
+visualize_overtime_change,hide_index,,,time_series.py
+calculate_member_profile,df,,,synthetic_member.py
+distribute_member_debt,df,,,synthetic_member.py
+distribute_member_debt,market_interest_rates,,,synthetic_member.py
+distribute_member_debt,rng,,,synthetic_member.py
+distribute_member_debt,concentration,,,synthetic_member.py
+car_ownership,df,,,synthetic_member.py
+car_ownership,car_ownership_probability,,,synthetic_member.py
+car_ownership,rng,,,synthetic_member.py
+generate_branch_distribution,branches,,,synthetic_member.py
+generate_branch_distribution,rng,,,synthetic_member.py
+generate_member_income,df,,,synthetic_member.py
+generate_member_income,income_distribution,,,synthetic_member.py
+generate_member_income,rng,,,synthetic_member.py
+generate_homeownership,df,,,synthetic_member.py
+generate_homeownership,homeownership_probability,,,synthetic_member.py
+generate_homeownership,geography_multiplier,,,synthetic_member.py
+generate_homeownership,rng,,,synthetic_member.py
+generate_marital_status,df,,,synthetic_member.py
+generate_marital_status,marital_status_distribution,,,synthetic_member.py
+generate_marital_status,rng,,,synthetic_member.py
+generate_member_financials,df,,,synthetic_member.py
+generate_member_financials,income_distribution,,,synthetic_member.py
+generate_member_financials,zero_debt_probability,,,synthetic_member.py
+generate_member_financials,rng,,,synthetic_member.py
+generate_mbr_expenses,df,,,synthetic_member.py
+generate_mbr_expenses,rng,,,synthetic_member.py
+generate_mbr_expenses,expenses_dict,,,synthetic_member.py
+generate_kids_count,df,,,synthetic_member.py
+generate_kids_count,random_state,,,synthetic_member.py
+generate_member_behaviour_profiles,df,,,synthetic_member.py
+generate_member_behaviour_profiles,random_state,,,synthetic_member.py
+assign_renewal_date,df,,,synthetic_member.py
+assign_renewal_date,column,,,synthetic_member.py
+assign_renewal_date,rng,,,synthetic_member.py
+assign_renewal_date,new_column_name,,,synthetic_member.py
+create_mbr_base_df,geography_dict,,,synthetic_member.py
+create_mbr_base_df,age_distribution,,,synthetic_member.py
+create_mbr_base_df,branches,,,synthetic_member.py
+create_mbr_base_df,duration_dict,,,synthetic_member.py
+create_mbr_base_df,entity_map,,,synthetic_member.py
+create_mbr_base_df,income_distribution,,,synthetic_member.py
+create_mbr_base_df,geography_multiplier,,,synthetic_member.py
+create_mbr_base_df,seed,,,synthetic_member.py
+create_mbr_base_df,members,,,synthetic_member.py
+create_knowledge_base,df,dataframe,"File, if None it will call Google Sheet.",taxonomy_admin_functions.py
+create_knowledge_base,columns,list,Default columns to include in extract,taxonomy_admin_functions.py
+create_knowledge_base,file_name,str,"File Name of Export File, If Blank it WILL NOT export a file.",taxonomy_admin_functions.py
+parse_dot_py_file,file_text,str,"Text, which should be structured someone in format of function_columns, based on prevailing default Python String Documentation",taxonomy_admin_functions.py
+parse_dot_py_file,function_columns,list,List of columns to include in output file and to be parsed on. Default is to import from object_dict which represents default Python String Documentation.,taxonomy_admin_functions.py
+create_python_documentation,location,str,Location of Folder to be read for .py files. Default is defined as /Users/derekdewald/Documents/Python/Github_Repo/d_py_functions,taxonomy_admin_functions.py
+create_python_documentation,export_location,str,"Location to where CSV file is to be exported. If left Blank, will not export a CSV.",taxonomy_admin_functions.py
+create_df_dot_py_doc_string,location,str,Name of Windows/IOS Folder.,taxonomy_admin_functions.py
+read_dot_py_doc_string,file,str,Name of file as documented in local Folder.,taxonomy_admin_functions.py
+generate_objects_automated_py,links_df,df,"Data from Google Sheets with Location of CSV and Links. If Nothing, it will pull from Google.",taxonomy_admin_functions.py
+generate_objects_automated_py,knowledge_base_df,,,taxonomy_admin_functions.py
+create_ml_category_printout,df,,,taxonomy_admin_functions.py
+create_parent_hierarchy,df,,,taxonomy_admin_functions.py
+read_directory,location,str,The path to the directory. Defaults to the current working directory if not provided.,filesystem_tools.py
+read_directory,file_type,str,"The file extension or type to filter by (e.g., '.ipynb'). If empty, returns all files.",filesystem_tools.py
+read_directory,match_str,str,Option to be applied to help filter only wanted files by portion of string condition.,filesystem_tools.py
+move_file_in_folder,folder1,str,Folder of First File,filesystem_tools.py
+move_file_in_folder,folder2,str,Folder of Second File,filesystem_tools.py
+move_file_in_folder,file_name,str,"Name of File to be moved, does not matter of file type)",filesystem_tools.py
+move_file_in_folder,overwrite_without_validation,bool,Optional Argument allowing user to automate by apply to default overwrite (also meant to help reduce risk of losting information due to inadvertent overwriting),filesystem_tools.py
+ReadTextFiles,file_name,,,filesystem_tools.py
+ReadTextFiles,read,,,filesystem_tools.py
+ReadTextFiles,encoding,,,filesystem_tools.py
+ReadTextFiles,errors,,,filesystem_tools.py
+extract_py_folder_from_git_repo,folder_git_url,,,filesystem_tools.py
+extract_py_folder_from_git_repo,output_location,,,filesystem_tools.py
+copy_os_folder,source,str,Folder location to be copied.,filesystem_tools.py
+copy_os_folder,destinition,,,filesystem_tools.py
+copy_os_folder,extension,str,Type of file to be copied,filesystem_tools.py
+copy_os_folder,exclude_file_list,list,List of file names which can be excluded from copy,filesystem_tools.py
+dataframe_to_dict,df,,,df_creation_maint.py
+dict_to_dataframe,dict_,,,df_creation_maint.py
+dict_to_dataframe,dict_is_structured,,,df_creation_maint.py
+dict_to_dataframe,index_name,,,df_creation_maint.py
+highlight_observations_in_df,df,,,df_creation_maint.py
+highlight_observations_in_df,red_values,list,LIst of text based values which will flag a Red Background (Red ideally being Fail).,df_creation_maint.py
+highlight_observations_in_df,blue_values,list,LIst of text based values which will flag a Blue Background (Blue Ideally being Pass),df_creation_maint.py
+df_compare,df,,,data_validation.py
+df_compare,df1,,,data_validation.py
+df_compare,primary_key_list,list,List of Elements to Merge DataFrame on. If left blank it will only test column structure of Dataframes.,data_validation.py
+df_single_column_comparison,df,df,Dataframe.,data_validation.py
+df_single_column_comparison,column_name,str,Primary column to compare.,data_validation.py
+df_single_column_comparison,primary_key,str,Reference Column (used when presenting Account DF).,data_validation.py
+df_single_column_comparison,column_name1,str,"Comparison column. Defaults to f""{column_name}{column_distinction}"".",data_validation.py
+df_single_column_comparison,secondary_filter_list,"list, optional",Optional column used to segment summary results.,data_validation.py
+df_single_column_comparison,column_distinction,str,Suffix used to identify the comparison column.,data_validation.py
+df_single_column_comparison,bracketing,list,"Breakpoints used to categorize numeric differences. Defaults to [-10000, -1000, -100, -1,0,1, 100, 1000, 10000]",data_validation.py
+df_column_comparison,df,df,Dataframe.,data_validation.py
+df_column_comparison,primary_key_list,,,data_validation.py
+df_column_comparison,secondary_filter_list,"list, optional",Optional column used to segment summary results.,data_validation.py
+df_column_comparison,column_distinction,str,Suffix used to identify the comparison column.,data_validation.py
+df_column_comparison,bracketing,list,"Breakpoints used to categorize numeric differences. Defaults to [-10000, -1000, -100, -1,0,1, 100, 1000, 10000]",data_validation.py
+set_axis_number_format,ax,,,visualizations.py
+set_axis_number_format,values,,,visualizations.py
+set_axis_number_format,axis,str,'x' or 'y'.,visualizations.py
+set_axis_number_format,format_type,str,"'auto', 'commas', or 'percent'.",visualizations.py
+set_axis_number_format,decimals,int,Maximum decimal places for compact values.,visualizations.py
+presentation_histogram,df,pd.DataFrame,Source dataset.,visualizations.py
+presentation_histogram,column_name,str,Numeric column to visualize.,visualizations.py
+presentation_histogram,bins,int,Number of histogram bins.,visualizations.py
+presentation_histogram,title,str,Optional chart title.,visualizations.py
+presentation_histogram,xlabel,str,Optional horizontal axis label.,visualizations.py
+presentation_histogram,ylabel,str,Vertical axis label.,visualizations.py
+presentation_histogram,show_mean,bool,Display mean reference line.,visualizations.py
+presentation_histogram,show_median,bool,Display median reference line.,visualizations.py
+presentation_histogram,show_normal,bool,Overlay theoretical normal distribution.,visualizations.py
+presentation_histogram,show_kde,bool,Overlay actual distribution using KDE.,visualizations.py
+presentation_histogram,ax,matplotlib.axes.Axes,Optional existing axis.,visualizations.py
+presentation_histogram,show,bool,Display chart when True.,visualizations.py
+presentation_histogram,dpi,int,Resolution of saved image.,visualizations.py
+presentation_histogram,file_name,str,"Optional output filename, including path.",visualizations.py
+presentation_histogram,fig_size,,,visualizations.py
+presentation_distribution_analysis,df,pd.DataFrame,Source dataset.,visualizations.py
+presentation_distribution_analysis,column_name,str,Numeric column to analyze.,visualizations.py
+presentation_distribution_analysis,use_log,bool,Apply log1p transformation to charts 1 and 3.,visualizations.py
+presentation_distribution_analysis,breaks_df,pd.DataFrame,Optional segment boundaries. Defaults to calculate_boundaries().,visualizations.py
+presentation_distribution_analysis,title,str,Optional overall figure title.,visualizations.py
+presentation_distribution_analysis,figsize,tuple,Overall figure dimensions.,visualizations.py
+presentation_distribution_analysis,show,bool,Display figure when True.,visualizations.py
+presentation_distribution_analysis,dpi,int,Resolution of saved image.,visualizations.py
+presentation_distribution_analysis,file_name,str,"Optional output filename, including path.",visualizations.py
+presentation_distribution_analysis,print_,bool,Display brief chart descriptions.,visualizations.py
+presentation_distribution_analysis,ylabel,,,visualizations.py
+presentation_bar_chart,df,pd.DataFrame,Source dataset.,visualizations.py
+presentation_bar_chart,column_name,str,Categorical column to visualize.,visualizations.py
+presentation_bar_chart,value_column,str,"Optional numeric column. If None, displays frequency counts.",visualizations.py
+presentation_bar_chart,title,str,Optional chart title.,visualizations.py
+presentation_bar_chart,xlabel,str,Optional horizontal axis label.,visualizations.py
+presentation_bar_chart,ylabel,str,Optional vertical axis label.,visualizations.py
+presentation_bar_chart,orientation,str,'vertical' or 'horizontal'.,visualizations.py
+presentation_bar_chart,xrotation,,,visualizations.py
+presentation_bar_chart,sort,bool,Sort bars by value.,visualizations.py
+presentation_bar_chart,ascending,bool,Sort direction.,visualizations.py
+presentation_bar_chart,show_values,bool,Display values on bars.,visualizations.py
+presentation_bar_chart,rotation,int,Rotation of category labels.,visualizations.py
+presentation_bar_chart,value_format,str,"'auto', 'commas', or 'percent'.",visualizations.py
+presentation_bar_chart,agg,str,"Aggregation for value_column, e.g. 'sum', 'mean', 'median', 'count'.",visualizations.py
+presentation_bar_chart,ax,matplotlib.axes.Axes,Optional existing axis.,visualizations.py
+presentation_bar_chart,show,bool,Display chart when True.,visualizations.py
+presentation_bar_chart,dpi,int,Resolution of saved image.,visualizations.py
+presentation_bar_chart,file_name,str,"Optional output filename, including path.",visualizations.py
+presentation_bar_chart,fig_size,,,visualizations.py
+generate_data_header_box,value_dict,dict,Dictionary containing KPI labels and values.,visualizations.py
+generate_data_header_box,leading_text,str,Optional Markdown before dashboard.,visualizations.py
+generate_data_header_box,trailing_text,str,Optional Markdown after dashboard.,visualizations.py
+generate_data_header_box,columns,int,Number of columns in the dashboard. Rows are calculated automatically.,visualizations.py
+generate_data_header_box,width,int,Maximum dashboard width in pixels.,visualizations.py
+presentation_heatmap,df,DataFrame,Pivot table to visualize.,visualizations.py
+presentation_heatmap,title,str,Optional chart title.,visualizations.py
+presentation_heatmap,xlabel,str,Optional X-axis label.,visualizations.py
+presentation_heatmap,ylabel,str,Optional Y-axis label.,visualizations.py
+presentation_heatmap,show_values,bool,Display cell values.,visualizations.py
+presentation_heatmap,value_format,str,Number formatting for annotations.,visualizations.py
+presentation_heatmap,figsize,tuple,Optional figure dimensions.,visualizations.py
+presentation_heatmap,dpi,int,Optional figure resolution.,visualizations.py
+presentation_heatmap,ax,Axes,Optional existing Matplotlib axis.,visualizations.py
+presentation_heatmap,show,bool,Whether to display the figure.,visualizations.py
+presentation_heatmap,file_name,str,Optional file path for saving.,visualizations.py
+preview_images_in_n_by_n_matrix,folder_location,str,Directory containing PNG images.,visualizations.py
+preview_images_in_n_by_n_matrix,columns,int,Number of columns in the gallery.,visualizations.py
+preview_images_in_n_by_n_matrix,image_size,int,Size of each gallery cell in inches.,visualizations.py
+preview_images_in_n_by_n_matrix,show_filename,bool,Whether to display filenames beneath images.,visualizations.py
+frame_the_question,question,,,storytelling_presentation.py
+frame_the_question,context,,,storytelling_presentation.py
+frame_the_question,why,,,storytelling_presentation.py
+frame_the_question,scope,,,storytelling_presentation.py
+frame_the_question,title,,,storytelling_presentation.py
+frame_the_question,header,,,storytelling_presentation.py
+frame_the_question,left_footer,,,storytelling_presentation.py
+frame_the_question,right_footer,,,storytelling_presentation.py
+frame_the_question,context_image,,,storytelling_presentation.py
+frame_the_question,why_image,,,storytelling_presentation.py
+frame_the_question,scope_image,,,storytelling_presentation.py
+frame_the_question,image_size,,,storytelling_presentation.py
+frame_the_question,color_dict,,,storytelling_presentation.py
+frame_the_question,export_file,,,storytelling_presentation.py
+member_population_overview,demographics,,,storytelling_presentation.py
+member_population_overview,activity,,,storytelling_presentation.py
+member_population_overview,observations,,,storytelling_presentation.py
+member_population_overview,images,,,storytelling_presentation.py
+member_population_overview,title,,,storytelling_presentation.py
+member_population_overview,header,,,storytelling_presentation.py
+member_population_overview,left_footer,,,storytelling_presentation.py
+member_population_overview,right_footer,,,storytelling_presentation.py
+member_population_overview,color_dict,,,storytelling_presentation.py
+member_population_overview,export_file,,,storytelling_presentation.py
+peer_group_introduction,groups,,,storytelling_presentation.py
+peer_group_introduction,target_population,,,storytelling_presentation.py
+peer_group_introduction,images,,,storytelling_presentation.py
+peer_group_introduction,title,,,storytelling_presentation.py
+peer_group_introduction,header,,,storytelling_presentation.py
+peer_group_introduction,subtitle,,,storytelling_presentation.py
+peer_group_introduction,methodology_note,,,storytelling_presentation.py
+peer_group_introduction,left_footer,,,storytelling_presentation.py
+peer_group_introduction,right_footer,,,storytelling_presentation.py
+peer_group_introduction,color_dict,,,storytelling_presentation.py
+peer_group_introduction,group_image_size,,,storytelling_presentation.py
+peer_group_introduction,concept_image_size,,,storytelling_presentation.py
+peer_group_introduction,export_file,,,storytelling_presentation.py
+opportunities_next_steps,opportunities,,,storytelling_presentation.py
+opportunities_next_steps,title,,,storytelling_presentation.py
+opportunities_next_steps,subtitle,,,storytelling_presentation.py
+opportunities_next_steps,left_footer,,,storytelling_presentation.py
+opportunities_next_steps,right_footer,,,storytelling_presentation.py
+opportunities_next_steps,color_dict,,,storytelling_presentation.py
+opportunities_next_steps,export_file,,,storytelling_presentation.py
+key_findings,findings,,,storytelling_presentation.py
+key_findings,title,,,storytelling_presentation.py
+key_findings,subtitle,,,storytelling_presentation.py
+key_findings,left_footer,,,storytelling_presentation.py
+key_findings,right_footer,,,storytelling_presentation.py
+key_findings,font_path,,,storytelling_presentation.py
+key_findings,color_dict,,,storytelling_presentation.py
+key_findings,export_file,,,storytelling_presentation.py
+engagement_comparison_matrix,df,,,storytelling_presentation.py
+engagement_comparison_matrix,title,,,storytelling_presentation.py
+engagement_comparison_matrix,subtitle,,,storytelling_presentation.py
+engagement_comparison_matrix,left_footer,,,storytelling_presentation.py
+engagement_comparison_matrix,right_footer,,,storytelling_presentation.py
+engagement_comparison_matrix,font_path,,,storytelling_presentation.py
+engagement_comparison_matrix,row_formats,,,storytelling_presentation.py
+engagement_comparison_matrix,output,,,storytelling_presentation.py
+engagement_comparison_matrix,color_dict,,,storytelling_presentation.py
+engagement_comparison_matrix,export_file,,,storytelling_presentation.py
+engagement_measurement_grid,questions,,,storytelling_presentation.py
+engagement_measurement_grid,title,,,storytelling_presentation.py
+engagement_measurement_grid,subtitle,,,storytelling_presentation.py
+engagement_measurement_grid,left_footer,,,storytelling_presentation.py
+engagement_measurement_grid,right_footer,,,storytelling_presentation.py
+engagement_measurement_grid,color_dict,,,storytelling_presentation.py
+engagement_measurement_grid,export_file,,,storytelling_presentation.py
+statistical_assessment_matrix,df,,,storytelling_presentation.py
+statistical_assessment_matrix,title,,,storytelling_presentation.py
+statistical_assessment_matrix,subtitle,,,storytelling_presentation.py
+statistical_assessment_matrix,question,,,storytelling_presentation.py
+statistical_assessment_matrix,rationale,,,storytelling_presentation.py
+statistical_assessment_matrix,left_footer,,,storytelling_presentation.py
+statistical_assessment_matrix,right_footer,,,storytelling_presentation.py
+statistical_assessment_matrix,color_dict,,,storytelling_presentation.py
+statistical_assessment_matrix,export_file,,,storytelling_presentation.py
+load_presentation_font,size,,,storytelling_presentation.py
+load_presentation_font,bold,,,storytelling_presentation.py
+load_presentation_font,font_path,,,storytelling_presentation.py
+render_visual_text_storytelling_framework,df,,,storytelling_presentation.py
+render_visual_text_storytelling_framework,process_col,,,storytelling_presentation.py
+render_visual_text_storytelling_framework,item_col,,,storytelling_presentation.py
+render_visual_text_storytelling_framework,description_col,,,storytelling_presentation.py
+render_visual_text_storytelling_framework,title,,,storytelling_presentation.py
+create_slide,width,,,storytelling_presentation.py
+create_slide,height,,,storytelling_presentation.py
+draw_title,img,,,storytelling_presentation.py
+draw_title,title,,,storytelling_presentation.py
+draw_title,x,,,storytelling_presentation.py
+draw_title,y,,,storytelling_presentation.py
+draw_blue_box,img,,,storytelling_presentation.py
+draw_blue_box,x,,,storytelling_presentation.py
+draw_blue_box,y,,,storytelling_presentation.py
+draw_blue_box,width,,,storytelling_presentation.py
+draw_blue_box,height,,,storytelling_presentation.py
+draw_blue_box,title,,,storytelling_presentation.py
+draw_blue_box,text,,,storytelling_presentation.py
+draw_content_box,img,,,storytelling_presentation.py
+draw_content_box,x,,,storytelling_presentation.py
+draw_content_box,y,,,storytelling_presentation.py
+draw_content_box,width,,,storytelling_presentation.py
+draw_content_box,height,,,storytelling_presentation.py
+draw_content_box,title,,,storytelling_presentation.py
+draw_content_box,text,,,storytelling_presentation.py
+draw_content_box,image,,,storytelling_presentation.py
+draw_content_box,image_size,,,storytelling_presentation.py
+show_slide,img,,,storytelling_presentation.py
+show_slide,export_file,,,storytelling_presentation.py
+show_slide,output,,,storytelling_presentation.py
+three_boxes_with_shaded_title,info_dict,,,storytelling_presentation.py
+three_boxes_with_shaded_title,width,,,storytelling_presentation.py
+three_boxes_with_shaded_title,height,,,storytelling_presentation.py
+three_boxes_with_shaded_title,image_size,,,storytelling_presentation.py
+three_boxes_with_shaded_title,export_file,,,storytelling_presentation.py
+three_boxes_with_shaded_title,output,,,storytelling_presentation.py
+six_boxes_two_by_three_with_description_box,info_dict,,,storytelling_presentation.py
+six_boxes_two_by_three_with_description_box,increase_y,,,storytelling_presentation.py
+six_boxes_two_by_three_with_description_box,box_width,,,storytelling_presentation.py
+six_boxes_two_by_three_with_description_box,box_height,,,storytelling_presentation.py
+one_box,info_dict,,,storytelling_presentation.py
+one_box,width,,,storytelling_presentation.py
+one_box,height,,,storytelling_presentation.py
+one_box,image_size,,,storytelling_presentation.py
+one_box,font,,,storytelling_presentation.py
+engagement_comparison_matrix_appendix,df,,,storytelling_presentation.py
+engagement_comparison_matrix_appendix,title,,,storytelling_presentation.py
+engagement_comparison_matrix_appendix,left_footer,,,storytelling_presentation.py
+engagement_comparison_matrix_appendix,right_footer,,,storytelling_presentation.py
+engagement_comparison_matrix_appendix,font_path,,,storytelling_presentation.py
+engagement_comparison_matrix_appendix,row_formats,,,storytelling_presentation.py
+engagement_comparison_matrix_appendix,output,,,storytelling_presentation.py
+engagement_comparison_matrix_appendix,color_dict,,,storytelling_presentation.py
+engagement_comparison_matrix_appendix,export_file,,,storytelling_presentation.py
+three_boxes_with_shaded_title_horizontal,info_dict,,,storytelling_presentation.py
+three_boxes_with_shaded_title_horizontal,width,,,storytelling_presentation.py
+three_boxes_with_shaded_title_horizontal,height,,,storytelling_presentation.py
+three_boxes_with_shaded_title_horizontal,image_size,,,storytelling_presentation.py
+three_boxes_with_shaded_title_horizontal,image_centering,,,storytelling_presentation.py
+three_boxes_with_shaded_title_horizontal,font_size,,,storytelling_presentation.py
+html_text_box_display,title,,,storytelling_presentation.py
+html_text_box_display,text_list,,,storytelling_presentation.py
+html_text_box_display,font_size,,,storytelling_presentation.py
+html_text_box_display,background_color,,,storytelling_presentation.py
+html_text_box_display,border,,,storytelling_presentation.py
+measurement_framework_slide,data,,,storytelling_presentation.py
+measurement_framework_slide,images,,,storytelling_presentation.py
+measurement_framework_slide,color_dict,,,storytelling_presentation.py
+measurement_framework_slide,font_path,,,storytelling_presentation.py
+measurement_framework_slide,export_file,,,storytelling_presentation.py
+measurement_examples_slide,data,,,storytelling_presentation.py
+measurement_examples_slide,images,,,storytelling_presentation.py
+measurement_examples_slide,color_dict,,,storytelling_presentation.py
+measurement_examples_slide,font_loader,,,storytelling_presentation.py
+measurement_examples_slide,export_file,,,storytelling_presentation.py
+measurement_examples_slide,width,,,storytelling_presentation.py
+measurement_examples_slide,height,,,storytelling_presentation.py
+meaningful_metrics_slide,data,,,storytelling_presentation.py
+meaningful_metrics_slide,color_dict,,,storytelling_presentation.py
+meaningful_metrics_slide,font_loader,,,storytelling_presentation.py
+generate_storytelling_presentation,presentation_dict,,,storytelling_presentation.py
+generate_storytelling_presentation,performance_df,,,storytelling_presentation.py
+generate_storytelling_presentation,df_assessment,,,storytelling_presentation.py
+generate_storytelling_presentation,target_final_assessment,,,storytelling_presentation.py
+generate_storytelling_presentation,process_df,,,storytelling_presentation.py
+generate_storytelling_presentation,export_file,,,storytelling_presentation.py
+focus_group_relative_profile,info_dict,dict,"Dictionary containing the focus group and comparison group characteristics. Values may be numeric or (value, format_string) tuples/lists.",storytelling_presentation.py
+focus_group_relative_profile,format_dict,dict,Optional fallback dictionary specifying the display format for each characteristic. Embedded formatting takes priority.,storytelling_presentation.py
+focus_group_relative_profile,width,int,Width of the output image in pixels.,storytelling_presentation.py
+focus_group_relative_profile,height,int,Height of the output image in pixels.,storytelling_presentation.py
+focus_group_relative_profile,title,str,Main presentation title.,storytelling_presentation.py
+focus_group_relative_profile,subtitle,str,Supporting presentation description.,storytelling_presentation.py
+focus_group_relative_profile,max_relative_difference,int,Maximum absolute percentage difference representedby the full length of a comparison bar. Larger differences are visually truncated but retain their actual percentage labels.,storytelling_presentation.py
+focus_group_relative_profile,positive_color,str,Colour representing values above the focus group.,storytelling_presentation.py
+focus_group_relative_profile,negative_color,str,Colour representing values below the focus group.,storytelling_presentation.py
+focus_group_relative_profile,neutral_color,str,Colour used for neutral visual elements.,storytelling_presentation.py
+focus_group_relative_profile,export_file,bool,Boolean indicating whether to export the image.,storytelling_presentation.py
+focus_group_relative_profile,output,str,Output image filename.,storytelling_presentation.py
+focus_group_relative_profile,return_value,bool,Whether to return the PIL Image object.,storytelling_presentation.py
+update_daily_test_defitions,df,dataframe,daily_test_log.xlsx,d_daily_test.py
+update_daily_test_defitions,def_df,dataframe,definitions.xlsx,d_daily_test.py
+update_daily_test_defitions,word_df,,,d_daily_test.py
+update_daily_test_defitions,return_value,,,d_daily_test.py
+daily_test_add_manual_record,word_list,list,List of Words to Add.,d_daily_test.py
+daily_test_add_manual_record,classification,str,"(Definition, Scripture, Quote, Psalm,Proverb)",d_daily_test.py
+daily_test_add_manual_record,file_location,str,Location of Excel File,d_daily_test.py
+daily_test_add_manual_record,def_df,df,"Dataframe. ""/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx""",d_daily_test.py
+daily_test_add_manual_record,word_df,,,d_daily_test.py
+daily_test_add_manual_record,date_dt,datetime,Date Added,d_daily_test.py
+test_daily_knowledge,file_location,,,d_daily_test.py
+test_daily_knowledge,minimum_correct_records,,,d_daily_test.py
+test_daily_knowledge,correct_sample,,,d_daily_test.py
+test_daily_knowledge,order_,,,d_daily_test.py
+t_value_test,df,,,statistical_analysis.py
+t_value_test,observed_col,,,statistical_analysis.py
+t_value_test,mean_col,,,statistical_analysis.py
+t_value_test,std_col,,,statistical_analysis.py
+t_value_test,observations,,,statistical_analysis.py
+t_value_test,confidence_level,,,statistical_analysis.py
+t_value_test,alternative,,,statistical_analysis.py
+welch_t_test,df,,,statistical_analysis.py
+welch_t_test,observed_mean_col,,,statistical_analysis.py
+welch_t_test,observed_std_col,,,statistical_analysis.py
+welch_t_test,observed_n_col,,,statistical_analysis.py
+welch_t_test,reference_mean_col,,,statistical_analysis.py
+welch_t_test,reference_std_col,,,statistical_analysis.py
+welch_t_test,reference_n_col,,,statistical_analysis.py
+welch_t_test,confidence_level,,,statistical_analysis.py
+welch_t_test,alternative,,,statistical_analysis.py
+predictive_t_test,df,,,statistical_analysis.py
+predictive_t_test,observed_col,,,statistical_analysis.py
+predictive_t_test,mean_col,,,statistical_analysis.py
+predictive_t_test,std_col,,,statistical_analysis.py
+predictive_t_test,observations,,,statistical_analysis.py
+predictive_t_test,confidence_level,,,statistical_analysis.py
+predictive_t_test,alternative,,,statistical_analysis.py
+create_stratified_sample,df,df,Dataframe,statistical_analysis.py
+create_stratified_sample,column_list,list,List of Columns to Match Target Group,statistical_analysis.py
+create_stratified_sample,flag_name,str,Name of New Segment. If blank default to SAMPLE_FLAG.,statistical_analysis.py
+create_stratified_sample,target_flag,str,Name of column in DF which is Target Group. MUST be included. Must be Binary.,statistical_analysis.py
+create_stratified_sample,dropna,binary,Condition for Group By.,statistical_analysis.py
+create_stratified_sample,rng,object,Random Number Generator. By Default will create with seed 42.,statistical_analysis.py
+create_stratified_sample,print_,Binary,"OPtional argument to display some visualizations after processing, to help assess impact of creation.",statistical_analysis.py
+create_target_population,df,df,DataFrame containing the population.,statistical_analysis.py
+create_target_population,include_condition,Series,Boolean condition identifying members eligible for selection.,statistical_analysis.py
+create_target_population,percent_include,float,Probability of including each eligible member. Defaults to 0.5 (50%).,statistical_analysis.py
+create_target_population,new_column_name,str,Name of the new binary target flag. Defaults to TARGET_MBR.,statistical_analysis.py
+create_target_population,rng,object,"Random Number Generator. By default, creates a generator with seed 42.",statistical_analysis.py
+extract_object_dot_py,object_dict,dict,Dictionary Object from either objects_manual or objects_automated,archive.py
+extract_object_dot_py,export_location,str,Location where .xlsx file will be saved.,archive.py
+ETL,print_,bool,To Be Determined Utilization.,archive.py
+generate_knowledgebase,notes_df,dataframe,Dataframe containing Notes from Google. Default is none and it will pull directly from Google.,archive.py
+generate_knowledgebase,definition_df,dataframe,Dataframe containing Definitions from Google. Default is none and it will pull directly from Google.,archive.py
+generate_knowledgebase,manual_object_df,dataframe,"Dataframe containining Dataframe of Parameters, generated from Python Process _____, which converts lists in objects_manual.py.",archive.py
+generate_knowledgebase,auto_object_df,,,archive.py
+generate_knowledgebase,export_location,str,"Name of File to export excel file to. If Blank, returns nothing",archive.py
+generate_objects_automated_py,links_df,df,"Data from Google Sheets with Location of CSV and Links. If Nothing, it will pull from Google.",archive.py
+generate_objects_automated_py,consolidated_df,df,"Dataset created from extract_consolidated_raw_dataset.py. If nothing, it will pull from Local Source.",archive.py
+generate_objects_automated_py,dot_py_documentation,df,"Dataset created from _______, representing Python String Documentation. If nothing, it will pull from local Source.",archive.py
+generate_objects_automated_py,definition_df,df,Data from Google Sheets. If nothing will pull from Google.,archive.py
+generate_objects_automated_py,method,,,archive.py
+extract_consolidated_raw_dataset,df_dict,dict,Dictionary of files to be included.,archive.py
+extract_consolidated_raw_dataset,export_location,str,"Location to where CSV file is to be exported. If left Blank, will not export a CSV.",archive.py
+extract_table_structure_from_sql,database_name,,,archive.py
+ColumnDQComparison,df,,,archive.py
+ColumnDQComparison,column_name,str,,archive.py
+ColumnDQComparison,primary_key,,,archive.py
+ColumnDQComparison,column_name1,str,,archive.py
+ColumnDQComparison,secondary_filter,,,archive.py
+ColumnDQComparison,column_distinction,,,archive.py
+ColumnDQComparison,bracketing,list,Value to create Distintion when Calculated Difference between columns is numeric.,archive.py
+DfDqComparison,df,,,archive.py
+DfDqComparison,primary_key,,,archive.py
+DfDqComparison,secondary_filter,,,archive.py
+DfDqComparison,column_distinction,str,String which is expected to compare Columns. Added as default with MergeIdenticalDF,archive.py
+DfDqComparison,bracketing,list,Numbers which can be used to Calculate a Bracketed difference Column in COmparison,archive.py
+DfDqComparison,file_name,str,"If Included, it will generate Excel Copies (Excel Used as CSV had issues uploading to DF) Return: DataFrame of Groupby, Account and Summary calculations. Account: Listing of All Account Values, with Calculations Summary: A summary Calculation Speaking to Overall Comparison Groupby: List of Equivalent Values, to compare Material Record Change/Consistency date_created: 21-Aug-25 date_last_modified:21-Aug-25 classification:TBD sub_classification:TBD usage: TBD update_notes: 22-Jun-26: Inconsistent utilization of functions.",archive.py
+create_knowledge_base_V0,definition_df,dataframe,Dataframe containing Definitions from Google. Default is none and it will pull directly from Google.,archive.py
+create_knowledge_base_V0,notes_df,dataframe,Dataframe containing Notes from Google Sheet Page. Default is none and program will call csv from google using pandas.,archive.py
+create_knowledge_base_V0,generate_excel_files,,,archive.py
+create_knowledge_base_V0,ignore_words_from_lvl1_lvl2,,,archive.py
+create_short_form_ml_project_dict,df,dataframe,"Optional. DataFrame containing the Short Form ML Project definitions. If not provided, the knowledge base is loaded directly.",archive.py
+create_baseline_dictionary_for_project,d,dict,,archive.py
+create_baseline_dictionary_for_project,dict_name,str,,archive.py
+create_baseline_dictionary_for_project,blank_keys,list,,archive.py
+visualize_dict_as_docx,data,dict,Dictionary,archive.py
+visualize_dict_as_docx,output_file,str,Name of docx file.,archive.py
+visualize_dict_as_docx,split_pages,bool,True or False Flag to determine whether each 1st level key will be generated immediately after or split to a new page.,archive.py
+univariate_analysis,df,,,archive.py
+univariate_analysis,sparsity_threshold,,,archive.py
+univariate_analysis,skew_threshold,,,archive.py
+univariate_analysis,extreme_threshold,,,archive.py
+univariate_analysis,high_cardinality_threshold,,,archive.py
+generate_summary_status,project_dict,,,archive.py
+generate_summary_status_v0,project_dict,,,archive.py
+ml_validation_data_cleaning,df,,,archive.py
+pixelate_image,image_path,,,archive.py
+pixelate_image,PixelSizeList,,,archive.py
+JupyterNotebookMarkdown,df,,,archive.py
+JupyterNotebookMarkdown,return_value,,,archive.py
+generate_summary_status,project_dict,,,archive.py
+create_ml_dictionary_template,df,,,archive.py
+generate_summary_status,project_dict,,,archive.py
+sample_knowledge_test_single_df,base_df,,,archive.py
+sample_knowledge_test_single_df,pause,,,archive.py
+sample_knowledge_test_single_df,test_name,,,archive.py
+test_previous_errors,max_correct,,,archive.py
+test_previous_errors,max_incorrect,,,archive.py
+add_word_quote,word,str,Word to be added.,archive.py
+add_word_quote,text,str,Definition of word,archive.py
+add_word_quote,classification,str,"Classification of Type, choices include Word, Quote, Scripture, Proverb or Concept and Definition",archive.py
+d_daily_test,words,,,archive.py
+d_daily_test,sample,,,archive.py
+d_daily_test,pause,,,archive.py
+d_daily_test,exclude_processes,,,archive.py
+txt_to_python,file_name,str,"Name of File, including path location for import",object_rendering.py
+txt_to_python,encoding,str,Encoding to be applied by With Open call. Default is utf-8.,object_rendering.py
+export_formatted_df_to_single_xlsx,df,dataframe,Any Dataframe,object_rendering.py
+export_formatted_df_to_single_xlsx,file_name,str,Name of Excel Output File,object_rendering.py
+export_formatted_df_to_single_xlsx,sheet_name,str,Name of Sheet to be generated in Excel,object_rendering.py
+export_formatted_df_to_single_xlsx,index,bool,Include DF index in output as default action,object_rendering.py
+export_formatted_df_to_single_xlsx,freeze_header,bool,Freeze Excel File Column Header as default action,object_rendering.py
+export_formatted_df_to_single_xlsx,column_formats,,,object_rendering.py
+print_dict,d,dict,Any Dictionary.,object_rendering.py
+print_dict,indent,float,Indent Required,object_rendering.py
+print_dict,width,,,object_rendering.py
+generate_formated_excel_file,df,,,object_rendering.py
+generate_formated_excel_file,filename,,,object_rendering.py
+generate_formated_excel_file,sheet_name,,,object_rendering.py
+generate_formated_excel_file,wrap,,,object_rendering.py
+generate_formated_excel_file,align,,,object_rendering.py
+generate_formated_excel_file,valign,,,object_rendering.py
+generate_formated_excel_file,currency_columns,,,object_rendering.py
+generate_formated_excel_file,balance_columns,,,object_rendering.py
+generate_formated_excel_file,date_columns,,,object_rendering.py
+generate_formated_excel_file,int_columns,,,object_rendering.py
+generate_formated_excel_file,decimal_columns,,,object_rendering.py
+visualize_dataframe_in_notebook,df,dataframe,Any DataFrame,object_rendering.py
+visualize_dataframe_in_notebook,show_as_int,list,"List of Columns which are to be displayed as format :,.0f",object_rendering.py
+visualize_dataframe_in_notebook,show_as_number,list,"List of Columns which are to be displayed as format :,.2f",object_rendering.py
+visualize_dataframe_in_notebook,show_as_currency,list,"List of Columns which are to be displayed as format $:,.2f",object_rendering.py
+visualize_dataframe_in_notebook,show_as_currency_without_dec,list,"List of Columns which are to be displayed as format $:,.0f",object_rendering.py
+visualize_dataframe_in_notebook,show_as_percentage,list,List of Columns which are to be displayed as format :.2f%,object_rendering.py
+visualize_dataframe_in_notebook,normalize_percentage,binary,"Optional Argument to multiple Percentage Column by 100, to take ensure percentages display consistent visually.",object_rendering.py
+visualize_dataframe_in_notebook,return_value,,,object_rendering.py
+visualize_dataframe_in_notebook,hide_index,,,object_rendering.py
+visualize_dataframe_by_row,df,,,object_rendering.py
+visualize_dataframe_by_row,show_as_int,,,object_rendering.py
+visualize_dataframe_by_row,show_as_number,,,object_rendering.py
+visualize_dataframe_by_row,show_as_currency,,,object_rendering.py
+visualize_dataframe_by_row,show_as_currency_without_dec,,,object_rendering.py
+visualize_dataframe_by_row,show_as_percentage,,,object_rendering.py
+visualize_dataframe_by_row,return_value,,,object_rendering.py
+extract_py_folder_from_git_repo,folder_git_url,str,Link to Git Repo,external_connections.py
+extract_py_folder_from_git_repo,output_location,str,"Location to Export Files. If Blank, then returns to local directory where file is read from.",external_connections.py
+extract_py_folder_from_git_repo,file_extension,str,Filter Applied to limit types of file,external_connections.py
+review_dataset_lvl0,df,dataframe,Dataset.,data_preparation.py
+review_dataset_lvl0,print_,,,data_preparation.py
+df_column_imputer,df,df,Dataframe,data_preparation.py
+df_column_imputer,column,str,Name of Column to Impute,data_preparation.py
+df_column_imputer,impute_type,str,Type of Imputation based on Dictionary.,data_preparation.py
+df_column_imputer,constant,int,Number to use as Constant Impute,data_preparation.py
+df_column_imputer,include_explanation,Binary,Whether a Explanation is included.,data_preparation.py
+FunctionToSTR,func,function,Python Function,text_parsing.py
+compare_function,func1,function,Python Function,text_parsing.py
+compare_function,func2,function,Python Function,text_parsing.py
+compare_function,additional_records,int,Number of String Characters for each function which will be displayed after the point of identifying difference.,text_parsing.py
+compare_function,strip_docstring,bool,Boolean to determine whether you wish to compare the Doc String aswell as the function.,text_parsing.py
+string_to_python_literal,x,str,String Text. Ideally could be in a better python format,text_parsing.py
+determine_default_acceptance,warning,,,data_remediation.py
+determine_default_acceptance,problem,,,data_remediation.py
+ml_dp_data_remediation,df,,,data_remediation.py
+ml_dp_data_remediation,default_imputation_strategy,,,data_remediation.py
+ml_dp_data_remediation,default_imputation_constant,,,data_remediation.py
+create_ml_dictionary_template,source,str,location of manual Excel File. Can be updated to take multiple input types is necessary,ml_project.py

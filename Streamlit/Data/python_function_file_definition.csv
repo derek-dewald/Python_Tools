@@ -1,5 +1,4 @@
 Function,Definition
-Delete.py,
 feature_engineering.py,Repo for functions which create data elements within the context of an existing Data Frame. Does not include the creation of New Data Sets.
 eda_functions.py,Repo for functions required to implement Exploratory Data Analysis in Machine Learning Lifecycle
 objects_automated.py,"Created to serve as a repository for automatically created lists, dictionaries and strings from Google Notes, Dictionaries and other sources as appropriate. File is created by _____. Whenever run it is automatically overwriden"

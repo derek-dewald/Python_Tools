@@ -66,6 +66,8 @@ def update_daily_test_defitions(
         df.drop('Definition',axis=1,inplace=True)
     except:
         pass
+
+    df = df[df['Word'].notnull()].drop_duplicates('Word')
         
     if len(def_df)==0:    
         def_df = pd.read_excel("/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx")
@@ -78,7 +80,10 @@ def update_daily_test_defitions(
     def_2 = def_df[def_df['Categorization'].isin(['Taxonomy','Process','Topic'])][['Process','Definition']].rename(columns={'Process':"Word",'Definition':"DEF3"})
 
     temp = df.merge(def_,on='Word',how='left').merge(word_,on='Word',how='left').merge(def_2,on='Word',how='left')
-    df["Definition"] = temp[['DEF1','DEF2','DEF3']].bfill(axis=1).iloc[:,0]
+    temp = temp.drop_duplicates('Word')
+    temp['Definition'] = temp[['DEF1','DEF2','DEF3']].bfill(axis=1).iloc[:,0]
+    
+    df =  df.merge(temp[['Word','Definition']],on='Word',how='left').drop_duplicates("Word")
 
     if return_value=="df":
         return df
