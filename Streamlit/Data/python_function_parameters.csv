@@ -469,9 +469,9 @@ update_daily_test_defitions,return_value,,,d_daily_test.py
 daily_test_add_manual_record,word_list,list,List of Words to Add.,d_daily_test.py
 daily_test_add_manual_record,classification,str,"(Definition, Scripture, Quote, Psalm,Proverb)",d_daily_test.py
 daily_test_add_manual_record,file_location,str,Location of Excel File,d_daily_test.py
+daily_test_add_manual_record,date_dt,datetime,Date Added,d_daily_test.py
 daily_test_add_manual_record,def_df,df,"Dataframe. ""/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx""",d_daily_test.py
 daily_test_add_manual_record,word_df,,,d_daily_test.py
-daily_test_add_manual_record,date_dt,datetime,Date Added,d_daily_test.py
 test_daily_knowledge,file_location,,,d_daily_test.py
 test_daily_knowledge,minimum_correct_records,,,d_daily_test.py
 test_daily_knowledge,correct_sample,,,d_daily_test.py

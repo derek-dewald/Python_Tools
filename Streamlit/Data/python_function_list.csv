@@ -233,7 +233,7 @@ Lopic includes ability to match both Word and Process.","['df', 'def_df', 'word_
 /Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/daily_test_log.xlsx
 /Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx
 /Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/word_quote.xlsx",d_daily_test.py
-daily_test_add_manual_record,,"Function to Manually Add Records to Daily Test Log. Records can only be added 1 classification (Definition, Scripture, Quote, Psalm,Proverb) at a time.","['word_list', 'classification', 'file_location', 'def_df', 'word_df', 'date_dt']",TBD,21-Dec-26,21-Dec-26,TBD,TBD,"daily_test_add_manual_record(['Tokenization','Attention','Information Gain','Motivated Reasoning'],date_dt=datetime.datetime(2026,12,13))
+daily_test_add_manual_record,,"Function to Manually Add Records to Daily Test Log. Records can only be added 1 classification (Definition, Scripture, Quote, Psalm,Proverb) at a time.","['word_list', 'classification', 'file_location', 'date_dt', 'def_df', 'word_df']",TBD,21-Dec-26,21-Dec-26,TBD,TBD,"daily_test_add_manual_record(['Tokenization','Attention','Information Gain','Motivated Reasoning'],date_dt=datetime.datetime(2026,12,13))
 daily_test_add_manual_record(['Latent'],'Word',date_dt=datetime.datetime(2026,12,13))
 daily_test_add_manual_record(['Forrester'],'Quote',date_dt=datetime.datetime(2026,12,13))
 daily_test_add_manual_record(['1 Corinthians 10:12:13'],'Scripture',date_dt=datetime.datetime(2026,12,13))",None,None,d_daily_test.py

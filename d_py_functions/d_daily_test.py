@@ -94,9 +94,9 @@ def daily_test_add_manual_record(
     word_list,
     classification='Definition',
     file_location='/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/daily_test_log.xlsx',
+    date_dt=None,
     def_df=def_df,
     word_df=word_df,
-    date_dt=None
 ):
     '''
     Definition:
