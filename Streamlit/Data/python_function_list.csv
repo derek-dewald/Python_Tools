@@ -229,15 +229,17 @@ groups. Absolute values are displayed for the focus group, while diverging horiz
 Relative differences use numeric values only.","load_presentation_font
 show_slide",storytelling_presentation.py
 update_daily_test_defitions,,"Function to Update the Definitions included in Daily Test Log from Definitions, Word.
-Lopic includes ability to match both Word and Process.","['df', 'def_df', 'word_df', 'return_value']",df,21-Dec-26,21-Dec-26,TBD,TBD,TBD,None,"pandas
+Lopic includes ability to match both Word and Process.","['df', 'def_df', 'word_df', 'return_value']",df,21-Dec-26,21-Dec-26,TBD,TBD,TBD,"None
+Required Inputs:
+pandas
 /Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/daily_test_log.xlsx
 /Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx
-/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/word_quote.xlsx",d_daily_test.py
+/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/word_quote.xlsx",,d_daily_test.py
 daily_test_add_manual_record,,"Function to Manually Add Records to Daily Test Log. Records can only be added 1 classification (Definition, Scripture, Quote, Psalm,Proverb) at a time.","['word_list', 'classification', 'file_location', 'date_dt', 'def_df', 'word_df']",TBD,21-Dec-26,21-Dec-26,TBD,TBD,"daily_test_add_manual_record(['Tokenization','Attention','Information Gain','Motivated Reasoning'],date_dt=datetime.datetime(2026,12,13))
 daily_test_add_manual_record(['Latent'],'Word',date_dt=datetime.datetime(2026,12,13))
 daily_test_add_manual_record(['Forrester'],'Quote',date_dt=datetime.datetime(2026,12,13))
 daily_test_add_manual_record(['1 Corinthians 10:12:13'],'Scripture',date_dt=datetime.datetime(2026,12,13))",None,None,d_daily_test.py
-test_daily_knowledge,,,"['file_location', 'minimum_correct_records', 'correct_sample', 'order_']",,,,,,,,,d_daily_test.py
+test_daily_knowledge,,,"['file_location', 'order_']",df,Unknown,,,,,"The function identifies ""today's"" and ""yesterday's"" records based on the current system date in 'dd-MMM-yy' format. It excludes words from the current day and yesterday's incorrect records from the secondary testing loop to avoid redundant testing. The function uses `input()` for user interaction and `display()`/`clear_output()` for notebook-style interface management.",,d_daily_test.py
 t_value_test,,,"['df', 'observed_col', 'mean_col', 'std_col', 'observations', 'confidence_level', 'alternative']",,,,,,,,,statistical_analysis.py
 welch_t_test,,,"['df', 'observed_mean_col', 'observed_std_col', 'observed_n_col', 'reference_mean_col', 'reference_std_col', 'reference_n_col', 'confidence_level', 'alternative']",,,,,,,,,statistical_analysis.py
 predictive_t_test,,,"['df', 'observed_col', 'mean_col', 'std_col', 'observations', 'confidence_level', 'alternative']",,,,,,,,,statistical_analysis.py
@@ -323,6 +325,7 @@ Used as Step 1 in Exploratory Data Analysis.","['df', 'print_']",rendered_object
 display
 Markdown",data_preparation.py
 df_column_imputer,,Function which enables the quick imputation of a Column,"['df', 'column', 'impute_type', 'constant', 'include_explanation']",None,27-Nov-26,27-Nov-26,TBD,TBD,TBD,None,None,data_preparation.py
+llm_python_doc_string,,,['code'],str,30-Dec-26,,,,,"The function prints the start time and the total execution time to the console. It utilizes a specific system prompt to enforce a structured documentation format including Description, Canonical Purpose, Parameters, Returns, Dates, Notes, Required Inputs, and Process Steps.",,llm_functions.py
 FunctionToSTR,,,['func'],list date_created:17-Dec-25 date_last_modified: 17-Dec-25 classification:TBD sub_classification:TBD,,,,,"from data_d_strings import template_doc_string_print
 FunctionToSTR(template_doc_string_print)",,,text_parsing.py
 compare_function,,,"['func1', 'func2', 'additional_records', 'strip_docstring']",Object Type date_created:17-Dec-25 date_last_modified: 17-Dec-25 classification:TBD sub_classification:TBD,,,,,Example Function Call,,,text_parsing.py

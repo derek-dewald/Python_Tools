@@ -472,10 +472,8 @@ daily_test_add_manual_record,file_location,str,Location of Excel File,d_daily_te
 daily_test_add_manual_record,date_dt,datetime,Date Added,d_daily_test.py
 daily_test_add_manual_record,def_df,df,"Dataframe. ""/Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx""",d_daily_test.py
 daily_test_add_manual_record,word_df,,,d_daily_test.py
-test_daily_knowledge,file_location,,,d_daily_test.py
-test_daily_knowledge,minimum_correct_records,,,d_daily_test.py
-test_daily_knowledge,correct_sample,,,d_daily_test.py
-test_daily_knowledge,order_,,,d_daily_test.py
+test_daily_knowledge,file_location,str,The file path to the Excel spreadsheet containing the test data. Default is '/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/daily_test_log.xlsx'.,d_daily_test.py
+test_daily_knowledge,order_,list,"A list of categories used to order the testing sequence. Default is ['Scripture','Psalm','Proverb','Definition','Word','Quote'].",d_daily_test.py
 t_value_test,df,,,statistical_analysis.py
 t_value_test,observed_col,,,statistical_analysis.py
 t_value_test,mean_col,,,statistical_analysis.py
@@ -626,6 +624,7 @@ df_column_imputer,column,str,Name of Column to Impute,data_preparation.py
 df_column_imputer,impute_type,str,Type of Imputation based on Dictionary.,data_preparation.py
 df_column_imputer,constant,int,Number to use as Constant Impute,data_preparation.py
 df_column_imputer,include_explanation,Binary,Whether a Explanation is included.,data_preparation.py
+llm_python_doc_string,code,str,The source code of the Python function to be documented.,llm_functions.py
 FunctionToSTR,func,function,Python Function,text_parsing.py
 compare_function,func1,function,Python Function,text_parsing.py
 compare_function,func2,function,Python Function,text_parsing.py

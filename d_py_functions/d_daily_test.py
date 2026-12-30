@@ -51,7 +51,7 @@ def update_daily_test_defitions(
         TBD
     Notes:
         None
-    Required Functions:
+    Required Inputs:
         pandas
         /Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/daily_test_log.xlsx
         /Users/derekdewald/Documents/Python/Github_Repo/Streamlit/Data/definitions.xlsx
@@ -165,16 +165,53 @@ def daily_test_add_manual_record(
 
 def test_daily_knowledge(
     file_location='/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/daily_test_log.xlsx',
-    minimum_correct_records=100,
-    correct_sample=5,
     order_=['Scripture','Psalm','Proverb','Definition','Word','Quote']
 ):
     
     '''
+Description: 
+    This function facilitates a manual testing and review process for vocabulary words by identifying incorrect entries from a spreadsheet and prompting the user to verify definitions. It updates the 'Correct' status of words in the source file based on user input and provides a structured testing loop categorized by classification.
 
-    Test Principles:
-    1) Test Yesterday.
-    2) Iterate through: Scripture, Pslam, Proverb, Definition, Word, Quote until I get bored or there is nothing left.
+Cannonical Purpose: 
+    Conduct Interactive Vocabulary Testing and Update Records.
+
+Parameters:
+    file_location(str): The file path to the Excel spreadsheet containing the test data. Default is '/Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/daily_test_log.xlsx'.
+    order_ (list): A list of categories used to order the testing sequence. Default is ['Scripture','Psalm','Proverb','Definition','Word','Quote'].
+
+Returns:
+    df
+
+Date Created:
+    Unknown
+
+Date Modified:
+    Unknown
+
+Notes:
+    The function identifies "today's" and "yesterday's" records based on the current system date in 'dd-MMM-yy' format. It excludes words from the current day and yesterday's incorrect records from the secondary testing loop to avoid redundant testing. The function uses `input()` for user interaction and `display()`/`clear_output()` for notebook-style interface management.
+
+Required Inputs:
+    pandas
+    numpy
+    datetime
+    IPython.display (Markdown, clear_output)
+    /Users/derekdewald/Documents/Python/Github_Repo/d_testing_folder/daily_test_log.xlsx
+    visualize_dataframe_in_notebook
+
+Function Process Steps:
+    1) Load the dataset from the specified Excel file location.
+    2) Filter the data to identify records added today and records from yesterday where the 'Correct' status is 0.
+    3) Identify a list of words to ignore (today's words and yesterday's incorrect words).
+    4) Display and visualize today's items if any exist.
+    5) Iterate through yesterday's incorrect items, prompting the user to verify the definition and updating the 'Correct' column in the dataframe.
+    6) Save the updated dataframe to the Excel file.
+    7) Filter the dataframe for words that are not yet correct and not in the ignore list.
+    8) Organize the remaining words into a dictionary categorized by the categories defined in `order_`.
+    9) Enter a loop to randomly select words from each category for testing.
+    10) Prompt the user for correctness on each word, update the 'Correct' status in the dataframe, and remove the tested word from the category list.
+    11) Provide an option to continue testing; if the user chooses to stop, break the loop.
+    12) Save the final updated dataframe to the Excel file and return the dataframe.
     
     '''
 

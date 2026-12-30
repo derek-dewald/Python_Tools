@@ -21,6 +21,7 @@ archive.py,"Repo for functions which have been created, but are no longer in use
 object_rendering.py,"Functions that transform Python objects or structured data into human-readable, formatted representations or documents without changing the underlying meaning of the data. Rendering is the process of converting data or an object from its internal structure into a visual or formatted output suitable for viewing, interpretation, or sharing."
 external_connections.py,"Functions which connect to external sites, repos, etc."
 data_preparation.py,Repo for functions required execute Data Preperation in ML Pipeline. Also useful for Data Validation.
+llm_functions.py,Functions which utilize a LLM to automate tasks.
 text_parsing.py,"Functions that related to the Comparison, Updating, Maintenance of Strings in Python."
 data_remediation.py,Repo for functions required execute Data Preperation in ML Pipeline. Also useful for Data Validation.
 ml_project.py,Repo for functions required to implement Exploratory Data Analysis in Machine Learning Lifecycle
